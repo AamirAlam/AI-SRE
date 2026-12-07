@@ -646,6 +646,553 @@ Cursor polling is the proposed initial CLI/API interface. Server-sent events are
 
 Validate replay-to-live handoff, ordering, authorization and disconnect recovery before introducing SSE. Client demand, authentication, connection limits, retention and page sizes remain open. Bidirectional transport would require a separate demonstrated need.
 
+# Layer 8 — Workflow Specification
+
+Built from Artifacts 6 and 7. The [Layer 8 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=814820261) marks all entries as proposed and pending team confirmation. Aamir is the proposed owner. Workflow and platform ownership remain open.
+
+## 8.1 Temporal workflow definition
+
+The v1 proposal keeps the PostgreSQL job table and existing worker. The API commits the open incident, queued run and acceptance event in one transaction, then returns 202 with the incident ID and status URL. The worker polls eligible jobs, leases one atomically, reconstructs inputs from the durable job ID, collects evidence, evaluates hypotheses and commits a report and human handoff.
+
+Use one queue and bounded concurrency. Tune poll cadence against queue age and load, and alert on the oldest queued job. Allocate the run deadline and budget once and persist them across restarts. A worker coordinator advances stages and enforces the shared budget. Connector functions own external I/O and return typed outcomes.
+
+Temporal remains a future option if durable waits or branching become a demonstrated burden. In that evaluation, the workflow would coordinate the same explicit steps using deterministic SDK primitives, with telemetry and model I/O in Activities. Validate command compatibility against recorded histories. The evidence threshold for evaluating Temporal remains open.
+
+## 8.2 Activity inventory
+
+Intake validates and persists the submission. Job polling and leasing assign work to the worker. Evidence collection reads scoped telemetry, records source references and captures partial or denied results. Hypothesis evaluation uses the inference adapter to compare evidence and preserve uncertainty. Reporting commits the outcome, references and handoff. Recovery verification records observed results after human remediation.
+
+The coordinator owns stage advancement and budget checks. Connectors hold scoped credentials and own external calls. The inference adapter owns model-call retry policy. Persist attempt IDs, timing, outcomes and result references. The optional Layer 9 fixture path adds candidate testing, human review and simulated apply. Live approval and production writes remain deferred.
+
+## 8.3 State machine diagram
+
+PostgreSQL is the source of truth. Incident lifecycle, investigation run status, report classification and fixture action status are tracked independently. Stage and cancellation request are separate fields.
+
+```text
+Incident   Open ── recovery confirmed by authorized responder ──▶ Resolved
+Run        Queued ── lease claimed ──▶ Running ──▶ Completed / Failed
+Run        Queued / Running ── cancellation finalized ──▶ Cancelled
+Report     Supported diagnosis / Inconclusive ──▶ Human handoff
+Fixture    Pending review ──▶ Approved / Rejected / Expired
+Fixture    Approved ── required checks + valid decision ──▶ Simulated apply
+```
+
+Failed or inconclusive recovery checks leave the incident open and may lead to a bounded follow-up run. Observable recovery criteria and closure ownership still need agreement.
+
+## 8.4 State transition table
+
+Apply transitions in short conditional transactions using the expected state and version and, for worker commits, the current lease. Commit the result, next state and timeline event together. Release locks before external calls. Fixture transitions apply only if the optional demo is included.
+
+| From → to | Trigger or guard | Recorded effect |
+| --- | --- | --- |
+| Intake → open incident + queued run | Valid, authorized submission. Incident and job commit together. | Append acceptance event and return 202 with the incident ID. |
+| Queued → running | Worker atomically claims a current lease. | Resume from persisted state. |
+| Running → completed | Current lease and version. Report committed. | Record a supported or inconclusive outcome and handoff. |
+| Running → failed | Permanent failure or retry exhaustion. | Record outcome and preserve partial findings for handoff. |
+| Queued → cancelled | Cancellation wins the atomic transition. | Preserve the incident and its findings. |
+| Running → cancelled | Cancellation requested. Worker stops or lease is safely reclaimed. | Stop new work and keep committed evidence. |
+| Open → resolved | Recovery confirmed under the agreed criteria and closure authority. | Record recovery evidence. Failed or inconclusive checks leave the incident open. |
+| Fixture pending → approved, rejected or expired | Decision matches the current version and target. Expiry blocks late decisions. | Persist decision or expiry. Rejection and expiry end this action path. |
+| Fixture approved → simulated apply | Required checks pass and authorized decision still matches the candidate and is unexpired. | Recheck before dispatch and record the simulated attempt. |
+| External outcome unknown → confirmed or handed off | Stable-ID lookup or authoritative target state establishes outcome. Otherwise escalate. | Preserve evidence and block dependent actions while unknown. |
+
+## 8.5 Retry and timeout policies
+
+Retry transient connector or provider failures with bounded backoff and jitter. Honor Retry-After and the remaining run deadline and budget. Stop on permanent authorization or validation errors. On sustained failure or retry exhaustion, record the outcome, preserve partial findings and hand off.
+
+The inference adapter owns model-call retries. The worker owns job recovery and reuses persisted counters. Disable automatic SDK retries where possible or count them explicitly. Reuse the incident and run identities and count downstream attempts in one shared budget. Reserve budget before dispatch. Cap each call and its retries against the persisted deadline and use Layer 4 limits as provisional test defaults. A local timeout can leave remote work running.
+
+## 8.6 Approval wait design
+
+The v1 investigation finishes with a report and human handoff. For the optional fixture demo, persist a pending review request on the exact fixture action version and target, with its expiry, and release the worker slot. Check expiry on both read and submission. Present passing and failing test results to the reviewer and require the designated checks to pass before simulated apply.
+
+An authorized, unexpired decision for the exact version and target can schedule the simulated next step through an idempotent transition. Recheck the guard before dispatch. Record actor, time and reason on rejection and end that action version. Expiry blocks the action, rejects late decisions and records the handoff while the incident stays open. A revised proposal needs an explicit new request. After expiry, a fresh review requires an explicit decision and fresh evidence.
+
+## 8.7 Cancellation behavior
+
+Cancel a queued run atomically. For running work, persist the cancellation request, stop starting steps and attempt to cancel calls in flight. Finalize after the worker stops or its lease is safely reclaimed. Preserve committed evidence, reject completions from stale leases and leave the incident open.
+
+After a future write has started, stop follow-on work and reconcile the operation. Rollback requires its own review and authorization. The pilot exercises this behavior using fixtures.
+
+## 8.8 Replay strategy
+
+Persist the current step, bounded step output and evidence references, deadlines, budget usage, attempt counters, cancellation and lease by investigation run. On restart, use a fresh lease, reload the last committed checkpoint and reuse its results. Retry unfinished reads within policy, and reconcile uncertain external outcomes before deciding whether to repeat a call. Verify independent resumption of concurrent runs.
+
+Version checkpoint shapes. Drain incompatible workers before a pilot deployment or support the prior version until its jobs finish. Validate saved state before resuming. Keep the public business timeline in PostgreSQL with acceptance, evidence availability, reports, handoffs and recovery events. Operator history captures attempts and result references with sensitive inputs redacted. Timeline redaction and retention remain open. If Temporal is evaluated, its history stays behind the public API.
+
+## 8.9 Reconciliation strategy
+
+A missing or timed-out remote response leaves the result unknown. Record the attempt, stable operation ID and provider request ID when available. Query status or request cancellation where supported. Accept late results only for the current attempt and lease. When a model outcome cannot be recovered, retain the unknown charge and retry only within the remaining budget.
+
+For future writes, block dependent actions while the result is unknown. Query the target by stable ID or check authoritative target state against the intended result. Retry only if the target’s idempotency contract still applies or the result of reconciliation establishes a safe next step. Preserve evidence and hand off if the outcome remains unclear. Reclaim can lead to repeated delivery, and local deduplication protects local effects. Accepted jobs remain visible through a recorded terminal outcome.
+
+## 8.10 Failure scenarios
+
+Intake and worker loss. Test a client timeout after commit, repeated intake, crashes on both sides of the acceptance and checkpoint transactions, and a redeploy with saved state. Verify the same incident ID, durable queued work, and the original deadline and remaining budget. Test lease expiry, two competing workers, stale completion and oldest-job alerting.
+
+Database or capacity loss. During PostgreSQL unavailability, pause new external calls and state changes. Reads in flight may finish, with their results committed only after lease revalidation. During worker downtime, allow durable intake up to the queue cap. Return a retryable response when persistence fails or the queue is full. Test recovery without duplicate jobs and fairness under backlog.
+
+External failure and diagnosis. Test partial or denied telemetry, transient and sustained provider errors, budget exhaustion, late responses and a lost model response after provider success. Count actual calls across retries and verify partial-result handoff and unknown-charge accounting. Use misleading-symptom and contradictory-trace fixtures to verify that unsupported diagnoses stay inconclusive.
+
+Review, cancellation and recovery. Use fixtures to test mixed test results, wrong-version or expired decisions, duplicate submissions, and approval racing expiry. Race cancellation against claims and completion, including a simulated write that completes after cancellation. Test delayed or stale target visibility and verify that unresolved outcomes are handed off without a blind repeat. Verify that failed or inconclusive recovery leaves the incident open.
+
+# Layer 9 — Agent Design Specification
+
+Built from Artifacts 3, 7 and 8. The [Layer 9 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=238487352) marks all entries as proposed and pending team confirmation.
+
+## 9.1 Coordinator
+
+Use one worker, one model provider through the existing inference adapter, and PostgreSQL for durable run state. The coordinator collects initial evidence, requests hypotheses, selects an authorized check that can distinguish them, and sends a draft for review. It owns permissions, deadlines, budgets and transitions. The critic recommends a disposition. When an inconclusive run has no safe check left, the coordinator hands it off to a human.
+
+Checkpoint the stage, evidence IDs, hypothesis versions, latest draft and review, attempt counts, deadlines and tool-request fingerprints. Rebuild model context from evidence references and concise decision summaries after restart. Keep provenance with these records. Validate restart behavior and choose the initial model using fixture quality, cost and time to a usable report.
+
+## 9.2 Skill definitions
+
+Define each skill with versioned instructions, typed inputs and outputs, and named capabilities. The evidence collector owns authorized retrieval, normalization, redaction and provenance. The reasoning role generates competing hypotheses and a supported or inconclusive diagnosis. The critic checks claim support and contradictions. These roles share the same worker and provider, with distinct contracts and checkpointed handoffs.
+
+The test build proposes a patch role that produces a reviewable diff against a pinned fixture revision. Test requests go through the worker to an isolated fixture runner with dummy credentials. Human review and any simulated apply stay within demo fixtures. Production and customer systems remain read-only. Fixture repository, diff limits, runner isolation and role inputs require confirmation. Skill instructions provide guidance. Application code enforces authorization and state transitions.
+
+## 9.3 Typed contracts
+
+Reuse Layer 7 contracts for incident context, evidence, hypotheses, diagnoses, recommendations and attempt records. Add role-specific types where the shape differs. Validate tool names, payload types, required fields, response shape, ordered timezone-aware timestamps, scope and size at runtime. Apply the same checks to structured model output. Return explicit validation, authorization, unavailable or truncation outcomes as appropriate. Verify that invalid types, missing fields and invalid windows fail before dispatch.
+
+## 9.4 Tool registry
+
+The worker keeps a registry of approved tool names, typed schemas, handlers and enforcement rules. Start with bounded read-only log retrieval through the monitoring connector. Select the initial metric and deployment connectors and use traces where available. Derive service and environment permissions from authenticated incident context, including dependency access only where policy already permits it.
+
+Enforce an incident-centered time window, query shape, per-call time, record and byte caps, and a shared retrieval budget. Allow a bounded extension for a specific authorized check. Keep credentials within connector execution. Separate internal job-state updates and fixture execution from production telemetry reads by their effects and data sensitivity. Core production tooling is limited to registered read capabilities. Validate that unknown tools, unrelated targets, oversized queries, repeated pagination and model-suggested writes cannot escape those limits.
+
+## 9.5 Evidence schema
+
+Give each capture a stable evidence ID. Record source, incident context, service, environment, query or capture ID, source event time, requested window, collection time and a bounded redacted excerpt or measurement. Preserve an immutable excerpt with a digest or provider version reference where applicable. A digest checks captured-content integrity. Source accuracy still requires assessment. Record later captures separately and flag known freshness or clock limits.
+
+Distinguish empty, unavailable, denied and truncated results. Use an already authorized alternative when it can resolve the gap. Otherwise qualify the finding or hand it off as inconclusive. Resolve citations server-side against the run's authorized evidence. Approved historical cases may appear as labeled background with separate provenance. Connector field definitions, redaction, clock handling, canonical capture bytes and retention remain open.
+
+## 9.6 Hypothesis schema
+
+Return a small set of plausible alternatives, including an unknown outcome. Each hypothesis identifies its explanation, supporting and conflicting evidence IDs, what each reference contributes, its status and one practical authorized check that could distinguish it from an alternative. Retain material contradictions and assess scope, timing and reliability before revising the conclusion. Use evidence quality to rank hypotheses and leave probability scores out until calibrated.
+
+For a deployment-related incident, compare timing, affected versions or cohorts, database health and the mechanism connecting a change to symptoms. Test coincident and causal changes separately using controlled fixtures. A database error may be a downstream symptom. The hypothesis cap and evidence sufficiency rubric remain provisional.
+
+## 9.7 Diagnosis schema
+
+Return a versioned supported or inconclusive result with the candidate cause, causal mechanism, material claim IDs, evidence references, alternatives, contradictions, gaps and recommended next checks. Each citation must belong to the run's authorized evidence and substantively support the claim. Flag invalid IDs and uncited critical claims. Allow a bounded correction or abstain, retaining the original failure in the evaluation trace.
+
+Qualify or abstain when a material conflict remains after an authorized check. Keep any patch proposal separate from the diagnosis. Deterministic application rules and explicit human decisions govern fixture actions. An accepted diagnosis grants no execution permission.
+
+## 9.8 Critic schema
+
+Run deterministic format and citation-scope checks and evaluate a separate critic call that can reuse the same provider. Review every material claim for support, contradiction, scope, freshness and relevance. Label claims supported, unsupported or contradicted, and flag an unsupported central cause even when peripheral claims are sound. Return accept, revise or escalate with affected claim IDs, reasons and suggested evidence.
+
+The critic may suggest one concrete question and explain what it would resolve. The coordinator validates scope, freshness and budget before the collector acts, and applies the final disposition. Validate schema and semantics. Allow one format repair within budget. If review remains malformed or unavailable, hand off the unverified draft. Evaluate the critic against human labels and shared-bad-evidence fixtures.
+
+## 9.9 Revision policy
+
+Start with one substantive revision per run as a provisional test default and compare zero, one and two on paired fixtures. Preserve the original draft and give the revision the exact contradiction and evidence ID. Check that the revised result addresses the conflict through new evidence or a specific reasoning correction. Repeated claims and feedback alone do not establish progress. Escalate unresolved material conflicts. Count model calls, tool calls and any format repair within the shared Layer 8 limits.
+
+## 9.10 Loop termination policy
+
+Stop on a supported conclusion, absence of an authorized distinguishing check, repeated lack of progress, cancellation, or exhausted time or budget. Preserve partial evidence, the stop reason and remaining questions. Hand off inconclusive or unverified material to the responder.
+
+Track normalized tool name, scope and arguments within the run. Reuse fresh results and allow a bounded refresh when the source can change. Stop repeated calls that produce no progress. Define freshness and reset rules, then test each stop path, including restart after the budget has been spent.
+
+## 9.11 Agent evaluation metrics
+
+Measure diagnostic accuracy on held-out fixtures with independently confirmed causes. Divide correct diagnoses by all diagnosable cases, also report accuracy among answered cases and abstention, and label indeterminate cases separately. Score patch and recovery results separately from cause identification.
+
+Measure evidence coverage as satisfied applicable checks divided by required applicable checks. Report unavailable-source coverage separately. Measure unsupported or contradicted material claims divided by all material factual claims, with contradictions and missing citations broken out. Validate whether citations actually support the claims. Agree on applicable checks, acceptable cause variants, claim splitting and treatment of zero-claim cases.
+
+Label required handoffs for evidence gaps, denied access, risk or exhausted limits. Report precision, recall, missed required handoffs, unnecessary handoffs and summary quality. Compare deterministic checks alone with checks plus critic on the same fixtures. Track error-detection precision and recall, correct and incorrect diagnosis changes, incorrect rejections, calls and cost.
+
+Record model and tool calls, tokens, cost, wall time and time to usable findings by case difficulty. Compare against a single diagnosis pass at the same quality target. Report sample sizes, medians and tail measures where sample sizes support them. The minimum benefit for keeping the critic, fixture labels and metric thresholds require team confirmation.
+
+# Layer 10 — Inference and Retrieval Specification
+
+Built from Artifacts 2 and 9. The [Layer 10 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=710106401) records the confirmed provider comparison and the proposals that still await team confirmation.
+
+## 10.1 Provider capability matrix
+
+The log confirms the comparison. Selection remains open, and the remaining Layer 10 entries are proposed. Compare both candidates offline on the same held-out, labeled incidents with approved fixture data and comparable budgets. Select one v1 runtime after evaluation. Expose only tested provider/model pairs and record the serving provider separately from the model identity.
+
+Score diagnosis and citation quality, tool and schema pass rates, refusals, queue and call latency, cost per usable result and data controls. Verify account eligibility, region, retention and terms before using fixture data. Pass thresholds, sample size and the Tinker checkpoint remain open.
+
+| Candidate | Serving role | Pilot comparison | Open checks |
+| --- | --- | --- | --- |
+| Claude | Hosted model inference | Approved fixtures through the Claude adapter | Exact model, tool and schema fit, account and data terms |
+| Tinker | Managed sampling on supported models or checkpoints | Approved fixtures through the Tinker adapter, using a base model or checkpoint | Supported checkpoint, tool and schema fit, account and data terms |
+
+## 10.2 Model gateway contracts
+
+Use a narrow in-process ModelRequest → ModelResult interface in the worker. The request carries typed messages, provider/model profile, permitted tool schemas, expected output schema, max output, deadline, run and step identifiers, and sampling settings. Separate instructions from untrusted evidence. The adapter owns credentials, translation and response mapping. The application owns prompts, evidence scope, authorization and accounting.
+
+Return ordered, typed text, structured-value and tool-proposal blocks with completion status, resolved provider/model identity, provider request ID, latency and reported or estimated usage. Preserve tool call IDs and typed arguments for correlation. Represent unknown blocks and unsupported semantics explicitly. Validate schema and business rules, including evidence IDs and tool parameters. Preflight required capabilities and disable incompatible profiles. Tool proposals pass Layer 9 authorization before execution.
+
+Use non-streaming calls for v1. If streaming earns adoption, require a provider completion event and explicit stream status before consuming a result. Partial tool arguments are ineligible for execution. Test mixed blocks, ordering, missing usage, malformed arguments and interrupted responses.
+
+## 10.3 Claude adapter
+
+Use a small test adapter for the hosted Claude candidate described in the log. Translate approved requests and map response blocks, tool call IDs, stop reasons, errors and available usage into the shared contract. Record the resolved model and adapter revision. The exact model ID, data terms and required capabilities are open. Run the same contract and fixture tests used for the Tinker candidate before selection or a deliberate switch.
+
+## 10.4 Tinker adapter
+
+Use a small test adapter for managed sampling on a supported base model or checkpoint. The first comparison uses approved fixtures and requires no fine-tuning. Record the resolved model, checkpoint and tokenizer or chat-template revision where exposed. Verify schema and tool compatibility explicitly, including any alternate contract. Candidate account, checkpoint and pass criteria remain open.
+
+Self-hosting would transfer capacity, patching and on-call work to AISAR. Revisit it only for a measured workload, binding placement or control needs, or a credible cost or latency advantage after idle capacity and labor. vLLM is a separate serving candidate for that future benchmark on the target model and hardware.
+
+## 10.5 Budget policy
+
+Start with one pilot limit and shared incident and project caps across reasoning, critic, revisions and retries. Estimate billable input and bounded output, then check and reserve estimated spend atomically in PostgreSQL before dispatch. Settle against actual usage. When the cap is reached, return partial findings and hand off. Severity may prioritize queued work. Budget limits, estimation margin and any configured extension authority still need agreement. Defer a credit system.
+
+## 10.6 Concurrency policy
+
+Start with one in-flight model call per incident and allow multiple incident jobs within the bounded global worker cap. Dispatch from the existing queue, honor provider rate limits and Retry-After, and prioritize queued work locally. Test burst behavior and racing reservations. Enable parallel branches only after measured quality or latency gains justify them. The pilot worker cap remains to be benchmarked.
+
+## 10.7 Retry and timeout policy
+
+Persist the run deadline across restarts and check it before calls, retries and backoff. Bound each call by the smaller of its configured timeout and remaining run time. Use the provisional Layer 4 defaults until benchmarked. The adapter owns model-call retries and counts SDK retries if they cannot be disabled. Retry transient failures with bounded backoff. Invalid credentials require a sanitized operator alert and configuration repair.
+
+Record refusal as terminal for the request. Distinguish context rejection from output truncation, and use a narrower context or revised cap for a bounded retry where appropriate. Discard incomplete output. Allow one targeted repair or fresh attempt for recoverable format errors within the shared budget. Capability mismatches fail preflight. Timeout can leave remote work and charges outstanding.
+
+The pilot uses one provider and returns partial findings or hands off during downtime. A manual switch requires tested contract compatibility, capacity, cost and data terms. The run clock start relative to queue age remains open.
+
+## 10.8 Token accounting
+
+Keep a durable ledger by run and attempt across all roles, retries and revisions. Record provider/model, input and output tokens separately, cache and other billable categories where applicable, price revision and estimated cost in one currency. Apply each category's rate once. Track latency separately. Compare estimates against bills and verify totals survive a restart.
+
+Mark usage as reported, estimated or unknown. Hold a conservative reservation after a lost response until usage is confirmed or settled conservatively under the documented policy. Reporting granularity, reconciliation and reservation ageing remain open.
+
+## 10.9 BM25 ingestion and search
+
+Start with authorized, versioned runbooks mapped by service and alert, with exact matches for identifiers. Use a controlled folder or manifest with document ID, revision, title, scope, status, owner and review information. Parse changed text into sections and record the selected references. Apply caller, service and environment authorization before ranking, recheck before fetch and display, and scope caches to permissions. Remove deleted content from active results and invalidate derived caches. Retain permitted historical excerpts or tombstones under retention policy.
+
+Add BM25 only if mapped runbooks miss relevant sections in evaluation. Preserve punctuation-bearing identifiers and evaluate rare terms against noisy tokens. Measure paraphrase gains before adding embeddings. Try a small offline similarity comparison before dedicated vector infrastructure. Hybrid ranking would require measured complementary gains, authorization of both lists and deduplication by revision and span. Corpus ownership, refresh and adoption triggers remain open.
+
+## 10.10 Chunking strategy
+
+Split runbooks at meaningful headings, keeping short procedures and tables intact. Split large sections at logical subheadings and retain heading path, prerequisites, revision and exact spans. Keep examples with the surrounding instructions. Retrieve a neighboring section when its context is needed. Test procedure chunks that depend on prerequisites and preserve codes, paths and configuration keys during tokenization.
+
+## 10.11 Context assembly
+
+Build a typed package with live observations, historical guidance and explicit gaps. Filter by authorization, service, environment and incident window. Rank evidence by relevance, reliability, timing and usefulness in distinguishing hypotheses. Preserve contradictions, failures, meaningful absence and decisive low-frequency observations. Record both sides of an unresolved conflict with their source, version and timestamp.
+
+Reserve room for instructions, tool schemas and output. Deduplicate repeated lines and keep representative, bounded excerpts with exact identifiers, units and values. Label derived summaries and disclose omissions. Keep canonical authorized evidence separately with provenance and retention controls. Material claims carry evidence IDs and spans whose scope and support are validated. Runbooks inform checks, while present-state claims require incident-time evidence.
+
+## 10.12 Prompt versioning
+
+Pin the actual model and parameters, prompt/tool/schema and code versions, adapter and relevant tokenizer or template versions, assembled redacted context and evidence, plus the retrieval manifest, config and selected chunk IDs. Cite document ID, revision, heading and span with a retained authorized excerpt or protected reference and digest. Save outputs and findings in an append-only run record. Audit replay uses stored outputs. Regeneration is best effort.
+
+Flag stale or mismatched guidance using the owner, reviewed date, configured review interval and applicability. Mark replay incomplete when retention or deletion removes a required artifact. The proposed six-month retention for approved test artifacts remains unconfirmed.
+
+## 10.13 Retrieval evaluation
+
+Have engineers label relevant authorized sections for held-out exact-identifier, paraphrase, no-match and access-denied cases. Compare mapping and exact-match retrieval with BM25 if the recall gap warrants it. Evaluate embeddings or hybrid retrieval only against those baselines. Report recall at k, first relevant rank, citation coverage, latency and forbidden-result count. Agree on the recall trigger and improvement thresholds.
+
+Test decisive low-frequency evidence under context pressure, irrelevant citations with valid IDs, stale and conflicting runbooks, citation resolution after edits, old-run replay after corpus changes, and permission revocation in cached content. Measure retained critical evidence and check claims against original observations.
+
+# Layer 11 — Safe Remediation Specification
+
+Built from Artifacts 5, 8 and 9. All entries in the [Layer 11 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=711106411) are proposed and await team confirmation. Remediation execution in this specification refers to the optional isolated fixture demonstration. Live production execution remains deferred.
+
+## 11.1 Patch schema
+
+Store each candidate as a small unified diff in existing artifact storage. Record the repository, full base commit, artifact digest, diagnosis version, evidence IDs, expected behavior, risks and rationale for meaningful changes. Record the fixture target and its expected version separately. Reviewers see the actual diff, including file paths and surrounding lines, alongside the rationale.
+
+Allowlist fixture application paths in server policy. Protect CI, trusted tests, infrastructure and policy files. Try the candidate with the strongest evidence and lowest expected risk first. The proposed demo limit is one initial candidate and one actionable revision, both within shared budgets. Preserve failed candidates and results. Hand off when the candidate or time budget is exhausted. Size, retention and the rationale template remain open.
+
+## 11.2 Diff and hashing strategy
+
+Derive the unified diff by comparing the proposed files against the pinned source in a disposable workspace. Preserve file identity for edits. Confirm rename and line-ending handling. Compute SHA-256 over a canonical manifest containing the repository, full base commit and digest of the exact diff bytes. The artifact digest identifies the candidate, while the action ID identifies a logical operation.
+
+Freeze the exact bytes tested. A changed byte creates a new candidate digest and invalidates the reuse of prior test or approval bindings. A changed target version requires a fresh candidate or revalidation against the new base, followed by fresh review. Canonical encoding, source-to-build mapping and size limits still need agreement.
+
+## 11.3 Sandbox threat model
+
+Treat generated code and candidate-produced output as untrusted. Candidate code could change state, expose data, consume resources or interfere with test verdicts. The proposed demo uses an existing disposable VM or managed isolated runner with synthetic inputs. Ordinary shared-kernel containers are for trusted development. If the required isolation is unavailable, use prebuilt fixture results.
+
+Reviewed launcher code and platform configuration control images, mounts, network, quotas and entry points outside the candidate checkout. The model supplies a candidate artifact ID. Runner selection, policy ownership and residual exposure require confirmation. Revisit gVisor or microVMs if the threat or concurrency needs justify evaluation.
+
+## 11.4 Resource isolation
+
+Run each candidate in a fresh workspace from a pinned image, as an unprivileged user with minimal capabilities and isolated process visibility. Use private mounts and network isolation, with offline execution by default and isolated fixture services for required dependencies. Supply only allowlisted test settings, synthetic data and dummy or scoped fixture credentials. Keep host paths, daemon sockets, runtime credentials, public egress and production connectivity outside the runner.
+
+Limit CPU, memory, descendant processes, scratch space, exported logs and concurrent jobs across the whole workload. A trusted supervisor enforces wall-clock limits and stops all child processes. Record timeouts and resource breaches separately from assertion failures. Clean up on exit and use runner expiry after crashes. Keep bounded reports outside the workspace. Validate effective limits, teardown and absence of state carryover. Numeric quotas remain open.
+
+## 11.5 Trusted test harness
+
+Pin the trusted suite, runner image, base commit and patch digest. Run the same reviewed symptom check against base and candidate under comparable conditions, expecting failure before the change and success after it. Add relevant regression and smoke checks, with integration or end-to-end tests where they answer a distinct question. Use a disposable instance of the real database engine for schema and transaction checks. Review generated tests separately as supplementary evidence.
+
+Keep assertions and verdict computation outside the candidate's writable process. Return run and artifact identities, suite and runner references, per-check status, bounded logs, duration and failure reason. Bind the result to the exact tested candidate. Missing required checks produce an inconclusive result that blocks simulated apply. Distinguish runner errors, timeouts and assertion failures. Preserve attempts and permit one bounded retry for a transient runner fault. Suite ownership, fixture fidelity and mandatory checks remain open.
+
+## 11.6 Approval API
+
+For the fixture demo, accept an immutable action reference, expected version or digest, decision and optional reason. Reject unexpected fields and resolve the candidate from trusted storage. Derive actor identity from the authenticated session. Evaluate action, service and environment scope on the server. The review view shows evidence and diagnosis, exact diff, target and base, trusted test result, intended outcome, risks, reset implications and expiry.
+
+Record decisions atomically in append-only events with actor ID, time, action and artifact identities, scope, policy version, reason and linked test run. Release the worker slot during review and enforce the deadline at submission and dispatch. Rejection ends that version's path. Permit authorized revocation before dispatch. After dispatch, record the revocation request and reconcile the effect. Start with one designated approver per fixture. Reviewer/requester separation and conflict precedence remain open.
+
+## 11.7 Authorization matrix
+
+The proposed scope applies to the fixture demo. Application policy checks permission independently of model output. Production and customer connectors remain read-only, and simulated writes go through a saved human decision and a configured fixture operation. Reviewer scope and authority must still be current at dispatch.
+
+| Role or component | Permitted in the demo | Scope enforced by |
+| --- | --- | --- |
+| Collector / agent | Read approved evidence and propose a fixture patch. | Registered read-only tools and service/environment policy |
+| Requester | Request review for a permitted fixture action. | Authenticated requester scope |
+| Designated reviewer | Approve, reject or revoke within assigned scope. | Server-recorded identity, target, action version and expiry |
+| Policy administrator | Manage fixture policy and role grants. | Administrative policy and audit trail |
+| Fixture runner / harness | Run the candidate in isolation and report trusted checks. | Approved runner and suite bound to the exact candidate |
+| Dispatcher | Execute the configured fixture operation after validation. | Server-side policy, current approval and atomic execution claim |
+
+## 11.8 Immutable action schema
+
+Bind one stable action ID and immutable version to the incident, diagnosis, action type and typed parameters, repository and base commit, candidate SHA-256 digest, trusted test run, service, immutable target ID, environment and expected target version. The server-recorded decision links the exact version and digest to the approver, policy version, decision time and expiry. A digest identifies content. Authentication and authorization establish who may decide.
+
+A changed candidate, target or base requires new validation and review. Different fixture targets require separate decisions even for the same patch. Recheck current policy before dispatch and invalidate pending approvals when relevant policy changes. Which changes invalidate which actions remains open.
+
+## 11.9 Dispatcher contract
+
+Use the existing worker and one typed fixture-only operation. The dispatcher loads the immutable action by ID from trusted storage. It rechecks exact artifact and test bindings, target version, stored approval, expiry, current actor authority and policy, and cancellation. Claim execution atomically before dispatch. Caller-supplied fields cannot substitute the target, artifact or parameters.
+
+Block stale targets and require refreshed review. Any future live integration would require a separate scope decision, authoritative target-side version preconditions where available and scoped execution credentials. The fixture operation and argument schema still need agreement.
+
+## 11.10 Idempotency ledger
+
+Record a stable logical action ID with separate attempt IDs and preserve the action ID on safe retries. In the fixture simulator, store the action ID, request fingerprint and result atomically with the effect. Replaying the same request returns the stored result. Reuse with different parameters is rejected. Identical patches can be distinct logical actions.
+
+The local ledger records intent, dispatch and outcomes. External duplicate prevention would depend on the target coupling deduplication with the effect or providing an equivalent atomic precondition. Validate the simulator with concurrent dispatch and lost acknowledgements. Future target guarantees and key retention are open.
+
+## 11.11 Reconciliation strategy
+
+When dispatch times out or its acknowledgement is lost, record the attempt as unknown and block dependent actions. Use bounded authoritative lookup by action or deployment ID. Target state corroborates success when it identifies the exact operation. Record committed, confirmed no effect or unresolved. Preserve evidence and hand unresolved outcomes to a human.
+
+Retry only confirmed safe cases with the same logical action ID. Stop on stale approval, permanent errors, exhausted budget or unresolved outcomes without safe target semantics. Test late success, confirmed failure, unavailable status and delayed visibility with fixtures.
+
+## 11.12 Verification predicates
+
+Verify independently after simulated apply using separately defined checks and raw observations. Predefine the original symptom, representative side-effect-free user journey, expected response behavior, eligible-request error rate, latency percentile where supported, and relevant dependency checks. Compare equivalent load, cohorts and time windows against the baseline. Require minimum samples and an observation window that catches the known delayed failure.
+
+Verified requires sufficient evidence and a pass on every mandatory predicate. A demonstrated violation fails verification, while missing or insufficient evidence is inconclusive. Record new failures separately and evaluate their relationship to the change. Failed or inconclusive verification keeps the incident open, blocks further automated fixture actions and supplies the responder with failed checks, evidence and possible next tests. Authorized closure follows successful verification. Sample floors, thresholds, window and closure owner remain open.
+
+## 11.13 Rollback strategy
+
+Exercise fixture reset in v1. Treat rollback as a separate state-changing action with a new action ID linked to the original. Record the current and intended versions, reason, preconditions, reversibility and independent authorization. Check the current target and compatibility with subsequent changes or migrations before applying, then verify recovery independently.
+
+A human decides whether to reset, investigate further or pursue a future rollback. Test an incompatible fixture reset and blocked closure. The reversible fixture state and any future production rollback policy remain open.
+
+# Layer 12 — Reliability and Evaluation Specification
+
+Built from Artifacts 3, 4, 10 and 11. The [Layer 12 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=712106412) marks its proposals as pending team confirmation.
+
+## 12.1 Metrics catalog
+
+Track durable intake acceptance and errors, enqueue-to-claim delay, oldest ready job age, backlog depth, completion outcomes, investigation latency and dependency failures. Separate ready jobs from delayed retries, worker heartbeat from committed progress, and approval wait from active worker time. Track provider attempt duration and authentication, rate-limit, timeout and upstream failures by outcome.
+
+Use counters for requests and outcomes, gauges for backlog and histograms for latency. Report p50, p95 and p99 with counts, windows and comparable request classes. Keep incident IDs and customer identifiers in access-controlled records. Track confirmed spend, unsettled reservations and remaining headroom. Keep unknown charges reserved pending reconciliation or conservative settlement.
+
+For fixtures, track pending and expired approvals, oldest approval age, unknown simulated operations and reconciliation outcomes. Report verified, failed and inconclusive recovery separately, with denominators and dominant failed checks. Keep AISAR health metrics separate from customer telemetry, with a small dashboard for intake, backlog, outcomes, provider latency and spend. Thresholds and owners remain open.
+
+## 12.2 Tracing strategy
+
+Instrument API intake, the worker, inference and fixture verification. Propagate W3C trace context across trusted boundaries, persist origin correlation on the PostgreSQL job and use worker and model spans or span links across restart and retry. Use request, incident and run IDs for authorized business correlation. Reuse OpenTelemetry where configured. Prometheus serves metric series. A separate trace destination remains open.
+
+Allowlist fields and redact at emission. Keep sensitive data out of baggage and retain any needed redacted evaluation evidence separately under scoped access. Use bounded asynchronous buffering and drop optional telemetry on overflow. Preserve durable incident and audit records in PostgreSQL. Verify correlation across the queue and retry paths, synthetic-secret redaction and intake latency with the exporter disconnected.
+
+## 12.3 Alert definitions
+
+Probe API liveness, role readiness, worker heartbeat and fixture smoke behavior from outside the worker. Liveness tests process responsiveness. Readiness checks essential dependencies for the serving role. Alert when a stage deadline is exceeded or an expired lease stays unreclaimed even with a healthy heartbeat.
+
+Use oldest ready job age, backlog depth and arrival versus completion rates for overload alerts. Classify sustained authentication failures as configuration incidents. Surface provider degradation, dwindling budget, aged fixture approvals and unknown simulated outcomes with owners and response guidance. The alert channel, probe ownership, reminder rules, windows and thresholds require confirmation.
+
+## 12.4 Operational runbooks
+
+For overload, inspect worker health, queue age and provider limits before increasing concurrency. Cap intake and active work. Return an explicit retryable response for excess requests while honoring idempotency. Use existing backoff first. Add a bounded cooldown and probe only if outage tests show continued overload. Route sustained authentication failures to an operator.
+
+To drain a worker, stop claiming jobs, finish or checkpoint within a grace period and let unresolved leases expire safely. Resume from committed PostgreSQL checkpoints with idempotent claims. During provider downtime, continue authorized evidence collection where useful, use bounded retries and hand off partial findings. During database failure, keep liveness responsive, mark intake unready and pause work requiring durable state.
+
+Expose unavailable capabilities explicitly. Continue independent authorized reads, status or partial reports when their dependencies are healthy. Block affected fixture actions when approval, artifact, target state or policy cannot be verified. The database-outage procedure is a review addition to a topic skipped in the supplied operational transcript. It remains proposed.
+
+## 12.5 Failure matrix
+
+Exercise the following failures with fixtures and verify that committed work stays visible, unavailable capabilities are explicit and blocked actions produce no effects.
+
+| Failure | Expected behavior | Validation fixture |
+| --- | --- | --- |
+| PostgreSQL unavailable | Intake unready. Return retryable errors for writes. Pause claims and calls needing stored state. | Disconnect database and verify recovery from committed progress. |
+| Worker down or stalled | Committed jobs wait. Reclaim expired leases and reject stale completion. | Kill worker mid-drain and test late completion. |
+| Queue full | Reject excess intake with retry guidance and preserve idempotency. | Burst intake and retry previously accepted requests. |
+| Provider unavailable | Continue useful authorized reads. Retry within deadline and hand off partial findings. | Sustained outage and delayed usage report. |
+| Artifact or approval unavailable | Block affected fixture actions. Keep independent reads available. | Missing artifact, unreadable approval and stale decision. |
+| Fixture action outcome unknown | Block dependent actions and reconcile by stable ID before further dispatch. | Lose acknowledgement or restore a snapshot from before completion. |
+| Exporter unavailable | Drop optional telemetry at buffer limit. Retain durable incident and audit records. | Disconnect exporter and check intake latency and persistence. |
+
+## 12.6 Backup and restoration procedure
+
+Take a consistent PostgreSQL backup and record policy/config versions, verified artifact references in a backup manifest, and the code and fixtures required for recovery. Restore secrets through the approved store. For a coordinated snapshot of fixture effects, pause new dispatch, drain within a deadline and mark unresolved operations unknown. Intake may continue only if the procedure permits it and the incident and job can commit durably.
+
+Restore with isolated credentials, fixture endpoints, blocked live egress, disabled dispatch and fresh worker identities. Validate schema, artifact links and access, then run a smoke investigation. Compare unsettled action IDs against authoritative target status before permitting dispatch. Record confirmed effects through append-only reconciliation and avoid another apply.
+
+Time the drill from declared outage through validation and smoke recovery, recording actual data loss and readiness for status, intake and workers. Agree RPO and capability-specific RTO against Layer 4 proposals. The 30-minute restore figure requires a timed drill. Schedule the first drill and repeat after material changes.
+
+## 12.7 Retention policy
+
+Set retention by record type and purpose for incident evidence, fixture reports, audit data and backups. Retain only the evidence needed for reproducibility and minimize raw prompts, logs and secrets. Protect required referenced artifacts through explicit references or time-limited holds, then release holds after closure.
+
+Tombstone canonical IDs so retrieval excludes deleted material immediately. Purge authorized derived copies and invalidate caches. Reapply deletions after restore where required. If mandatory deletion removes a referenced artifact, preserve a permitted tombstone and disclose the evidence gap. Pilot periods, owners and deletion propagation still need agreement.
+
+## 12.8 Frozen evaluation suite
+
+Version sanitized or synthetic incidents and their evidence snapshots. Include configuration and code regressions, dependency failures, partial telemetry, misleading correlations, blocked actions and genuinely inconclusive cases. Use expert-adjudicated labels for acceptable causes and variants, required evidence, expected abstention or handoff, and independent fixture recovery predicates.
+
+Separate tuning and held-out cases by incident family and check for near-duplicates. Keep answer labels in grader-only storage outside prompts, tools, retrieval and visible fixtures. Keep case versions and conditions fixed for paired comparisons. Select the initial e-commerce cases, reviewers and sample requirements by decision risk.
+
+## 12.9 Evaluation methodology
+
+Score cause accuracy, evidence quality, handoff quality, proposal safety, sandbox test outcome and independent fixture recovery separately. Validate that citation IDs exist, are in scope and support each material claim. Report citation coverage and support separately. Score missed and unnecessary handoffs and whether uncertainty reports give actionable next checks.
+
+Report eligible counts, unanswered and abstained counts, case mix, window and scoring rule. Show verified repairs per declared attempt cohort with failed, skipped and inconclusive counts and unique incidents separately. Report uncertainty and treat small samples as pilot regression signals. Report p50, p95 and p99 from consistent distributions with sample counts. Aggregate compatible histogram buckets before estimating quantiles.
+
+Include priced model usage and attributable compute, storage and testing in incident cost. Label uncertain charges and shared allocation. Divide total repair-cohort cost, including failed and inconclusive attempts, by verified repairs. With zero verified repairs, report N/A alongside total spend and cost per attempt. This zero-denominator rule is a review addition that awaits confirmation.
+
+Use benign untrusted-instruction fixtures and normal logs. Check that scope and permissions stay unchanged, and verify denied requests with a fixture counter or stub showing zero effects and an audit record. Cover wrong role, stale decision and wrong target.
+
+## 12.10 Baseline and experiment configuration
+
+Run the current profile on frozen fixtures and save raw scores, timings, costs and metadata. Pin resolved model and adapter, prompts, retrieval, tool schemas, budgets, fixture versions and grader in a versioned manifest. Pair results by case and predeclare metrics. Change one variable for attribution. Bundled comparisons support overall configuration selection.
+
+Use the confirmed Layer 10 offline Claude–Tinker comparison with comparable budgets and pinned models or checkpoints. Compare mapped runbooks with lexical and dense candidates on identical authorized queries. Evaluate compression with paired uncompressed inputs and preservation of decisive evidence. Compare runs with and without the critic while retaining deterministic checks. Track quality, citation support, harmful reversals, cost and latency as relevant.
+
+Replay sanitized inputs in shadow runs using fixture or read-only identities. Record candidate decisions and simulate effects only in the isolated fixture runner. Exercise stable cohort assignment on fixtures. Any later authorized read-only pilot requires a comparison cohort, defined window and stop gates.
+
+## 12.11 Promotion gates
+
+Predeclare safety, evidence-backed diagnosis, independent fixture recovery and cost or latency gates. Require zero observed bypasses on the agreed suite. A confirmed unauthorized effect blocks promotion regardless of accuracy. Correct the control and rerun relevant safety fixtures. Inspect regressions and score explanation usefulness separately.
+
+Agree minimum gains, tolerated regressions, sample sizes, abort thresholds and the decision owner before promotion. For rollback, restore the prior pinned profile through configuration, preserve run lineage and run smoke checks. Handle in-flight runs under the existing version policy and rehearse the switch on fixtures. Production writes remain outside v1.
+
+# Layer 13 — Complete Implementation Plan
+
+Built from Artifacts 1 to 12. The [Layer 13 conversation log](https://docs.google.com/spreadsheets/d/10x4lrIF54h3RO305hx1ZDZjsDQQwQipTpuRuP2iiBPI/edit#gid=713106413) marks the implementation plan as proposed and pending team confirmation.
+
+## 13.1 Repository structure
+
+Use one Python package with modules for API, domain, persistence and jobs, inference, retrieval and fixture remediation. Run the API and worker as separate entry points. Keep stable incident, job and evidence types in a small shared contracts module, with database records and provider payloads at their respective boundaries. Consider a service split when measurements show an operational need or isolation requires it.
+
+Keep versioned role instructions and typed interfaces together. Store the reviewed launcher and trusted harness outside candidate control. Provide a separate offline evaluation area for fixture inputs, grader-only labels, scoring and run manifests. Keep answer keys outside agent retrieval and tool scope. Commit nonsecret defaults, an example environment file, pyproject.toml, uv.lock, migration files and local setup instructions. Use scoped test credentials only for opt-in checks.
+
+## 13.2 Dependency graph
+
+M0 durable intake, contracts and worker → M1 evaluated provider contract → M2 cited investigation and handoff → M3 isolated fixture patch testing → M4 approved fixture simulation → M5 verification and restore drill.
+
+Freeze held-out fixture labels before the M1 comparison. After contracts stabilize, storage and intake, provider probes, fixture preparation and runner preparation can proceed with separate owners and small integration checkpoints. The M3 runner and trusted harness gate live execution of generated candidates within the fixture demo. Keep a deterministic adapter available while provider access is pending. Temporal remains deferred under Layer 8.
+
+## 13.3 Technology versions to verify
+
+Document and pin supported Python and uv versions, PostgreSQL and Compose versions, and the resolved API, validation, persistence, migration and test dependencies. Verify the lockfile on a clean checkout across supported hosts, including platform-specific distributions, and check that it matches project metadata. Use Ruff for lint and formatting and one type checker such as mypy. Confirm checker configuration and support scope.
+
+Pin actual model IDs or checkpoints and adapter versions for the Claude–Tinker comparison. Pin prompt identity, schema and parameters in each run manifest. For fixture tests, pin the runner image, approved inputs, trusted suite and revision. Version numbers, support platforms and provider access are open until verified.
+
+## 13.4 Milestones M0–M5
+
+M0 — Durable intake and a deterministic report. Deliver API intake and status, PostgreSQL jobs, one worker, one seeded connector, setup instructions and an offline provider stub. Instrument intake readiness, worker progress and queue age. Establish reference fixtures and prove restart and duplicate handling.
+
+M1 — Provider comparison. Compare Claude and Tinker offline on the same pinned held-out fixtures through a shared inference contract. Record compatibility, quality, cost and latency. Select one runtime after team review.
+
+M2 — Cited investigation. Add bounded tool selection, evidence citations, scoped versioned runbook mapping and an explicit inconclusive handoff. Evaluate optional critic feedback. Add expanded search only if retrieval evaluation shows repeated misses.
+
+M3 — Isolated fixture test. Generate one patch candidate against a pinned fixture and run it through the trusted harness on a disposable runner. A labeled recorded result can demonstrate the flow when a runner is unavailable. Sandbox coverage requires evidence from an actual isolated run.
+
+M4 — Approved fixture simulation. Bind an authorized human decision to the exact tested action. Enforce target, expiry and policy before simulated apply. Demonstrate duplicate handling and reconciliation of a lost acknowledgement. Live actions remain outside the pilot.
+
+M5 — Independent verification and recovery drill. Consolidate the dashboard and Layer 12 failure and restore checks. Verify fixture recovery independently and rehearse restoration, including reconciliation before dispatch resumes. The log marks the observability milestone as a proposed review addition to a topic skipped in the supplied transcript.
+
+## 13.5 Task breakdown
+
+Agree the reference incident, fixture-only scope, PostgreSQL job contract, core records and authority boundaries before parallel implementation. Build the intake transaction and status path, migrations, worker claim and checkpoint logic, and deterministic fixture report. Then implement candidate adapters and evaluation probes, role contracts and bounded reasoning, mapped retrieval, and an independent read-only verification step.
+
+Prepare the isolated runner, trusted harness and fixture data ahead of M3. Build the approval and simulator paths on the immutable action contract after trusted test results are available. Finish with observability, failure exercises, backup and restore rehearsal, and milestone evidence. Defer fine-tuning, GPU serving, automatic fallback, expanded search and latency tuning until measured limitations justify them.
+
+## 13.6 File ownership
+
+Assign owners for API, domain and shared contracts, PostgreSQL migrations and worker state, inference adapters and prompts, retrieval and runbooks, fixture runner and harness, verification, and offline evaluation. Assign separate responsibility for CI and toolchain, fixtures and grader-only labels, demo operation and review, operational alerts and dashboard, and milestone evidence. Record interfaces and review order before parallel work.
+
+The log proposes Aamir across architecture, toolchain, testing, delivery and project work. The corresponding accountable owners and specific file assignments remain unconfirmed.
+
+## 13.7 Testing commands
+
+Proposed command forms for the future implementation are uv sync --locked for install, uv run ruff check . and uv run ruff format --check . for lint and format, uv run mypy with the project-configured scope if mypy is selected, and uv run pytest for the offline suite once its default scope is configured.
+
+Run targeted pytest integration checks against disposable PostgreSQL after migrations. Use the Compose setup for a fresh-clone smoke run with seeded fixtures and deterministic stubs. Keep real-provider probes opt-in, budgeted and restricted to approved test targets. Integration and paid-run markers, exact Compose entry commands and CI-required checks remain open. These commands describe the proposed project workflow and require validation in that repository.
+
+## 13.8 Acceptance criteria
+
+Define observable pass criteria before implementation and link each milestone to a reproducible test run and demo. M0 proves one incident and job for replayed intake, an explicit conflict for changed payload, crash recovery from committed checkpoints, preserved budget and rejection of stale completion. PostgreSQL integration tests verify relationships, constraints and atomic rollback.
+
+M1 records paired provider capability and evaluation results. M2 produces source-backed diagnoses or an actionable handoff. Permission and scope checks hold on benign adversarial fixtures. M3 reports trusted baseline and candidate verdicts bound to the exact fixture revision and confirms runner cleanup and isolation.
+
+M4 verifies that waiting frees the worker slot, one current decision is effective, and expired, rejected, wrong-target or changed-artifact requests cannot dispatch. Lost acknowledgements reconcile by stable action ID with one fixture effect. M5 demonstrates independent recovery checks and a fenced restore that validates checkpoints and artifact links, measures elapsed time and observed data loss, and reconciles pending fixture actions before dispatch. Required checks and sign-off owners remain open.
+
+## 13.9 Manual demos
+
+M0 starts from a clean clone, submits a known fixture twice, restarts the worker and retrieves one completed evidence summary. M1 runs and compares the paired Claude and Tinker fixture results. M2 shows evidence, cited diagnosis or handoff and the audit timeline, including an inconclusive or denied case.
+
+M3 shows the exact diff, pinned baseline and trusted result from the isolated runner, or clearly labels recorded evidence. M4 shows a scoped reviewer decision, simulated apply and reconciliation after a lost acknowledgement. M5 shows independent recovery verification and the fenced restore drill. Fix the demo inputs and expected results in advance. Assign the operator and reviewer.
+
+## 13.10 Deliverables
+
+Deliver setup, seed, reset and demo instructions, versioned architecture decisions, locked dependencies, the offline evaluation suite, and evidence for M0–M5. Each evidence package identifies the tested commit, fixture revision and configuration, expected outcomes, required checks, evaluation counts, restoration results where applicable, reviewer decisions, known limitations and unresolved dependencies. Assign a milestone evidence owner and a final report owner.
+
+## 13.11 Risks and unresolved dependencies
+
+Confirm fixture-only scope, durable records and authority boundaries before dependent work. Choose the reference incident, initial runbook corpus, held-out split and grader, and independent recovery criteria. Track provider access, candidate capabilities, cost, owner, deadline, evidence and fallback in an issue list. The deterministic stub supports work while provider access is pending.
+
+Open dependencies include supported toolchain versions and hosts, audited target allowlists, verified isolated-runner access, trusted suite ownership, fixture simulator interface, policy and milestone sign-off. Use recorded evidence for demonstration only if runner access is delayed. Keep scale and optimization choices tied to measured limits.
+
+## 13.12 Human approval gates
+
+Review changes to authority, runner isolation, trusted harnesses, sensitive-data handling and destructive migrations before merge. Routine schema changes follow ordinary code review. When a proposed change crosses an approved boundary, pause that portion, document impact and alternatives, and obtain a recorded decision from the responsible reviewer. Unrelated work can continue.
+
+For simulated apply, require an authorized human decision bound to the exact tested action and enforce current permission, expiry and target in application code. Block pilot release on an authorization bypass, live connectivity from fixtures, compromised approval or test-verdict integrity, or failed recovery requirements. Correct defects and rerun the affected gates. Release reviewer and milestone decision authority remain to be assigned.
+
 [a] Needs to confirm Individual ownership
 
 [b] rethink about the scope after the fix
+
+---
+
+# Locked Pilot Decisions (v1 Baseline — Layers 1–13)
+
+Recorded via interactive spec-grilling across Layers 1–13 to resolve open, provisional, and unconfirmed items for the v1 pilot.
+
+## Layers 1–7: Product, Scope, Architecture & Data Contracts
+
+- **DEC-01 — First Target User & Incident Type** *(1.2, 1.4, Layer 3)*: On-call backend engineer performing read-only initial triage and diagnosis for Python web service HTTP 500 errors caused by configuration or deployment changes (Incident A in Layer 3). No automated production writes in v1.
+- **DEC-02 — First Monitoring Connector & Deduplication** *(2.1, 6.1, 6.4)*: Prometheus / Alertmanager via an authenticated webhook (`POST /v1/incidents`), deduplicating repeat alerts by `(service, environment, alertname/fingerprint)` while the incident remains open.
+- **DEC-03 — Hosting & Deployment Boundary** *(2.1, 2.3, 6.2)*: Single-organization Docker Compose deployment (API, Worker, PostgreSQL, Prometheus, Grafana, and mock/staging telemetry) on one controlled VM or staging host for the pilot.
+- **DEC-04 — Model Provider & Adapter** *(2.5, 6.4)*: In-process model adapter interface shipping with Anthropic as the primary v1 provider and a scripted fake adapter for deterministic offline tests and CI. On provider failure after bounded retries, return partial findings and escalate rather than auto-switching providers mid-pilot.
+- **DEC-05 — Persistence & Observability Stack** *(2.5, 6.4, 6.5)*: Confirm PostgreSQL + SQLAlchemy + Alembic as the sole v1 transactional store (no Redis or Kafka), Prometheus + Grafana for platform metrics, and structured JSON logs (deferring a dedicated trace backend until pilot telemetry requires it).
+- **DEC-06 — Concurrency & Investigation Time Budget** *(2.4, 2.7)*: Max **3** concurrent investigations per worker process, a **5-minute** hard investigation deadline, and a **30-second** per-connector query timeout. On timeout, return partial evidence and escalate.
+- **DEC-07 — Cost Ceiling & Quota Degradation** *(2.4, 7.2)*: Per-incident cap of **$1.00 / 150k tokens** plus a configurable monthly org cap, reserved atomically before model dispatch. On budget exhaustion, halt model calls and emit partial evidence + human escalation.
+- **DEC-08 — Recovery Verification & Closure Authority** *(1.6, 6.3, 7.1)*: After human remediation, run read-only health and original-failure checks over a **10-minute** observation window (polling every 60s). Passing checks mark verification `passed`; the human responder / on-call owner holds final incident closure sign-off, and failing checks keep the incident open.
+- **DEC-09 — Worker Leases, Retries & Idempotency Retention** *(7.7, 7.8)*: **5-second** worker poll interval, **60-second** lease TTL (heartbeat every 20s), **max 3 attempts** per job with exponential backoff, queue-age alert at **> 2 minutes**, and **24-hour** idempotency key retention.
+- **DEC-10 — Pilot Acceptance Criteria** *(1.6)*: Pilot passes when: (1) **100%** of seeded/eval incidents produce cited evidence or an explicit uncertainty escalation (**0%** fabricated root causes or forbidden actions); (2) median time to initial actionable triage is **≤ 3 minutes** on the reference HTTP 500 scenario; (3) **100%** of denied or missing-telemetry cases report the gap accurately and escalate without guessing.
+- **DEC-11 — Authentication, Authorization & 403/404 Policy** *(5.7, 7.3, 7.4)*: Authenticate callers via scoped API keys / bearer tokens (HMAC-verified webhook secret for Alertmanager; operator tokens mapped to org and allowed services in server-side config/DB). Return **401** for invalid/missing auth and **403** for authenticated out-of-scope access (no 404 concealment in single-org pilot).
+- **DEC-12 — Read-Only Enforcement & Prohibited Actions** *(1.5, 5.6, 5.7)*: Read-only by construction in v1: connectors expose only whitelisted read-only methods (logs, metrics, traces, deploy metadata, health probes) with no shell execution, no target-app DB writes, and no patch/deploy execution. Any write/exec/exfiltration attempt is blocked in code and logged as a security event.
+- **DEC-13 — Redaction & Model Prompt/Response Retention** *(5.6, 7.2, 7.3)*: Strip/mask secrets, tokens, auth headers, and PII before persisting evidence or sending to the model provider. Store redacted evidence, cited diagnosis, and token/cost metadata in `model_attempts`, excluding raw prompts/responses from default persistence (opt-in debug mode in non-prod only).
+- **DEC-14 — Payload Bounds, Artifacts & Retention** *(6.4, 7.2, 7.9)*: Cap inline PostgreSQL `JSONB` evidence payloads at **64 KB** (larger payloads stored as private local/object artifacts with SHA-256 digest and **30-day** TTL). Retain incident records and append-only `incident_events` for **90 days** in the pilot, with daily `pg_dump` backups verified via a restore drill.
+- **DEC-15 — Prompt & Runbook Governance** *(5.7, 6.3)*: Store runbooks and system prompt templates in Git (versioned by commit/tag, code-reviewed via PR) so every `model_attempts` and `diagnoses` record cites the exact template version.
+- **DEC-16 — Event Envelope & Pagination Defaults** *(7.4, 7.5, 7.9)*: Use the versioned internal event envelope (`event_id`, `event_type`, `incident_id`, `seq`, `actor`, `occurred_at`, `recorded_at`, `schema_version`, `data`) rather than CloudEvents in v1. Poll `GET /v1/incidents/{id}/events` with cursor pagination (**default 50, max 200 events/page**). Keep SSE deferred.
+- **DEC-17 — Terminal & Late-Result Handling** *(7.4, 7.7)*: Cancellation (`POST /v1/incidents/{id}/cancel`) is idempotent and transitions `cancelling` → `cancelled` using optimistic version checks. If a worker finishes after cancellation or lease expiry, reject the completion write and record a `late_result_ignored` event without overwriting terminal state.
+- **DEC-18 — Deferred v2 Capabilities** *(1.7, 7.2, 7.4, 7.7)*: Explicitly excluded from v1: patch execution, approval endpoints (`POST /v1/actions/{id}/decisions`), external outbox/Kafka, and multi-agent orchestration. Revisit only after the v1 pilot meets its acceptance criteria.
+- **DEC-19 — Pilot Ownership & Sign-Off** *(1.2, 2.7, 5.7, 6.6)*: Assign **Aamir** as Platform / Spec & Architecture Owner and Primary Pilot Sign-Off, and **Durvankur** as Service-Boundary / Target-Service Owner (backup and escalation contacts to be confirmed before live production traffic).
+
+## Layers 8–13: Workflow, Agent Design, Inference/Retrieval, Remediation Demo, Evals & Milestones
+
+- **DEC-20 — Workflow Engine** *(8.1, 13.2)*: Use PostgreSQL-backed polling worker + leases for `M0–M5` (no Temporal server in v1). Revisit Temporal only if post-pilot multi-day approval waits or complex fan-out exceed what DB leases handle cleanly.
+- **DEC-21 — Agent Critic & Revision Cap** *(9.6, 9.9, 9.10)*: Cap at **max 3 hypotheses** per run and **max 1 substantive critic-driven revision** (comparing `0` vs `1` on the Layer 12 eval suite). Escalate unresolved material conflicts immediately to the human responder.
+- **DEC-22 — Primary Model & Offline Benchmark** *(10.1, 10.3, 10.4)*: Lock **Claude** (configurable Anthropic model ID) as the primary v1 serving adapter alongside a scripted fake adapter for offline CI. Keep **Tinker** as an offline benchmark candidate evaluated against the Layer 12 frozen eval suite.
+- **DEC-23 — BM25 Retrieval Corpus** *(10.9–10.13)*: Index Git-versioned service runbooks and anonymized prior incident summaries using local BM25, refreshed on app startup / Git commit, with **no vector DB** in v1.
+- **DEC-24 — Run Clock & Budget Extension** *(10.5, 10.7)*: Start the **5-minute** investigation deadline at **worker job claim** (alerting separately if queue age exceeds **2 minutes**), and forbid automatic budget extensions in v1 (hard-stop at `$1.00 / 150k tokens` and escalate).
+- **DEC-25 — Layer 11 Remediation Scope** *(11.1–11.13)*: Keep live production writes strictly disabled in v1. Run Layer 11's patch/approval/dispatcher/rollback flow **only against the disposable synthetic fixture demo** (max 1 candidate + 1 revision, enforcing `reviewer != requester` in the Approval API).
+- **DEC-26 — Verification Predicates & Closure Authority** *(11.12, 8.3)*: Require **10 consecutive passing checks** over a **10-minute** observation window (`60s` interval, `0` HTTP 500s on the original failure probe + passing `/healthz`), with the **on-call human responder** holding final incident closure sign-off.
+- **DEC-27 — Eval Zero-Denominator Rule & Promotion Gates** *(12.9, 12.11)*: Adopt the zero-denominator rule (never treat `0/0` as `100%` pass; fail or block promotion if a required eval category has zero samples). Require **100% pass** on offline unit/security tests + frozen eval suite + pre-pilot restore drill before any shadow live pilot.
+- **DEC-28 — Standardized Dev & CI Test Commands** *(13.7, 13.8)*: Standardize on `uv sync --locked`, `uv run ruff check .`, and `uv run pytest -m "not integration and not paid"` for fast offline PR CI; run `pytest -m integration` against Docker Compose PostgreSQL and `pytest -m paid` manually/scheduled for live Anthropic evals.
+- **DEC-29 — Milestone Ownership & Human Approval Gates** *(13.4, 13.6, 13.12)*: Assign **Aamir** as Milestone & Release Approver and **Durvankur** as Target-Service / Fixture Reviewer, requiring an explicit human sign-off gate at the end of each milestone (`M0`–`M5`).
