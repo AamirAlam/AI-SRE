@@ -5,13 +5,7 @@ A responsive, clickable mock website based on [`../spec.md`](../spec.md), with t
 ## Run
 
 No installation or build is required. Use Python 3:
-
-```sh
-cd /Users/durvankur/WORK/AI-SRE/mockup
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Open [the local preview](http://127.0.0.1:4173). Alternatively, `npm run dev` starts the same server. `npm run check` checks JavaScript syntax.
+ Alternatively, `npm run dev` starts the same server. `npm run check` checks JavaScript syntax.
 
 ## Design
 
