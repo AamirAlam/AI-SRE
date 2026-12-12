@@ -1,0 +1,32 @@
+{
+  "task": "T-01",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "374c78e9-4f72-4c18-9317-633ca1d063cd",
+  "command": "uv run pytest -m 'not paid' tests/intake",
+  "started_at": "2026-12-12T16:23:05.386Z",
+  "observed_at": "2026-12-12T16:23:06.800Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 4 items\n\ntests/intake/test_intake.py ....                                         [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/aamir/Downloads/ai-engg/AI-SRE/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 4 passed, 1 warning in 0.70s =========================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "2f72ccd39f58c01c7a14a3d3872f23332709d3d3",
+    "dirty": true
+  },
+  "source_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+  "before_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+  "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "5207f13ce4ebb9bd864cfbdc1b2a455d36b50e7cefd0dd7626390707c88df0b7"
+}
