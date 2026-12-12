@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "AI-SRE",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "Deliver the AI SRE v1 pilot for on-call backend engineers to triage Python HTTP 500 incidents through durable alert intake, scoped read-only evidence collection, cited diagnosis or escalation, and independent recovery verification. Remediation exercises are confined to disposable synthetic fixtures.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-12T07:08:27.803Z",
+    "updated_at": "2026-12-12T07:08:33.449Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "discovery",
+    "status": "active",
+    "active_task": "SPEC-1",
+    "blocker": null,
+    "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-12-12T07:08:27.808Z",
+    "spec_check": null,
+    "plan_check": null,
+    "plan_approval": null
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "draft",
+      "requirements": [],
+      "source_hash": null,
+      "approval": null
+    }
+  ],
+  "assumptions": [],
+  "invariants": [],
+  "decisions": [
+    {
+      "id": "DECISION-3df72ce1",
+      "title": "Provisional Layer 4 targets remain pilot measurements",
+      "text": "Measure and report the provisional Layer 4 intake and queue latency targets and recovery objectives during the pilot. Document observed results, missed targets, and measurements that could not be run. These provisional targets do not gate acceptance for now. Locked pilot decisions DEC-01 through DEC-29 continue to apply.",
+      "status": "accepted",
+      "source": "Project owner clarification in Codex on 2026-12-12; spec.md sections 4.4 and 12.6.",
+      "recorded_at": "2026-12-12T07:08:33.308Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "knowledge": [],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null,
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T07:08:27.808Z",
+      "updated_at": "2026-12-12T07:08:27.808Z"
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [],
+  "attempts": [],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-12-12T07:08:33.404Z",
+    "revision": {
+      "commit": "31248a76f0270fabf557b10d3119a0903fb8569a",
+      "dirty": true,
+      "source_hash": "331f8eda3d3eb3e6ad87ea619ae8802d36a31b71fd84cd628667c16f6ddfbfe7"
+    },
+    "active_task": "SPEC-1",
+    "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md."
+  },
+  "legacy": null
+}
