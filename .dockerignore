@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!migrations/
+!migrations/**
+!src/
+!src/ai_sre/
+!src/ai_sre/**
+**/__pycache__/

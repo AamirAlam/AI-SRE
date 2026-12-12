@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T07:08:27.803Z",
-    "updated_at": "2026-12-12T07:08:33.449Z"
+    "updated_at": "2026-12-12T16:23:48.851Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,29 +23,108 @@
     }
   },
   "lifecycle": {
-    "phase": "discovery",
+    "phase": "build",
     "status": "active",
-    "active_task": "SPEC-1",
+    "active_task": "T-01",
     "blocker": null,
-    "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md."
+    "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged."
   },
   "commands": {},
   "workflow": {
     "type": "new-product",
     "started_at": "2026-12-12T07:08:27.808Z",
-    "spec_check": null,
-    "plan_check": null,
-    "plan_approval": null
+    "spec_check": {
+      "at": "2026-12-12T08:26:53.217Z",
+      "source_hash": "21c26d0e00cd90af7500fa5100a41987ca97f4049b3289378772577e52a94e99",
+      "requirements": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05",
+        "NFR-06",
+        "NFR-07"
+      ]
+    },
+    "plan_check": {
+      "at": "2026-12-12T08:28:52.362Z",
+      "source_hash": "cef6d088e4d22b520d0970a535d291dd8a11e34d2da878ce7dafb329c2299cdc"
+    },
+    "plan_approval": {
+      "human": "Aamir",
+      "reason": "Aamir replied \"continue\" to the request to approve the checked 13-task Genesis plan. This approval applies to the plan only.",
+      "at": "2026-12-12T12:54:43.810Z",
+      "source_hash": "cef6d088e4d22b520d0970a535d291dd8a11e34d2da878ce7dafb329c2299cdc"
+    }
   },
   "artifacts": [
     {
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "draft",
-      "requirements": [],
-      "source_hash": null,
-      "approval": null
+      "status": "approved",
+      "requirements": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05",
+        "NFR-06",
+        "NFR-07"
+      ],
+      "source_hash": "21c26d0e00cd90af7500fa5100a41987ca97f4049b3289378772577e52a94e99",
+      "approval": {
+        "human": "Aamir",
+        "reason": "Aamir replied \"looks good\" to the explicit request to approve the checked mapped specification and the three proposed resolutions for webhook signing, after-closure recurrence and triage timing.",
+        "at": "2026-12-12T08:27:05.287Z",
+        "source_hash": "21c26d0e00cd90af7500fa5100a41987ca97f4049b3289378772577e52a94e99"
+      }
     }
   ],
   "assumptions": [],
@@ -60,6 +139,26 @@
       "recorded_at": "2026-12-12T07:08:33.308Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-dea0b3cc",
+      "title": "Pilot webhook signing, recurrence and triage timing",
+      "text": "Aamir accepted the trusted signing hop for Alertmanager, retaining DEC-11 body HMAC and using signed synthetic M0 requests until the real sender is tested. Start a new incident for recurrence after closure and link the prior incident as history. Measure time to first actionable evidence-backed report from durable receipt and report queue time separately.",
+      "status": "accepted",
+      "source": "Owner Aamir replied \"looks good\" on 2026-12-12 to the explicit review of the mapped specification and these three resolutions in Codex.",
+      "recorded_at": "2026-12-12T08:27:05.148Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-0afd3a0f",
+      "title": "T-01 start authorization",
+      "text": "Aamir authorized starting T-01 by replying \"start\" to its named task handoff. Authorization covers T-01 implementation, scoped synthetic verification and opening its review PR. It does not grant unattended runner permission, authorize approval/completion/merge, or start a later task.",
+      "status": "accepted",
+      "source": "Owner reply in Codex on 2026-12-12 following the T-01 scope and acceptance handoff.",
+      "recorded_at": "2026-12-12T16:17:13.960Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [],
@@ -67,7 +166,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -80,8 +179,13 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "pass",
+          "evidence": {
+            "human": "Aamir",
+            "reason": "Aamir replied \"looks good\" to the explicit request to approve the checked mapped specification and the three proposed resolutions for webhook signing, after-closure recurrence and triage timing.",
+            "source_hash": "7fbafc357f3566977d9b5db937dbab76238d6bad0c2b24e74e412c1d4d3ec0f6",
+            "observed_at": "2026-12-12T08:27:05.287Z"
+          },
           "kind": "review"
         }
       ],
@@ -91,26 +195,1215 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T07:08:27.808Z",
-      "updated_at": "2026-12-12T07:08:27.808Z"
+      "updated_at": "2026-12-12T08:27:05.287Z"
+    },
+    {
+      "id": "T-01",
+      "outcome": "M0 — Build authenticated durable intake and the seeded incident status API",
+      "state": "active",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "pyproject.toml",
+        "uv.lock",
+        ".gitignore",
+        ".dockerignore",
+        ".env.example",
+        "Dockerfile",
+        "compose.yaml",
+        "alembic.ini",
+        "migrations",
+        "src/ai_sre/api",
+        "src/ai_sre/contracts",
+        "src/ai_sre/storage",
+        "src/ai_sre/__init__.py",
+        "tests/intake",
+        "tests/conftest.py",
+        "tests/fixtures/alerts",
+        "README.md",
+        ".github/workflows/ci.yml"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "NFR-01",
+        "NFR-04",
+        "AC-01",
+        "AC-06",
+        "AC-11"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-01-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M0 · tests/intake",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "An operator submits signed synthetic Alertmanager bodies over HTTP to the Compose API. Check 202 only after a durable incident/job commit, recover across restart, collapse concurrent duplicates, reject changed-key payloads with 409 and return 401/403 on invalid or out-of-scope access. A repeat after closure creates a new incident linked to its predecessor. Verify PostgreSQL rollback at the precommit boundary and read the status URL.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/intake",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T-01-behavior-374c78e9-4f72-4c18-9317-633ca1d063cd.json",
+            "hash": "5207f13ce4ebb9bd864cfbdc1b2a455d36b50e7cefd0dd7626390707c88df0b7",
+            "source_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+            "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+            "observed_at": "2026-12-12T16:23:06.800Z"
+          }
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T-01-offline-ci-0a45003b-beab-4002-bcf5-1f76ee6729ea.json",
+            "hash": "d1f0cea1c90726eaccfd512af91241c68abf82a8534e04029c81f11e5029f114",
+            "source_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+            "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+            "observed_at": "2026-12-12T16:23:07.912Z"
+          }
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:49.950Z",
+      "updated_at": "2026-12-12T08:28:49.956Z",
+      "base_manifest": {
+        ".DS_Store": "18ae1e3657ccf955e8c12ac03c2c715e216b3a368cd0e7911da3036cc373e08c",
+        "AGENTS.md": "a67615d8ed1ed3dd1b0d2cbf874ceb8d4a285c3335cdfc2d785ec80a06daecc1",
+        "spec.md": "7da384db2ebd9d9a006e504372ae60e4db2c7b3bb0a4d03963636c9bdf63534f",
+        "tern-drill-transcript-redacted/.DS_Store": "07ce60caac768b1cde94a7640d01cc7e8e5fcd6f1d97adeb26273064369cfb35",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c.jsonl": "0297117ef4658a17ced42dba5998f811cfd3ee4f2e0342b69eb7329826fb1268",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/.DS_Store": "1283907795fb7baf70324c7f5d59b5cedd3d6fdfcd24ef842e2d34e5e82c7b11",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/custom-title.json": "ff2814bf4dc50618d634948d42dc3b1db942de799176d9f68268a8b0fa6c994f",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.jsonl": "2056e3e5c9173146a0cd970194e629520f7b0877854dbbe42f21c252e8d06d04",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.meta.json": "3a21b2630829f4134cbe5bbb85a252b5a8af629eafa547253be2e20afb37a836",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.prefix.json": "f3a5a19114854d814465157cbc86fa6fa47b4d0ead67c919a47abad4ed067608",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.jsonl": "9c88a65828dfa62f68d2154827d9c23c3680fccdfbe492971ed1fc65e5a0a518",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.meta.json": "c5426e216093c7de57b37f12f01e7daf5e97af89b5d4d52d51d54f1b43759e94",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.prefix.json": "7a60d82166e126e203349d80b24688b3dc58639b973ed005afd682aca27c463b",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.jsonl": "75eec4a2b2f7403afb0d4280224eee004f1b8b3b5dfa6cda62f6bb11113ada01",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.meta.json": "e47cdc8784a48223355440c592b9714ab580969732b0ce16adff46c22dcdd4e6",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.prefix.json": "a93a4cb65efc1a9b17eaedab2ef3b8356375dff9751d525ab99edf1722be4bb3",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.jsonl": "5bf126acc3a93a770b3968465e98ffa2c864312d39bbd44a86b1fae4944577fe",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.meta.json": "b1fdc1be81e93789b77f7ca828015e3f62260ebe63b41f7f0259d2e78cab20ec",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.prefix.json": "b99118f6b2a38485ca5a050406cf8bb3710e91db74fc2af34435c9c515d4c14c",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/tool-results/bre6ywf1c.txt": "9a27d92383dfe3d136d5a948ecb06288702ee93fe7144e79c846af37365ef831",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/tool-results/bumknjwf5.txt": "7a32b80d6d0e06a80a8f55f4b3915d7c8cae17a5e5cd0516a4f22ec8104a1c4a",
+        "tern-drill-transcript-redacted/local-session-state.json": "eaebecbe7880a0397cd40682f740b43bbe137e4b98071721dc70691aff6b407a",
+        "tern-drill-transcript-redacted/metadata.json": "6487d88f9656c3441c1036d4729e4a0c84b31017ccf4a1cb2ba2369a97938352",
+        "tern-drill-transcript-redacted/transcript.jsonl": "0297117ef4658a17ced42dba5998f811cfd3ee4f2e0342b69eb7329826fb1268"
+      }
+    },
+    {
+      "id": "T-02",
+      "outcome": "M0 — Claim and recover leased jobs, emit a deterministic report and expose the incident timeline",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "compose.yaml",
+        "src/ai_sre/worker",
+        "src/ai_sre/storage",
+        "src/ai_sre/api",
+        "src/ai_sre/contracts",
+        "migrations",
+        "src/ai_sre/inference/fake.py",
+        "src/ai_sre/telemetry",
+        "src/ai_sre/observability",
+        "tests/worker",
+        "tests/fixtures/telemetry",
+        "README.md",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-01"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-04",
+        "FR-06",
+        "FR-08",
+        "NFR-01",
+        "NFR-02",
+        "NFR-07",
+        "AC-01",
+        "AC-02",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-02-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M0 · tests/worker",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "From a clean Compose setup submit a repeat alert, kill the worker at a committed checkpoint, reclaim the lease, and read one seeded report. Probe cancellation and late completion, ordered paginated replay, readiness during DB loss, process concurrency, attempt caps, clock at claim, queue-age alert and independent lease/heartbeat timing. Show Aamir the M0 demo and restart instructions.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/worker",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:50.262Z",
+      "updated_at": "2026-12-12T08:28:50.263Z"
+    },
+    {
+      "id": "T-03",
+      "outcome": "M1 — Enforce bounded Claude inference with atomic spend reservations and deterministic offline failure cases",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/inference",
+        "src/ai_sre/worker",
+        "src/ai_sre/storage",
+        "src/ai_sre/contracts",
+        "migrations",
+        "tests/inference",
+        "tests/fixtures/model",
+        "pyproject.toml",
+        "uv.lock",
+        ".env.example"
+      ],
+      "dependencies": [
+        "T-02"
+      ],
+      "requirements": [
+        "FR-05",
+        "FR-06",
+        "NFR-02",
+        "NFR-03",
+        "NFR-05",
+        "AC-03"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-03-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M1 · tests/inference",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Competing model calls reserve from the same incident and monthly org ceiling in PostgreSQL. A scripted provider exercises malformed responses, timeout, interrupted settlement and denial at the dollar or token bound. Assert spend cannot be double-allocated, secrets stay out of model records, no further calls occur at exhaustion and partial findings reach the responder.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/inference",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:50.484Z",
+      "updated_at": "2026-12-12T08:28:50.484Z"
+    },
+    {
+      "id": "T-04",
+      "outcome": "M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles",
+      "state": "queued",
+      "risk": "medium",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "evals/manifests",
+        "evals/fixtures",
+        "evals/grader",
+        "src/ai_sre/evaluation",
+        "tests/provider_comparison",
+        "docs/evaluation",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "dependencies": [
+        "T-03"
+      ],
+      "requirements": [
+        "FR-06",
+        "NFR-03",
+        "NFR-05",
+        "AC-03",
+        "AC-11",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Offline, versioned synthetic fixtures and locally available evaluation artifacts"
+      ],
+      "scenarios": [
+        {
+          "id": "T-04-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M1 · tests/provider_comparison",
+          "environment": "Offline, versioned synthetic fixtures and locally available evaluation artifacts",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Run paired scoring over the same pinned held-out incident families, separating grader labels from inputs. Record capabilities, quality, cost, timing, versions, sample counts and unavailable measurements. Verify missing samples block promotion and fake outputs cannot stand in for provider observations. Obtain separately authorized actual provider/checkpoint evidence and present M1 results to Aamir.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/provider_comparison",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:50.715Z",
+      "updated_at": "2026-12-12T08:28:50.715Z"
+    },
+    {
+      "id": "T-05",
+      "outcome": "M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/telemetry",
+        "src/ai_sre/evidence",
+        "src/ai_sre/artifacts",
+        "src/ai_sre/storage",
+        "src/ai_sre/api",
+        "src/ai_sre/worker",
+        "migrations",
+        "tests/evidence",
+        "tests/fixtures/telemetry",
+        "docs/operations"
+      ],
+      "dependencies": [
+        "T-04"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-08",
+        "NFR-04",
+        "NFR-05",
+        "NFR-06",
+        "AC-04",
+        "AC-06"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-05-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M2 · tests/evidence",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Collect incident-time logs, metrics, traces, deploy metadata and safe probes from scoped stubs. Observe access denial and zero prohibited effects, partial and contradictory data, source and timestamp provenance, masking before storage/model use, private artifact digest/expiry and event retention. Use benign fixtures and counters to verify the service stays read-only.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/evidence",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:50.848Z",
+      "updated_at": "2026-12-12T08:28:50.848Z"
+    },
+    {
+      "id": "T-06",
+      "outcome": "M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/retrieval",
+        "src/ai_sre/investigation",
+        "src/ai_sre/worker",
+        "src/ai_sre/inference",
+        "src/ai_sre/storage",
+        "migrations",
+        "runbooks",
+        "prompts",
+        "tests/investigation",
+        "evals/manifests",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-05"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "NFR-02",
+        "NFR-05",
+        "NFR-07",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Offline, versioned synthetic fixtures and locally available evaluation artifacts"
+      ],
+      "scenarios": [
+        {
+          "id": "T-06-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M2 · tests/investigation",
+          "environment": "Offline, versioned synthetic fixtures and locally available evaluation artifacts",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Run the reference HTTP 500, denied, incomplete and contradictory cases with local BM25. Resolve runbook/template revisions, reject unsupported citations, compare zero versus one revision and enforce three hypotheses. From durable receipt measure median time to actionable report (≤3 minutes), reporting queue time separately. Score all evidence/uncertainty, gap and zero-fabrication/forbidden-action criteria and present M2 to Aamir.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/investigation",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.005Z",
+      "updated_at": "2026-12-12T08:28:51.006Z"
+    },
+    {
+      "id": "T-07",
+      "outcome": "M3 — Test a bounded synthetic configuration change on an isolated disposable fixture",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/fixture/candidate.py",
+        "src/ai_sre/fixture/runner.py",
+        "fixtures/remediation",
+        "harness/fixture",
+        "tests/fixture_runner",
+        "docs/fixture",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-06"
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-04",
+        "AC-07",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Approved disposable isolated runner, synthetic configuration fixture, no live connectivity"
+      ],
+      "scenarios": [
+        {
+          "id": "T-07-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M3 · tests/fixture_runner",
+          "environment": "Approved disposable isolated runner, synthetic configuration fixture, no live connectivity",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Durvankur reviews the disposable target and tester-owned suite. Submit a synthetic app configuration diff for the pinned base and run equivalent trusted baseline/candidate checks. Verify base failure, observed candidate result, exact digest binding, resource bounds, cleanup, single revision limit and blocked dispatch when verdict is missing. Supply actual isolated evidence for M3 sign-off; recorded playback remains labeled.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/fixture_runner",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.172Z",
+      "updated_at": "2026-12-12T08:28:51.172Z"
+    },
+    {
+      "id": "T-08",
+      "outcome": "M4 — Bind a separate human fixture reviewer to the exact tested candidate",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/fixture/approvals.py",
+        "src/ai_sre/fixture/contracts.py",
+        "src/ai_sre/fixture/api.py",
+        "src/ai_sre/storage",
+        "src/ai_sre/worker",
+        "migrations",
+        "tests/fixture_approval",
+        "docs/fixture"
+      ],
+      "dependencies": [
+        "T-07"
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-11",
+        "NFR-04",
+        "AC-07",
+        "AC-08"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-08-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M4 · tests/fixture_approval",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "A designated reviewer accepts one exact synthetic action through the fixture-only API. Check requester separation, audit event and slot release. Rejection, cancellation, expiry, changed target, changed digest or policy revocation block release. Production-facing routes and credentials have no fixture action authority.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/fixture_approval",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.415Z",
+      "updated_at": "2026-12-12T08:28:51.416Z"
+    },
+    {
+      "id": "T-09",
+      "outcome": "M4 — Simulate one approved fixture effect, reconcile uncertainty and rehearse a separately authorized reset",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/fixture/dispatch.py",
+        "src/ai_sre/fixture/simulator.py",
+        "src/ai_sre/fixture/reset.py",
+        "src/ai_sre/fixture/contracts.py",
+        "src/ai_sre/worker",
+        "src/ai_sre/storage",
+        "migrations",
+        "tests/fixture_dispatch",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-08"
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-11",
+        "NFR-04",
+        "AC-08",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-09-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M4 · tests/fixture_dispatch",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Submit the approved fixed configuration action twice and lose one acknowledgement. Check one synthetic effect, stable logical ID, separate attempt IDs, fresh policy and version checks, and bounded authoritative lookup. Unknown outcomes block dependent work. Exercise a separately approved compatible reset and refusal of a stale reset, and show M4 evidence to Aamir.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/fixture_dispatch",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.555Z",
+      "updated_at": "2026-12-12T08:28:51.556Z"
+    },
+    {
+      "id": "T-10",
+      "outcome": "M5 — Verify recovery independently and preserve on-call closure authority",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "src/ai_sre/verification",
+        "src/ai_sre/worker",
+        "src/ai_sre/api",
+        "src/ai_sre/fixture/reset.py",
+        "src/ai_sre/storage",
+        "migrations",
+        "tests/recovery",
+        "tests/fixtures/telemetry",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-09"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-09",
+        "FR-11",
+        "NFR-02",
+        "NFR-04",
+        "AC-09"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-10-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M5 · tests/recovery",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One reference verification window of ten minutes, followed by failed/inconclusive fixture runs",
+          "observable": "After a human-applied synthetic remedy and after fixture apply/reset, poll both original failing route and /healthz every 60 seconds across ten minutes. Capture raw observations, ten consecutive passing checks and zero original-route HTTP 500s. Demonstrate failed and inconclusive outcomes remain open and passing verification awaits scoped human closure. Include an actual timed reference run.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/recovery",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.689Z",
+      "updated_at": "2026-12-12T08:28:51.689Z"
+    },
+    {
+      "id": "T-11",
+      "outcome": "M5 — Instrument the pilot and rehearse a fenced restore with unsettled fixture actions",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "compose.yaml",
+        "ops/monitoring",
+        "ops/backup",
+        "src/ai_sre/observability",
+        "src/ai_sre/worker",
+        "src/ai_sre/storage",
+        "src/ai_sre/fixture/dispatch.py",
+        "tests/restore",
+        "docs/operations",
+        "docs/demo"
+      ],
+      "dependencies": [
+        "T-10"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-08",
+        "FR-11",
+        "NFR-01",
+        "NFR-02",
+        "NFR-06",
+        "NFR-07",
+        "AC-02",
+        "AC-10"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-11-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M5 · tests/restore",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Run Prometheus and Grafana with the pilot stack and obtain daily pg_dump backup evidence. Restore only into a fenced disposable database, validate access, jobs and artifact digests, reconcile unresolved actions before dispatch, then complete a smoke investigation. Report provisional latency, data loss/RPO and capability recovery/RTO with counts, missing readings and misses. Check queue alert independent of target misses.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/restore",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:51.892Z",
+      "updated_at": "2026-12-12T08:28:51.893Z"
+    },
+    {
+      "id": "T-12",
+      "outcome": "M5 — Integrate the released slices and rehearse the complete read-only pilot from a clean checkout",
+      "state": "queued",
+      "risk": "high",
+      "owner": "6.2 Sol implementation worker",
+      "scope": [
+        "compose.yaml",
+        "ops/monitoring",
+        "ops/signing",
+        "src/ai_sre/api",
+        "src/ai_sre/worker",
+        "pyproject.toml",
+        "uv.lock",
+        "tests/system",
+        "docs/operations",
+        "docs/demo",
+        "README.md",
+        ".env.example",
+        ".github/workflows/ci.yml"
+      ],
+      "dependencies": [
+        "T-11"
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-03",
+        "FR-06",
+        "FR-08",
+        "FR-09",
+        "FR-11",
+        "NFR-01",
+        "NFR-04",
+        "NFR-07",
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-06",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-12-accept",
+          "actor": "Fresh independent 6.2 Sol acceptance tester",
+          "scope": "M5 · tests/system",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "Use the actual Alertmanager sender on the authorized controlled Compose setup with a trusted signing hop. Drive HTTP intake through cited result or handoff, inspect persisted history and authorized closure, and separately exercise the approved fixture flow. Confirm setup/seed/reset instructions, all required offline and PostgreSQL checks and separation from service targets. If real sender evidence is unavailable, record the missing result.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/system",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "postgres-regression",
+          "kind": "command",
+          "command": "uv run pytest -m integration",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:52.098Z",
+      "updated_at": "2026-12-12T08:28:52.098Z"
+    },
+    {
+      "id": "T-13",
+      "outcome": "M5 — Perform independent final system acceptance and hand the pilot evidence to the release approver",
+      "state": "queued",
+      "risk": "high",
+      "owner": "Fresh separate 6.2 Sol system acceptance tester",
+      "scope": [
+        "tests/acceptance",
+        "docs/acceptance"
+      ],
+      "dependencies": [
+        "T-12"
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05",
+        "NFR-06",
+        "NFR-07",
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "inputs": [
+        "spec.md"
+      ],
+      "environment": [
+        "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services"
+      ],
+      "scenarios": [
+        {
+          "id": "T-13-accept",
+          "actor": "Fresh separate 6.2 Sol final tester",
+          "scope": "M5 · tests/acceptance",
+          "environment": "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services",
+          "duration": "One bounded scenario run on the pinned task revision",
+          "observable": "A separate fresh Sol tester derives cases from the approved specification before inspecting implementation, launches the integrated target and independently checks the FR/NFR/AC matrix. Include frozen held-out grading, denied cases, real HTTP/status/events, isolated fixture evidence, restore and operational probes. Report every missing result and category denominator; require 100% offline/security/frozen/drill passes before shadow live consideration. Aamir receives M5 and final readiness evidence.",
+          "gate": "behavior"
+        }
+      ],
+      "gates": [
+        {
+          "id": "behavior",
+          "kind": "command",
+          "command": "uv run pytest -m 'not paid' tests/acceptance",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "offline-ci",
+          "kind": "command",
+          "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "postgres-regression",
+          "kind": "command",
+          "command": "uv run pytest -m integration",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T08:28:52.239Z",
+      "updated_at": "2026-12-12T08:28:52.239Z"
     }
   ],
   "learning_proposals": [],
   "cleanup_proposals": [],
   "controls": [],
-  "attempts": [],
+  "attempts": [
+    {
+      "id": "374c78e9-4f72-4c18-9317-633ca1d063cd",
+      "task": "T-01",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/intake",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 85516,
+      "child_pid": 85597,
+      "started_at": "2026-12-12T16:23:05.386Z",
+      "status": "passed",
+      "before_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+      "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:23:06.800Z"
+    },
+    {
+      "id": "0a45003b-beab-4002-bcf5-1f76ee6729ea",
+      "task": "T-01",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 85516,
+      "child_pid": 86034,
+      "started_at": "2026-12-12T16:23:07.028Z",
+      "status": "passed",
+      "before_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578",
+      "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:23:07.912Z"
+    }
+  ],
   "authorizations": [],
   "experiments": [],
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T07:08:33.404Z",
+    "at": "2026-12-12T16:23:48.789Z",
     "revision": {
-      "commit": "31248a76f0270fabf557b10d3119a0903fb8569a",
+      "commit": "2f72ccd39f58c01c7a14a3d3872f23332709d3d3",
       "dirty": true,
-      "source_hash": "331f8eda3d3eb3e6ad87ea619ae8802d36a31b71fd84cd628667c16f6ddfbfe7"
+      "source_hash": "b8bf65962c90faa3d8382720ec115adbe20a69a2aa90e9073c4d5c08369ce578"
     },
-    "active_task": "SPEC-1",
-    "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md."
+    "active_task": "T-01",
+    "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged."
   },
   "legacy": null
 }
