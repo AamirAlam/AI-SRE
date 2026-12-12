@@ -1,0 +1,10 @@
+{
+  "name": "ai-sre-design-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free interactive mock website based on AI-SRE/spec.md",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "check": "node --check app.js"
+  }
+}
