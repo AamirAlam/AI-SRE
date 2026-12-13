@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ai_sre
+      POSTGRES_USER: ai_sre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - intake-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_sre -d ai_sre"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Set WEBHOOK_SECRET in .env}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?Set OPERATOR_TOKEN in .env}
+      PILOT_ORG: ${PILOT_ORG:-pilot}
+      PILOT_SCOPE: ${PILOT_SCOPE:-checkout:staging}
+      OPERATOR_SCOPE: ${OPERATOR_SCOPE:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn ai_sre.api:create_app --factory --host 0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  worker:
+    build: .
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
+      SYNTHETIC_CHECKPOINT_PAUSE_SECONDS: ${SYNTHETIC_CHECKPOINT_PAUSE_SECONDS:-0}
+    command: ["python", "-m", "ai_sre.worker"]
+volumes:
+  intake-db:
