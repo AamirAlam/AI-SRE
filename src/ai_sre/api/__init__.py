@@ -5,10 +5,11 @@ import os
 import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from time import perf_counter
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import TypeAdapter
 from sqlalchemy import create_engine, select
 from sqlalchemy.engine import make_url
@@ -16,13 +17,16 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
 from ai_sre.contracts import AlertmanagerWebhook, ScopeLabel
+from ai_sre.observability import IntakeMetrics
 from ai_sre.storage import (
     IntakeConflict,
+    incident_events,
     incidents,
     intake_requests,
     jobs,
     record_intake,
 )
+from ai_sre.storage.work import request_cancellation
 
 MAX_BODY_BYTES = 64 * 1024
 REQUEST_KEY = re.compile(r"[A-Za-z0-9._:-]{1,128}")
@@ -94,12 +98,22 @@ def create_app() -> FastAPI:
 
     app = FastAPI(lifespan=lifespan)
     app.state.engine = engine
+    metrics = IntakeMetrics()
+
+    @app.middleware("http")
+    async def intake_times(request: Request, call_next):
+        if request.method != "POST" or request.url.path != "/v1/incidents":
+            return await call_next(request)
+        started = perf_counter()
+        response = await call_next(request)
+        metrics.record(response.status_code, perf_counter() - started)
+        return response
 
     @app.exception_handler(Problem)
     async def problem_response(request: Request, exc: Problem) -> JSONResponse:
         headers = (
             {"WWW-Authenticate": "Bearer"}
-            if exc.status == 401 and request.method == "GET"
+            if exc.status == 401 and request.url.path != "/v1/incidents"
             else None
         )
         return JSONResponse(
@@ -127,8 +141,8 @@ def create_app() -> FastAPI:
     def ready() -> dict[str, str]:
         with engine.begin() as connection:
             connection.exec_driver_sql("SET LOCAL statement_timeout = '2s'")
-            for table in (incidents, jobs, intake_requests):
-                connection.execute(select(next(iter(table.c))).limit(0))
+            for table in (incidents, jobs, intake_requests, incident_events):
+                connection.execute(select(table).limit(0))
         return {"status": "ready"}
 
     @app.post("/v1/incidents", status_code=202)
@@ -178,8 +192,7 @@ def create_app() -> FastAPI:
             "status_url": f"/v1/incidents/{incident_id}",
         }
 
-    @app.get("/v1/incidents/{incident_id}")
-    def status(incident_id: str, request: Request) -> dict[str, object]:
+    def authenticate_operator(request: Request) -> None:
         scheme, _, token = request.headers.get("Authorization", "").partition(" ")
         if (
             scheme.lower() != "bearer"
@@ -187,18 +200,20 @@ def create_app() -> FastAPI:
             or not hmac.compare_digest(token.encode("ascii"), operator_token)
         ):
             raise Problem(401, "unauthorized", "Missing or invalid operator credential")
+
+    def parse_incident_id(incident_id: str) -> UUID:
         try:
-            identifier = UUID(incident_id)
+            return UUID(incident_id)
         except ValueError:
             raise Problem(404, "incident_not_found", "Incident not found") from None
-        with engine.connect() as connection:
-            record = (
-                connection.execute(
-                    select(incidents).where(incidents.c.id == identifier)
-                )
-                .mappings()
-                .one_or_none()
-            )
+
+    def scoped_incident(
+        connection, incident_id: UUID, *, include_results: bool = False
+    ):
+        query = select(incidents).where(incidents.c.id == incident_id)
+        if include_results:
+            query = query.join(jobs).add_columns(jobs.c.checkpoint, jobs.c.report)
+        record = connection.execute(query).mappings().one_or_none()
         if record is None:
             raise Problem(404, "incident_not_found", "Incident not found")
         if (
@@ -206,7 +221,28 @@ def create_app() -> FastAPI:
             or (record["service"], record["environment"]) not in operator_scope
         ):
             raise Problem(403, "forbidden", "Operator scope excludes this incident")
-        return {
+        return record
+
+    @app.get("/metrics", response_class=PlainTextResponse)
+    def prometheus(request: Request) -> PlainTextResponse:
+        authenticate_operator(request)
+        return PlainTextResponse(
+            metrics.render(
+                engine,
+                org,
+                operator_scope,
+                include_intake=webhook_scope <= operator_scope,
+            ),
+            media_type="text/plain; version=0.0.4",
+        )
+
+    @app.get("/v1/incidents/{incident_id}")
+    def status(incident_id: str, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        identifier = parse_incident_id(incident_id)
+        with engine.connect() as connection:
+            record = scoped_incident(connection, identifier, include_results=True)
+        response = {
             "incident_id": record["id"],
             "service": record["service"],
             "environment": record["environment"],
@@ -218,7 +254,60 @@ def create_app() -> FastAPI:
             "first_occurrence_at": record["first_occurrence_at"],
             "last_occurrence_at": record["last_occurrence_at"],
             "previous_incident_id": record["previous_incident_id"],
-            "result_references": [],
         }
+        references = []
+        if record["checkpoint"] is not None:
+            response["findings"] = record["checkpoint"]
+            references.append("seeded-findings-v1")
+        if record["report"] is not None:
+            response["report"] = record["report"]
+            references.append("seeded-report-v1")
+        response["result_references"] = references
+        return response
+
+    @app.get("/v1/incidents/{incident_id}/events")
+    def timeline(incident_id: str, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        identifier = parse_incident_id(incident_id)
+        with engine.connect() as connection:
+            record = scoped_incident(connection, identifier)
+            cursor = request.query_params.get("cursor", "0")
+            limit = request.query_params.get("limit", "50")
+            if (
+                not re.fullmatch(r"[0-9]{1,10}", cursor)
+                or int(cursor) > 2_147_483_647
+                or not re.fullmatch(r"[0-9]{1,3}", limit)
+                or not 1 <= int(limit) <= 200
+            ):
+                raise Problem(
+                    422,
+                    "invalid_pagination",
+                    "Supply a sequence cursor and limit from 1 to 200",
+                )
+            events = (
+                connection.execute(
+                    select(incident_events)
+                    .where(
+                        incident_events.c.incident_id == record["id"],
+                        incident_events.c.seq > int(cursor),
+                    )
+                    .order_by(incident_events.c.seq)
+                    .limit(int(limit))
+                )
+                .mappings()
+                .all()
+            )
+        return {
+            "events": [dict(event) for event in events],
+            "next_cursor": events[-1]["seq"] if events else int(cursor),
+        }
+
+    @app.post("/v1/incidents/{incident_id}/cancel", status_code=202)
+    def cancel(incident_id: str, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        identifier = parse_incident_id(incident_id)
+        with engine.connect() as connection:
+            record = scoped_incident(connection, identifier)
+        return request_cancellation(engine, record["id"])
 
     return app

@@ -4,7 +4,7 @@
 
 - objective: Deliver the AI SRE v1 pilot for on-call backend engineers to triage Python HTTP 500 incidents through durable alert intake, scoped read-only evidence collection, cited diagnosis or escalation, and independent recovery verification. Remediation exercises are confined to disposable synthetic fixtures.
 - phase/status: build/active
-- active task: T-01 — M0 — Build authenticated durable intake and the seeded incident status API
+- active task: T-02 — M0 — Claim and recover leased jobs, emit a deterministic report and expose the incident timeline
 - blocker: none
 - next action: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
@@ -17,9 +17,6 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 0aafaadf88a7b6403774042d84a3637395cc7e7ba15b6c876f248e4ce7685eaf. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-0afd3a0f: T-01 start authorization
-- DECISION-dea0b3cc: Pilot webhook signing, recurrence and triage timing
-- DECISION-3df72ce1: Provisional Layer 4 targets remain pilot measurements
+Context fingerprint: 0f6f0f171441de944b6d336232879303b304f1074710aa86633399394af635d3. Use --since only after receiving that full packet; kickoff is not the packet.
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

@@ -19,6 +19,7 @@ from sqlalchemy import (
     tuple_,
     update,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.engine import Connection, Engine
 
 from ai_sre.contracts import Alert
@@ -65,6 +66,35 @@ jobs = Table(
     Column("incident_id", ForeignKey("incidents.id"), nullable=False, unique=True),
     Column("status", String(32), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
+    Column(
+        "available_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.clock_timestamp(),
+    ),
+    Column("attempt", Integer, nullable=False, server_default="0"),
+    Column("owner", Uuid),
+    Column("lease_until", DateTime(timezone=True)),
+    Column("heartbeat_at", DateTime(timezone=True)),
+    Column("first_claimed_at", DateTime(timezone=True)),
+    Column("deadline", DateTime(timezone=True)),
+    Column("finished_at", DateTime(timezone=True)),
+    Column("checkpoint", JSONB),
+    Column("report", JSONB),
+)
+Index("ix_jobs_available", jobs.c.status, jobs.c.available_at)
+incident_events = Table(
+    "incident_events",
+    metadata,
+    Column("incident_id", ForeignKey("incidents.id"), primary_key=True),
+    Column("seq", Integer, primary_key=True),
+    Column("event_id", Uuid, nullable=False, unique=True),
+    Column("event_type", String(32), nullable=False),
+    Column("actor", String(32), nullable=False),
+    Column("occurred_at", DateTime(timezone=True), nullable=False),
+    Column("recorded_at", DateTime(timezone=True), nullable=False),
+    Column("schema_version", Integer, nullable=False),
+    Column("data", JSONB, nullable=False),
 )
 intake_requests = Table(
     "intake_requests",
@@ -89,6 +119,38 @@ def _lock(connection: Connection, *parts: str) -> None:
     connection.execute(
         text("SELECT pg_advisory_xact_lock(hashtextextended(:identity, 0))"),
         {"identity": " ".join(parts)},
+    )
+
+
+def append_event(
+    connection: Connection,
+    incident_id: UUID,
+    event_type: str,
+    actor: str,
+    data: dict[str, object] | None = None,
+    *,
+    occurred_at=None,
+) -> None:
+    # All event writers hold the incident row lock (or own its uncommitted insert).
+    next_seq = (
+        select(func.coalesce(func.max(incident_events.c.seq), 0) + 1)
+        .where(incident_events.c.incident_id == incident_id)
+        .scalar_subquery()
+    )
+    connection.execute(
+        insert(incident_events).values(
+            incident_id=incident_id,
+            seq=next_seq,
+            event_id=uuid4(),
+            event_type=event_type,
+            actor=actor,
+            data=data or {},
+            occurred_at=occurred_at
+            if occurred_at is not None
+            else func.clock_timestamp(),
+            recorded_at=func.clock_timestamp(),
+            schema_version=1,
+        )
     )
 
 
@@ -180,6 +242,13 @@ def record_intake(
                 )
             )
 
+        append_event(
+            connection,
+            incident_id,
+            "alert_repeated" if current else "incident_accepted",
+            "alertmanager",
+            occurred_at=alert.startsAt,
+        )
         connection.execute(
             insert(intake_requests).values(
                 org=org,
