@@ -1,0 +1,13 @@
+{
+  "task": "T-01",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "4d97d844-50cb-4f34-898d-e2a6b6b42127",
+  "human": "Aamir",
+  "reason": "Aamir replied \"continue\" to the explicit request to approve the refreshed executable evidence on merged dev 25021dd. Durvankur4 separately approved PR #3 at head 34b9ba0 and merged it. The reviewed and merged Git trees are identical. Current behavior and offline-ci receipts pass.",
+  "observed_at": "2026-12-12T16:54:29.547Z",
+  "source_hash": "88cec9507d22af5d65c98f477970e07ec45aa8223816ea9c1d4de95c10a75722",
+  "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+  "reviewed_proofs": "c39d86656b2f0f1a38589cd6b60597a55a3050146d3f348151fa12fe07d91640",
+  "hash": "d8714f3645c2f468761ae2256920df3ff3dbe85f889393dfbfd02c5e0e701901"
+}

@@ -1,0 +1,32 @@
+{
+  "task": "T-01",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "394abfe3-414a-4111-8b21-a117083ed742",
+  "command": "uv run pytest -m 'not paid' tests/intake",
+  "started_at": "2026-12-12T16:48:47.975Z",
+  "observed_at": "2026-12-12T16:48:49.949Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 4 items\n\ntests/intake/test_intake.py ....                                         [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/aamir/Downloads/ai-engg/AI-SRE/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 4 passed, 1 warning in 0.63s =========================\n",
+  "stderr": "   Building ai-sre @ file:///Users/aamir/Downloads/ai-engg/AI-SRE\n      Built ai-sre @ file:///Users/aamir/Downloads/ai-engg/AI-SRE\nUninstalled 1 package in 1ms\nInstalled 1 package in 1ms\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "25021dd64de6f85ccd86f035f9b2cb688419fedd",
+    "dirty": true
+  },
+  "source_hash": "88cec9507d22af5d65c98f477970e07ec45aa8223816ea9c1d4de95c10a75722",
+  "before_hash": "88cec9507d22af5d65c98f477970e07ec45aa8223816ea9c1d4de95c10a75722",
+  "config_hash": "638efe5056b04132ccb47d80e1ca6ad998ff9b7782af76e8e1077c209ae4b888",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "a82ce4bb5d034f92935b33c324387b8e832933c3be29150fe69f82b80efb92ce"
+}

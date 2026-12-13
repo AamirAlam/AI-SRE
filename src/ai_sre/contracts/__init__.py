@@ -27,3 +27,23 @@ class Alert(BaseModel):
 class AlertmanagerWebhook(BaseModel):
     status: Literal["firing"]
     alerts: Annotated[list[Alert], Field(min_length=1, max_length=1)]
+
+
+class SeededFindings(BaseModel):
+    schema_version: Literal[1] = 1
+    source: Literal["synthetic/http-500-v1"] = "synthetic/http-500-v1"
+    service: ScopeLabel
+    environment: ScopeLabel
+    alert_started_at: AwareDatetime
+    observations: list[str]
+    gaps: list[str]
+
+
+class SeededReport(BaseModel):
+    schema_version: Literal[1] = 1
+    adapter: Literal["scripted-fake-v1"] = "scripted-fake-v1"
+    classification: Literal["inconclusive"] = "inconclusive"
+    summary: str
+    evidence_references: list[str]
+    handoff: str
+    reason: str | None = None
