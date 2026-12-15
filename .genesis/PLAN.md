@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Aamir at 2026-12-12T12:54:43.810Z
+- plan approval: Aamir at 2026-12-15T17:37:50.919Z
 
 ## Tasks
 
@@ -26,19 +26,19 @@
 
 ### T-03 — M1 — Enforce bounded Claude inference with atomic spend reservations and deterministic offline failure cases
 
-- state/risk: active / high
+- state/risk: done / high
 - requirements: FR-05, FR-06, NFR-02, NFR-03, NFR-05, AC-03
-- scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example
+- scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example, README.md, CONTRIBUTING.md
 - gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- next: Close the verified task and activate T-04.
 
 ### T-04 — M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-06, NFR-03, NFR-05, AC-03, AC-11, AC-12
 - scope: evals/manifests, evals/fixtures, evals/grader, src/ai_sre/evaluation, tests/provider_comparison, docs/evaluation, pyproject.toml, uv.lock
-- gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off.
 
 ### T-05 — M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention
 
