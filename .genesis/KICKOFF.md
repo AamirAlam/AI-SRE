@@ -8,7 +8,7 @@
 - blocker: none
 - next action: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: behavior:pass, offline-ci:pass, independent-review:pending
+- gates: behavior:stale, offline-ci:stale, independent-review:stale
 - recent failures: none
 
 ## Resume
@@ -17,6 +17,6 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 36ed532c68dcd596e830801dfd548cd0cdda53fd9185b731c0aa2aea156cea8f. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: c4e5931d24cd8f887690e10616616c10b2fdec0a167a7d0709d6a640c6bcf381. Use --since only after receiving that full packet; kickoff is not the packet.
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.
