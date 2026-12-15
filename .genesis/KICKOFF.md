@@ -6,7 +6,7 @@
 - phase/status: build/active
 - active task: T-04 — M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles
 - blocker: none
-- next action: Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off.
+- next action: Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
 - gates: behavior:pass, offline-ci:pass, independent-review:pass
 - recent failures: none
@@ -17,6 +17,6 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 6a1de8abcb38386cc964621d9941b971e772dcb5dd9b08fe31828bd8d928271b. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 0ef9d0013621edc1d0c9f14490f246b0c74f64a82d463fdf099cb4362c37203a. Use --since only after receiving that full packet; kickoff is not the packet.
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T07:08:27.803Z",
-    "updated_at": "2026-12-15T17:44:59.790Z"
+    "updated_at": "2026-12-15T17:46:43.680Z"
   },
   "policy": {
     "ponytail": "full",
@@ -27,7 +27,7 @@
     "status": "active",
     "active_task": "T-04",
     "blocker": null,
-    "next_action": "Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off."
+    "next_action": "Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending."
   },
   "commands": {},
   "workflow": {
@@ -207,6 +207,16 @@
       "status": "accepted",
       "source": "Aamir's Codex message on 2026-12-15",
       "recorded_at": "2026-12-15T17:37:18.000Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-7497a6aa",
+      "title": "Use Claude for the pilot and defer the Tinker benchmark",
+      "text": "Aamir chose the Claude serving configuration for current pilot work. Defer the paired Claude and Tinker provider measurements until a scale-out evaluation is needed. Keep the independently approved offline harness available. This serving decision does not constitute measured provider evidence or M1 milestone sign-off.",
+      "status": "accepted",
+      "source": "Aamir's Codex instruction on 2026-12-15",
+      "recorded_at": "2026-12-15T17:46:42.435Z",
       "paths": [],
       "tags": []
     }
@@ -789,17 +799,18 @@
           }
         }
       ],
-      "next_action": "Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off.",
+      "next_action": "Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending.",
       "blocker": null,
       "notes": [
         "Offline frozen-suite export and artifact grader implemented. Genesis behavior passed 5 tests and offline CI passed Ruff and 15 tests. The empty report correctly blocks milestone review for both missing provider artifacts."
       ],
       "failures": [],
       "limitations": [
-        "Provider execution is external to the offline grader. Separately authorized runs, independently reviewed labels and actual provider artifacts are pending."
+        "Provider execution is external to the offline grader. Separately authorized runs, independently reviewed labels and actual provider artifacts are pending.",
+        "User deferred actual provider comparison until scale-out. No measured provider ranking is available."
       ],
       "created_at": "2026-12-12T08:28:50.715Z",
-      "updated_at": "2026-12-15T17:43:40.063Z",
+      "updated_at": "2026-12-15T17:46:43.057Z",
       "base_manifest": {
         ".DS_Store": "cf53e37551b449b6875246fc1a91568c095dcbc85ae58305bcc10f2319d8b724",
         ".dockerignore": "a18855b8a291f1a7fe4cbffc631d8c0f506b314302c6d4021eb126a82ad02697",
@@ -2317,14 +2328,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-15T17:44:59.732Z",
+    "at": "2026-12-15T17:46:43.619Z",
     "revision": {
-      "commit": "4ad45bbe1ae572df81bd838b7e2c512e251a13ce",
+      "commit": "c5abb9bab27e8e6af09b62457678ea36596f60c9",
       "dirty": true,
       "source_hash": "2abe11255f48a52164a4f8d051109abf6f4221e560489a28512d1cffda5b61ca"
     },
     "active_task": "T-04",
-    "next_action": "Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off."
+    "next_action": "Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending."
   },
   "legacy": null
 }

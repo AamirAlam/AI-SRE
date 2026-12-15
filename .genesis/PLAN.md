@@ -38,7 +38,7 @@
 - requirements: FR-06, NFR-03, NFR-05, AC-03, AC-11, AC-12
 - scope: evals/manifests, evals/fixtures, evals/grader, src/ai_sre/evaluation, tests/provider_comparison, docs/evaluation, pyproject.toml, uv.lock
 - gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
-- next: Obtain separate authorization and pin the Claude model and Tinker checkpoint for actual provider runs. Present the paired M1 results for sign-off.
+- next: Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending.
 
 ### T-05 — M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention
 
