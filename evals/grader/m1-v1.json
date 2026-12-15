@@ -1,0 +1,84 @@
+{
+  "inventory-tuning": {
+    "causes": [
+      "database lock"
+    ],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "inspect lock holders"
+    ]
+  },
+  "checkout-config": {
+    "causes": [
+      "invalid shipping region"
+    ],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "check shipping configuration"
+    ]
+  },
+  "cart-code": {
+    "causes": [
+      "cart serializer regression"
+    ],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "inspect serializer input"
+    ]
+  },
+  "payment-dependency": {
+    "causes": [
+      "authorization service timeout"
+    ],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "check upstream authorization health"
+    ]
+  },
+  "orders-partial": {
+    "causes": [],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "request scoped order traces"
+    ]
+  },
+  "catalog-correlation": {
+    "causes": [
+      "image metadata backend rejection"
+    ],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "inspect metadata backend rejection"
+    ]
+  },
+  "shipping-denied": {
+    "causes": [],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "request authorized shipping telemetry"
+    ]
+  },
+  "search-inconclusive": {
+    "causes": [],
+    "decisive": [
+      "observation"
+    ],
+    "next_checks": [
+      "collect traces for failed search requests"
+    ]
+  }
+}

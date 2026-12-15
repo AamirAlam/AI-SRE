@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "AI-SRE",
-  "revision": "31e5781231f026d8471cf0185f3c8fd3404dd93a",
-  "sourceHash": "a46686cb76e8df4bfc0d540c9d2539b23ce9427c925ae871481badec69eb0027",
+  "revision": "c5abb9bab27e8e6af09b62457678ea36596f60c9",
+  "sourceHash": "a87b8e05c23847c02a03d59c5685ed19d68d32e5ee3faba239756ec5ac7a5f32",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -78,6 +78,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "ccbda4cd40381460a7b3386fb15fa9b682f5ff570abed15555e5b735d70c08a8"
+    },
+    {
+      "id": "file:src/ai_sre/evaluation/compare.py",
+      "type": "file",
+      "label": "src/ai_sre/evaluation/compare.py",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "6ef75e97b6e06aa02dc7542e10826ebbd8d3f402585c5b50b62a746b50a759c4"
     },
     {
       "id": "file:src/ai_sre/inference/claude.py",
@@ -210,6 +220,16 @@
       "contentHash": "b5c6350694e95d4857c10d2684008469d2ef1ac43f162d6ac078ad6471230787"
     },
     {
+      "id": "file:tests/provider_comparison/test_comparison.py",
+      "type": "file",
+      "label": "tests/provider_comparison/test_comparison.py",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "2b18f325c02ffe39537e3e682529f91330d4bda0f34a79e1140ac5c06315fc1a"
+    },
+    {
       "id": "file:tests/worker/test_work.py",
       "type": "file",
       "label": "tests/worker/test_work.py",
@@ -236,6 +256,15 @@
       "confidence": 0.85,
       "extractor": "import",
       "contentHash": "260ccfeab8ab542e42fd4ef99b0fa4079be88be02171c7ce582e3aaab282912c"
+    },
+    {
+      "id": "package:pypi:ai_sre.evaluation.compare",
+      "type": "package",
+      "label": "ai_sre.evaluation.compare",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "cb35e010fa965b2ba317fc329de0e82c28e8ceb0ed2530665cc3f981a042ccc0"
     },
     {
       "id": "package:pypi:ai_sre.inference",
@@ -472,6 +501,15 @@
       "contentHash": "cedd20cb90c1a3b3176f127df8390f26c42e361e3faa435215dd88e0de643f69"
     },
     {
+      "id": "runtime:python:argparse",
+      "type": "runtime",
+      "label": "argparse",
+      "language": "python",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "d2fa5186c8b054cafa49f3f491468bf28aeed4402b6552c06eee4ebb0020d629"
+    },
+    {
       "id": "runtime:python:asyncio",
       "type": "runtime",
       "label": "asyncio",
@@ -569,6 +607,15 @@
       "confidence": 0.85,
       "extractor": "standard-library",
       "contentHash": "7f5c8705c58d1652c88156976f6d074854d6e0ac07b86e4edf3b18519f1e84cb"
+    },
+    {
+      "id": "runtime:python:itertools",
+      "type": "runtime",
+      "label": "itertools",
+      "language": "python",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "2dc9df8b9b576ad45f55e35439e886c466f1b29dfd8fae90121168a1441bd393"
     },
     {
       "id": "runtime:python:json",
@@ -1061,6 +1108,150 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "7e579fc875e20c801a634c1fc12d0301dafe7a0ff7f5bf8d8ddb7c49213becae"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#class:Record",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Record",
+      "label": "Record",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 16,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "8cf31771bc087955d85c75dfcb6304a39cd9ac9411ededa480e32e9a44b188fc"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#class:Run",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Run",
+      "label": "Run",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 38,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "b94bb77c99328f571999d1374e6e5e190b43243dfe2deb4193ce833e0832dbb9"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#class:Sample",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Sample",
+      "label": "Sample",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 27,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "984e7d4d284e07b7926146702d3765cb070257cb218263bcd6c2c779af30d621"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Triage",
+      "label": "Triage",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 20,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2e723e96657011939b922e156481c1837dddaab902e8a638ddc567cef6317531"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "type": "symbol",
+      "kind": "function",
+      "name": "compare",
+      "label": "compare",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 139,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "6a2a322c1e174de919fc76cbc11479b29a4737c9afeb84fecf58b6efcfa8789e"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "type": "symbol",
+      "kind": "function",
+      "name": "digest",
+      "label": "digest",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 55,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2ee9845525ad43a0ed3d8c41ecc629297b5ede6ed8dfcafc73c964ea151b8b7f"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:distribution",
+      "type": "symbol",
+      "kind": "function",
+      "name": "distribution",
+      "label": "distribution",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 128,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "6c59d5585f2bf04187caa6abb974fa4ae5c66f2c0fe15c61d49f289e9e9904b7"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:frozen",
+      "type": "symbol",
+      "kind": "function",
+      "name": "frozen",
+      "label": "frozen",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 59,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2d108aaab20a807c6bd96abbaa7f058b3bf66d248ac9a0ccc2adc7d3ba266a46"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:held_out",
+      "type": "symbol",
+      "kind": "function",
+      "name": "held_out",
+      "label": "held_out",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 66,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "06f595276bf6780d182053a9d33cdbb6bc271e0b9c5a269eb5dc28b4bca7d5ee"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "type": "symbol",
+      "kind": "function",
+      "name": "main",
+      "label": "main",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 283,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:normalize",
+      "type": "symbol",
+      "kind": "function",
+      "name": "normalize",
+      "label": "normalize",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 95,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "b4933a3eea9d3d34c515994ebc806a2d47582fb13b7f905ad6d42f39037b1db0"
+    },
+    {
+      "id": "symbol:src/ai_sre/evaluation/compare.py#function:score",
+      "type": "symbol",
+      "kind": "function",
+      "name": "score",
+      "label": "score",
+      "path": "src/ai_sre/evaluation/compare.py",
+      "line": 99,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "1dc17179ac50ce784d10e681e8a91d8811a764f07ef9bf2dcbfc9d9472098cae"
     },
     {
       "id": "symbol:src/ai_sre/inference/claude.py#class:Claude",
@@ -2191,6 +2382,90 @@
       "contentHash": "7f9f21682789bb29914b6592bb919d40cb48c9244ec6cc13377a1a6949f9e47a"
     },
     {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
+      "type": "symbol",
+      "kind": "function",
+      "name": "runs",
+      "label": "runs",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 39,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "1bf73f8e4397b55bf8b00db571d5a129af812ef8a8049f3b6ecd3b5ea5ee3f9e"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "type": "symbol",
+      "kind": "function",
+      "name": "sample",
+      "label": "sample",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 20,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "acbc7e9b66632449465d25f38c20de70dc6503dc1f2494dbf6ac436739cf8c73"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:test_empty_provider_run_blocks_review",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_empty_provider_run_blocks_review",
+      "label": "test_empty_provider_run_blocks_review",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 148,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "a9f2f7efdfe884c7823c08d2c361dd3beb2031c161ed645bb43d78f05ab2b1b1"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:test_missing_measurements_and_bad_claims_are_visible",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_missing_measurements_and_bad_claims_are_visible",
+      "label": "test_missing_measurements_and_bad_claims_are_visible",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 85,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "e829833a11ac398ca072202879ecb6a4920c3bd9768f11bb58d3d3d64efff01a"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:test_pairs_scores_and_blocks_scripted_results",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_pairs_scores_and_blocks_scripted_results",
+      "label": "test_pairs_scores_and_blocks_scripted_results",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 72,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "36c6b36e4d7f9ca02412ecb10dddfaea86d354265cb622af7dfdc40326758894"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:test_provider_input_export_does_not_load_grader",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_provider_input_export_does_not_load_grader",
+      "label": "test_provider_input_export_does_not_load_grader",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 130,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9788b876e6496981ce21d321e6c192df1ab7c2e09c136694d0ff58a1d90bbdb2"
+    },
+    {
+      "id": "symbol:tests/provider_comparison/test_comparison.py#function:test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "label": "test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "path": "tests/provider_comparison/test_comparison.py",
+      "line": 113,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9d4b3c104b5c36b6ecd73664a40df9bb592bb32e952212f601997bac23a1621f"
+    },
+    {
       "id": "symbol:tests/worker/test_work.py#function:app_config",
       "type": "symbol",
       "kind": "function",
@@ -2671,6 +2946,18 @@
     },
     {
       "type": "calls",
+      "source": "symbol:src/ai_sre/api/__init__.py#function:create_app.submit",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:digest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:src/ai_sre/api/__init__.py#function:create_app.timeline",
       "target": "symbol:src/ai_sre/api/__init__.py#class:Problem",
       "tier": "proven",
@@ -2700,6 +2987,105 @@
       "type": "calls",
       "source": "symbol:src/ai_sre/api/__init__.py#function:create_app.timeline",
       "target": "symbol:src/ai_sre/api/__init__.py#function:create_app.scoped_incident",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:distribution",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:frozen",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:held_out",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:score",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:frozen",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:frozen",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:held_out",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#function:score",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:normalize",
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
@@ -4177,6 +4563,18 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/intake/test_intake.py#function:signed",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:digest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/intake/test_intake.py#function:submit",
       "target": "symbol:tests/intake/test_intake.py#function:signed",
       "tier": "proven",
@@ -4291,6 +4689,159 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#class:Run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:digest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Sample",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#class:Sample"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+        "symbol:src/ai_sre/inference/model.py#class:Triage"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_empty_provider_run_blocks_review",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:compare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_missing_measurements_and_bad_claims_are_visible",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+        "symbol:src/ai_sre/inference/model.py#class:Triage"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_missing_measurements_and_bad_claims_are_visible",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:compare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_pairs_scores_and_blocks_scripted_results",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:compare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_provider_input_export_does_not_load_grader",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:main",
+        "symbol:src/ai_sre/worker/__main__.py#function:main"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:compare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:held_out",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:held_out"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/provider_comparison/test_comparison.py#function:test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/worker/test_work.py#function:findings_for",
       "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
       "tier": "ambiguous",
@@ -4308,6 +4859,18 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/ai_sre/api/__init__.py#function:create_app"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:submit",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:digest"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -5259,6 +5822,114 @@
     },
     {
       "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Record",
+      "line": 16,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Run",
+      "line": 38,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Sample",
+      "line": 27,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+      "line": 20,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
+      "line": 139,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "line": 55,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:distribution",
+      "line": 128,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:frozen",
+      "line": 59,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:held_out",
+      "line": 66,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "line": 283,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:normalize",
+      "line": 95,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:score",
+      "line": 99,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "symbol:src/ai_sre/inference/claude.py#class:Claude",
       "line": 38,
@@ -6105,6 +6776,69 @@
     },
     {
       "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
+      "line": 39,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:sample",
+      "line": 20,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:test_empty_provider_run_blocks_review",
+      "line": 148,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:test_missing_measurements_and_bad_claims_are_visible",
+      "line": 85,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:test_pairs_scores_and_blocks_scripted_results",
+      "line": 72,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:test_provider_input_export_does_not_load_grader",
+      "line": 130,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "symbol:tests/provider_comparison/test_comparison.py#function:test_rejects_unpinned_fixture_conditions_and_cross_split_leaks",
+      "line": 113,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
       "source": "file:tests/worker/test_work.py",
       "target": "symbol:tests/worker/test_work.py#function:app_config",
       "line": 36,
@@ -6636,6 +7370,106 @@
       "target": "runtime:python:typing",
       "specifier": "typing",
       "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "package:pypi:pydantic",
+      "specifier": "pydantic",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:argparse",
+      "specifier": "argparse",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 8,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:itertools",
+      "specifier": "itertools",
+      "line": 9,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:math",
+      "specifier": "math",
+      "line": 6,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 10,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:re",
+      "specifier": "re",
+      "line": 7,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evaluation/compare.py",
+      "target": "runtime:python:typing",
+      "specifier": "typing",
+      "line": 11,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -7852,6 +8686,56 @@
     },
     {
       "type": "imports",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "package:pypi:ai_sre.evaluation.compare",
+      "specifier": "ai_sre.evaluation.compare",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "package:pypi:pydantic",
+      "specifier": "pydantic",
+      "line": 5,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 4,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/provider_comparison/test_comparison.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:tests/worker/test_work.py",
       "target": "package:pypi:ai_sre.api",
       "specifier": "ai_sre.api",
@@ -8039,10 +8923,37 @@
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
+    },
+    {
+      "type": "inherits",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#class:Run",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Record",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "inherits",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#class:Sample",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Record",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "inherits",
+      "source": "symbol:src/ai_sre/evaluation/compare.py#class:Triage",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#class:Record",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
     }
   ],
   "warnings": [],
   "stats": {
-    "unresolvedCalls": 645
+    "unresolvedCalls": 709
   }
 }

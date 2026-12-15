@@ -1,0 +1,13 @@
+{
+  "task": "T-03",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "95d61296-f94f-44d8-af7b-2a19571f82e7",
+  "human": "Aamir",
+  "reason": "Re-record Aamir's approval after the expressly approved, documentation-only scope correction and rerun of both gates on the same source.",
+  "observed_at": "2026-12-15T17:38:06.797Z",
+  "source_hash": "6c6759b1f78742d1f705849adf85f7c71a7d53385bea4ca86d7a4762de685d83",
+  "config_hash": "5da07b1db944dbf7593c7b2809476aec37a81b4f202c5bc55a2fda86e2f92de9",
+  "reviewed_proofs": "7b1ac1de25cb0ae3260862d75cc539b63b410cbf3ab5cfbf8ebe81fb5f9b3df4",
+  "hash": "ee72284c174f4411160a21e5810a09b8acbc93e0052cec65a019f2b8225892cf"
+}
