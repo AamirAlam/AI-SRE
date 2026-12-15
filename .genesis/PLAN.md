@@ -18,15 +18,15 @@
 
 ### T-02 — M0 — Claim and recover leased jobs, emit a deterministic report and expose the incident timeline
 
-- state/risk: active / high
+- state/risk: done / high
 - requirements: FR-03, FR-04, FR-06, FR-08, NFR-01, NFR-02, NFR-07, AC-01, AC-02, AC-12
 - scope: compose.yaml, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/api, src/ai_sre/contracts, migrations, src/ai_sre/inference/fake.py, src/ai_sre/telemetry, src/ai_sre/observability, tests/worker, tests/fixtures/telemetry, README.md, docs/demo
-- gates: behavior: uv run pytest -m 'not paid' tests/worker, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
+- gates: behavior: uv run pytest -m 'not paid' tests/worker, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
 - next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
 
 ### T-03 — M1 — Enforce bounded Claude inference with atomic spend reservations and deterministic offline failure cases
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-05, FR-06, NFR-02, NFR-03, NFR-05, AC-03
 - scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example
 - gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
