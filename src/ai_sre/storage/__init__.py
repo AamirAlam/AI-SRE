@@ -8,6 +8,7 @@ from sqlalchemy import (
     Index,
     Integer,
     MetaData,
+    Numeric,
     String,
     Table,
     Uuid,
@@ -83,6 +84,32 @@ jobs = Table(
     Column("report", JSONB),
 )
 Index("ix_jobs_available", jobs.c.status, jobs.c.available_at)
+model_attempts = Table(
+    "model_attempts",
+    metadata,
+    Column("job_id", ForeignKey("jobs.id"), primary_key=True),
+    Column("attempt", Integer, primary_key=True),
+    Column("incident_id", ForeignKey("incidents.id"), nullable=False, index=True),
+    Column("org", String(63), nullable=False),
+    Column("adapter", String(32), nullable=False),
+    Column("model", String(100), nullable=False),
+    Column("prompt_version", String(64), nullable=False),
+    Column("price_version", String(64), nullable=False),
+    Column("started_at", DateTime(timezone=True), nullable=False),
+    Column("finished_at", DateTime(timezone=True)),
+    Column("retry_at", DateTime(timezone=True)),
+    Column("outcome", String(32), nullable=False),
+    Column("request_id", String(100)),
+    Column("reserved_tokens", Integer, nullable=False),
+    Column("reserved_microdollars", Numeric(24, 9), nullable=False),
+    Column("input_tokens", Integer),
+    Column("output_tokens", Integer),
+    Column("cache_read_tokens", Integer),
+    Column("cache_creation_tokens", Integer),
+    Column("actual_microdollars", Numeric(24, 9)),
+)
+Index("ix_model_attempts_org_started", model_attempts.c.org, model_attempts.c.started_at)
+
 incident_events = Table(
     "incident_events",
     metadata,
