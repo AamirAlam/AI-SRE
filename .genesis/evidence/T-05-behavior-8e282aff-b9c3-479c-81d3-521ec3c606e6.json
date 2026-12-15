@@ -1,0 +1,32 @@
+{
+  "task": "T-05",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "8e282aff-b9c3-479c-81d3-521ec3c606e6",
+  "command": "uv run pytest -m 'not paid' tests/evidence",
+  "started_at": "2026-12-15T17:55:24.585Z",
+  "observed_at": "2026-12-15T17:55:25.715Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 4 items\n\ntests/evidence/test_evidence.py ...                                      [ 75%]\ntests/evidence/test_persistence.py .                                     [100%]\n\n============================== 4 passed in 0.29s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "5e480908c612d4389661e46fda17be83bb22ea8c",
+    "dirty": true
+  },
+  "source_hash": "f465a1b0d84caa9c4f55b53ace2da18e46a78fbe7153418a6d6132c1b2ac978b",
+  "before_hash": "f465a1b0d84caa9c4f55b53ace2da18e46a78fbe7153418a6d6132c1b2ac978b",
+  "config_hash": "ad68400cd35936ff6100ed733f421ad3bb1b27711fb98e3618ff89d9915198e4",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "c00a13a178b16fae528cf824e7d2e97f3b47c0158b665651b1e043f594aa228f"
+}
