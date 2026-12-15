@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Aamir at 2026-12-15T17:37:50.919Z
+- plan approval: pending
 
 ## Tasks
 
@@ -42,7 +42,7 @@
 
 ### T-05 — M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention
 
-- state/risk: active / high
+- state/risk: done / high
 - requirements: FR-04, FR-08, NFR-04, NFR-05, NFR-06, AC-04, AC-06
 - scope: src/ai_sre/telemetry, src/ai_sre/evidence, src/ai_sre/artifacts, src/ai_sre/storage, src/ai_sre/api, src/ai_sre/worker, migrations, tests/evidence, tests/fixtures/telemetry, docs/operations
 - gates: behavior: uv run pytest -m 'not paid' tests/evidence, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
@@ -50,11 +50,11 @@
 
 ### T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-04, FR-05, FR-06, FR-07, NFR-02, NFR-05, NFR-07, AC-04, AC-05, AC-06, AC-12
-- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo
+- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo, src/ai_sre/contracts, compose.yaml, .env.example, README.md
 - gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- next: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
 
 ### T-07 — M3 — Test a bounded synthetic configuration change on an isolated disposable fixture
 

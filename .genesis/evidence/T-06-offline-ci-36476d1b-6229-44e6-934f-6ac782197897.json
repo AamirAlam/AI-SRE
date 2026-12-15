@@ -1,0 +1,32 @@
+{
+  "task": "T-06",
+  "gate": "offline-ci",
+  "kind": "command",
+  "attempt": "36476d1b-6229-44e6-934f-6ac782197897",
+  "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+  "started_at": "2026-12-15T18:32:05.581Z",
+  "observed_at": "2026-12-15T18:32:06.576Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "All checks passed!\n============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 45 items / 20 deselected / 25 selected\n\ntests/evidence/test_evidence.py ...                                      [ 12%]\ntests/inference/test_inference.py .......                                [ 40%]\ntests/intake/test_intake.py .                                            [ 44%]\ntests/investigation/test_investigation.py .......                        [ 72%]\ntests/provider_comparison/test_comparison.py .....                       [ 92%]\ntests/worker/test_work.py ..                                             [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/aamir/Downloads/ai-engg/AI-SRE/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 25 passed, 20 deselected, 1 warning in 0.23s =================\n",
+  "stderr": "Resolved 32 packages in 0.62ms\nAudited 30 packages in 0.04ms\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "952f6abf742bf7fc511c512071b42f8f3072753b",
+    "dirty": true
+  },
+  "source_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+  "before_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+  "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "367e6f0d758f7f4590127c088523198183209db7941f59c249a774f60426b2e3"
+}

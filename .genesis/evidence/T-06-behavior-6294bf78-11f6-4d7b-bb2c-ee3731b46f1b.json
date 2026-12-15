@@ -1,0 +1,32 @@
+{
+  "task": "T-06",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "6294bf78-11f6-4d7b-bb2c-ee3731b46f1b",
+  "command": "uv run pytest -m 'not paid' tests/investigation",
+  "started_at": "2026-12-15T18:32:04.014Z",
+  "observed_at": "2026-12-15T18:32:05.160Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 8 items\n\ntests/investigation/test_investigation.py ........                       [100%]\n\n============================== 8 passed in 0.37s ===============================\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "952f6abf742bf7fc511c512071b42f8f3072753b",
+    "dirty": true
+  },
+  "source_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+  "before_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+  "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "709a5744a730dd6d1c345e59919b8019c27d5c97f80cbcbbbb65d00b175e2268"
+}

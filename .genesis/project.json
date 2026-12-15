@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T07:08:27.803Z",
-    "updated_at": "2026-12-15T18:25:25.531Z"
+    "updated_at": "2026-12-15T18:49:23.376Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,9 +25,9 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "T-05",
+    "active_task": "T-06",
     "blocker": null,
-    "next_action": "Review the T-05 diff and executable gate evidence independently before completion. The worker deployment needs a private persistent artifact directory and daily retention invocation."
+    "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review."
   },
   "commands": {},
   "workflow": {
@@ -70,15 +70,10 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-15T17:37:50.377Z",
-      "source_hash": "cf0285ef9e9ce6ffc8b1ea8da197ac4ce411086b72e9b869a7e488a49f4fdec2"
+      "at": "2026-12-15T18:47:04.739Z",
+      "source_hash": "44e01b054310e03f009c59a05aa88519aab00ec68a9d8299fccb1af6dfb3d5b9"
     },
-    "plan_approval": {
-      "human": "Aamir",
-      "reason": "Aamir explicitly approved the documentation-only T-03 scope reconciliation for the already merged PR #8.",
-      "at": "2026-12-15T17:37:50.919Z",
-      "source_hash": "cf0285ef9e9ce6ffc8b1ea8da197ac4ce411086b72e9b869a7e488a49f4fdec2"
-    }
+    "plan_approval": null
   },
   "artifacts": [
     {
@@ -251,6 +246,26 @@
       "recorded_at": "2026-12-15T17:55:45.272Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-212b968d",
+      "title": "Aamir approved starting T-06",
+      "text": "Implement T-06 to the approved specification with minimal changes. Start approval only.",
+      "status": "accepted",
+      "source": "User approval in this conversation",
+      "recorded_at": "2026-12-15T18:28:04.262Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-585aed1a",
+      "title": "Add OpenAI as an optional T-06 provider",
+      "text": "The user requested OpenAI model support alongside Claude and scripted mode. Use the same typed investigation output, citation checks, bounds and durable accounting. Keep the scripted default.",
+      "status": "accepted",
+      "source": "User request in this conversation",
+      "recorded_at": "2026-12-15T18:44:37.735Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -270,6 +285,24 @@
       "source": "T-03 Genesis gate receipts and local disposable Compose verification on 2026-12-15",
       "tags": [],
       "recorded_at": "2026-12-15T07:38:54.385Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-056aa0ea",
+      "title": "T-06 scripted M2 verification",
+      "text": "Behavior and offline CI passed. Full disposable PostgreSQL integration suite: 20 passed. Three direct claims measured receipt-to-report 30.711, 14.384 and 17.093 ms, median 17.093 ms. Queue delays were 4.739, 2.441 and 2.772 ms, median 2.772 ms. Active durations were 25.972, 11.943 and 14.321 ms, median 14.321 ms. Direct claims exclude worker polling delay. No known-cause, paid-provider or loaded queue measurements.",
+      "source": "tests/investigation/test_investigation.py and local PostgreSQL integration run",
+      "tags": [],
+      "recorded_at": "2026-12-15T18:32:25.368Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-93431241",
+      "title": "T-06 OpenAI offline verification",
+      "text": "Locked sync and lint passed. Offline pytest: 76 passed, two opt-in environment checks skipped. Disposable PostgreSQL: 22 passed, including mocked OpenAI report and budget settlement and rejection of unavailable evidence citations. Compose forwards the OpenAI settings and environment preflight passed with dummy values. Live provider authentication and model access were not tested. Genesis requires plan approval again after expanding T-06 scope.",
+      "source": null,
+      "tags": [],
+      "recorded_at": "2026-12-15T18:47:28.975Z",
       "paths": []
     }
   ],
@@ -907,7 +940,7 @@
     {
       "id": "T-05",
       "outcome": "M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention",
-      "state": "active",
+      "state": "done",
       "risk": "high",
       "owner": "6.2 Sol implementation worker",
       "scope": [
@@ -1001,7 +1034,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T08:28:50.848Z",
-      "updated_at": "2026-12-15T17:55:45.827Z",
+      "updated_at": "2026-12-15T18:27:26.802Z",
       "base_manifest": {
         ".DS_Store": "fabbf5c16595f32cf28bdf34dd97783c493f4139c806392622bfcace35af15fe",
         ".dockerignore": "a18855b8a291f1a7fe4cbffc631d8c0f506b314302c6d4021eb126a82ad02697",
@@ -1072,7 +1105,7 @@
     {
       "id": "T-06",
       "outcome": "M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff",
-      "state": "queued",
+      "state": "active",
       "risk": "high",
       "owner": "6.2 Sol implementation worker",
       "scope": [
@@ -1086,7 +1119,11 @@
         "prompts",
         "tests/investigation",
         "evals/manifests",
-        "docs/demo"
+        "docs/demo",
+        "src/ai_sre/contracts",
+        "compose.yaml",
+        ".env.example",
+        "README.md"
       ],
       "dependencies": [
         "T-05"
@@ -1127,16 +1164,28 @@
           "kind": "command",
           "command": "uv run pytest -m 'not paid' tests/investigation",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T-06-behavior-9bfaf74c-1cfe-41f1-8b80-d27246e45f88.json",
+            "hash": "ad8ca406c40ac9e18282341c63600396e8b9eaea1c6e6c12baa4153d84621381",
+            "source_hash": "105c143c6f840518c646be13220281e733d3562f4ec3c11bded50b73555a10b1",
+            "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+            "observed_at": "2026-12-15T18:42:27.601Z"
+          }
         },
         {
           "id": "offline-ci",
           "kind": "command",
           "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T-06-offline-ci-cfdc6390-50e9-471b-ac6c-a07af225a325.json",
+            "hash": "8628f935ddeaae199b3433d01884f2157ea44b0a832eee2e78702287309a3e71",
+            "source_hash": "105c143c6f840518c646be13220281e733d3562f4ec3c11bded50b73555a10b1",
+            "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+            "observed_at": "2026-12-15T18:42:29.572Z"
+          }
         },
         {
           "id": "independent-review",
@@ -1147,13 +1196,87 @@
           "evidence": null
         }
       ],
-      "next_action": "Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.",
+      "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.",
       "blocker": null,
       "notes": [],
       "failures": [],
-      "limitations": [],
+      "limitations": [
+        "Synthetic fixtures establish timing and symptoms. Known-cause accuracy, paid provider output and loaded queue latency remain unmeasured."
+      ],
       "created_at": "2026-12-12T08:28:51.005Z",
-      "updated_at": "2026-12-12T08:28:51.006Z"
+      "updated_at": "2026-12-15T18:47:27.679Z",
+      "base_manifest": {
+        ".DS_Store": "fabbf5c16595f32cf28bdf34dd97783c493f4139c806392622bfcace35af15fe",
+        ".dockerignore": "a18855b8a291f1a7fe4cbffc631d8c0f506b314302c6d4021eb126a82ad02697",
+        ".env.example": "6473a413a9172d93b73a87e7f6bc0221ab717de997ac4b3e957c3a7d82338b24",
+        ".github/workflows/ci.yml": "2b784d48044d9ff83405474233e50e10dacb8ee6df5811d63a94e463a9798116",
+        ".gitignore": "21b5134d7201f48774f87800482f5cc317f079bc9239f5a0e18fbbf1e0ef9e8f",
+        "AGENTS.md": "a67615d8ed1ed3dd1b0d2cbf874ceb8d4a285c3335cdfc2d785ec80a06daecc1",
+        "CONTRIBUTING.md": "cc611331134005f44d5ca58117abbf5e5697d4455ca816749303e46ce00b3cae",
+        "Dockerfile": "09c6dcec3222705453b22957af0b77e8a79ed41f06cf0b2f3221bdabe83aa953",
+        "README.md": "37f9212a60bfb7795302ccc9f8895e28d5934a88fdf2d97791e2c26d90440845",
+        "alembic.ini": "b531065f60f156d3c4d57516eb4124e7b544ec9ecad344ee857d625742b2bcba",
+        "compose.yaml": "1ebc570107b5c3de98af2b90d09c911bdb89bba7ef8d2d0f2bdc2f36b8bad800",
+        "docs/demo/m0-durable-worker.md": "aa23ef54ec0e06c9a29ff1531045a678912ec3399780dd2d8d5e9ef77316bdc2",
+        "docs/evaluation/m1.md": "63779017f5f749c5432d97ca663c8ba0c5a2c8306277ecf2ff44c5622f25a823",
+        "docs/operations/evidence.md": "b85e2295e6129cca089560ce2894f1ed7f66deb52f901758fccc56dcb6523abb",
+        "evals/fixtures/m1-v1.json": "d9273e8858059c4c8d5fb02c8c828d31e099f67fe98c74268a5bf3186b401925",
+        "evals/grader/m1-v1.json": "cebd6d791ff5532c6e8a7570590303c91c83b7adf6b19520dc79df377ff8d9b6",
+        "evals/manifests/m1-v1.json": "b8731a1c5c5c54354da4b8ada587704f54a62624c83206d616edb4a6ab7ef084",
+        "migrations/env.py": "e3591f4792e1a8421007c4dbc2caaec90d12592190036e97314d62c387d5c487",
+        "migrations/versions/0001_intake.py": "ad88f2812aa6db5f0fabf255f8b878cb872982cd2f2e71b52261e8ff355a5923",
+        "migrations/versions/0002_durable_worker.py": "e5e92143018ab9065646f77d34315f5c163587c695f8097dfa30b114ba88a0e8",
+        "migrations/versions/0003_model_attempts.py": "8d39f3236cc1c269b4f51e3d8372c50a90289dc741df7888541e8306562e8a90",
+        "pyproject.toml": "6b19a2721a3a758820605788aa2e2b18365e142d627435ab80d0975c71bade21",
+        "spec.md": "7da384db2ebd9d9a006e504372ae60e4db2c7b3bb0a4d03963636c9bdf63534f",
+        "src/ai_sre/__init__.py": "78fb5f112b9e331e6d45cc7ba20c364344137c40dce44296fbdbe7854ba5bea2",
+        "src/ai_sre/api/__init__.py": "c174c03d915eaf3aac74b26e6bf8db0972c69ea786547288b71f1e3c49b6e97a",
+        "src/ai_sre/artifacts/local.py": "9a40dcd3b9fa360977a690abdbb4b685de018b71a8aeb440b062a5a8577c649c",
+        "src/ai_sre/contracts/__init__.py": "729326f2ce084566fc20413e508172b8abbbe8523e0cbae7e4ce644fcd406289",
+        "src/ai_sre/evaluation/compare.py": "249e079894790e2370dbc92f84be80ff1b75a5c92755e6fc1c26079226f508db",
+        "src/ai_sre/evidence/pilot.py": "c5e5cc3a2cf88aaa5f576a42614afa4f0b15d2372b42c777502a6a4da1d2accc",
+        "src/ai_sre/inference/claude.py": "b8796343e9e7763c9561774f7d0f4babc3bb7479c487dd0f0b4aa89b1dc1f9c6",
+        "src/ai_sre/inference/fake.py": "9d5430e27ecd3c84c248b7b307b6dc238f246cac256ba14d8d2e9d9c7c0fe88d",
+        "src/ai_sre/inference/gateway.py": "2a2349d04b77060a4190e30e2abe26488d2de533ae4e55ce4ef41e0c7273e64f",
+        "src/ai_sre/inference/model.py": "553434fa6ec3f31efb507780f983514ffe03b8e840ee31da2fa052f9672f6c79",
+        "src/ai_sre/observability/__init__.py": "43b6909755489352fc99dae918bf54de1ed4c7891404bc67d07292a0c54682af",
+        "src/ai_sre/storage/__init__.py": "19d6a8d03586a150b72df0a84d91b6baefa8d3803aaaa4dc33b7a43a85b4bd22",
+        "src/ai_sre/storage/budget.py": "b8acc3b431eaea9d43d97b7e5f56c6e4ed3387721409e945e5a20897b117739b",
+        "src/ai_sre/storage/retention.py": "5d91b109f1548ad80b544ef0deaa9cf768029bc8cd327a1f7622086c0f48ecac",
+        "src/ai_sre/storage/work.py": "eb87a5a91de4aebce6bc3b0d1f810835add86af5f8b145608b520d83cc53fa2b",
+        "src/ai_sre/telemetry/seeded.py": "ac6d3eee06b07f67181dff127164ec14598cc07d1824215f0c3a894f66cc6b93",
+        "src/ai_sre/worker/__main__.py": "0a69306511a966a658db1df79a5a47b3a98d7369a418aa11fbfaa0e21e32c2da",
+        "tern-drill-transcript-redacted/.DS_Store": "07ce60caac768b1cde94a7640d01cc7e8e5fcd6f1d97adeb26273064369cfb35",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c.jsonl": "0297117ef4658a17ced42dba5998f811cfd3ee4f2e0342b69eb7329826fb1268",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/.DS_Store": "1283907795fb7baf70324c7f5d59b5cedd3d6fdfcd24ef842e2d34e5e82c7b11",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/custom-title.json": "ff2814bf4dc50618d634948d42dc3b1db942de799176d9f68268a8b0fa6c994f",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.jsonl": "2056e3e5c9173146a0cd970194e629520f7b0877854dbbe42f21c252e8d06d04",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.meta.json": "3a21b2630829f4134cbe5bbb85a252b5a8af629eafa547253be2e20afb37a836",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a00787bd12123ffbb.prefix.json": "f3a5a19114854d814465157cbc86fa6fa47b4d0ead67c919a47abad4ed067608",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.jsonl": "9c88a65828dfa62f68d2154827d9c23c3680fccdfbe492971ed1fc65e5a0a518",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.meta.json": "c5426e216093c7de57b37f12f01e7daf5e97af89b5d4d52d51d54f1b43759e94",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-a308d2dfa7f287af9.prefix.json": "7a60d82166e126e203349d80b24688b3dc58639b973ed005afd682aca27c463b",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.jsonl": "75eec4a2b2f7403afb0d4280224eee004f1b8b3b5dfa6cda62f6bb11113ada01",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.meta.json": "e47cdc8784a48223355440c592b9714ab580969732b0ce16adff46c22dcdd4e6",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-aa13c367a332681f6.prefix.json": "a93a4cb65efc1a9b17eaedab2ef3b8356375dff9751d525ab99edf1722be4bb3",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.jsonl": "5bf126acc3a93a770b3968465e98ffa2c864312d39bbd44a86b1fae4944577fe",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.meta.json": "b1fdc1be81e93789b77f7ca828015e3f62260ebe63b41f7f0259d2e78cab20ec",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/subagents/agent-addbd00d096749186.prefix.json": "b99118f6b2a38485ca5a050406cf8bb3710e91db74fc2af34435c9c515d4c14c",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/tool-results/bre6ywf1c.txt": "9a27d92383dfe3d136d5a948ecb06288702ee93fe7144e79c846af37365ef831",
+        "tern-drill-transcript-redacted/6f43cfe0-cbd2-4b47-85b7-9085e3a7ae3c/tool-results/bumknjwf5.txt": "7a32b80d6d0e06a80a8f55f4b3915d7c8cae17a5e5cd0516a4f22ec8104a1c4a",
+        "tern-drill-transcript-redacted/local-session-state.json": "eaebecbe7880a0397cd40682f740b43bbe137e4b98071721dc70691aff6b407a",
+        "tern-drill-transcript-redacted/metadata.json": "6487d88f9656c3441c1036d4729e4a0c84b31017ccf4a1cb2ba2369a97938352",
+        "tern-drill-transcript-redacted/transcript.jsonl": "0297117ef4658a17ced42dba5998f811cfd3ee4f2e0342b69eb7329826fb1268",
+        "tests/conftest.py": "fa240d4530c4c1acfdd303387fbcd1c1df885c9709e60068956173cace7da1d0",
+        "tests/evidence/test_evidence.py": "579d87f8547ef78c95ad50c8dddb21f2b4e4b4f5ecec8caf64d1c81c5fef810a",
+        "tests/evidence/test_persistence.py": "91180a11547abb4a150c625af4f190821360246906725ab17b5827b52c3b1803",
+        "tests/fixtures/alerts/checkout-http-500.json": "092c3188a637970d90cc6f81159777fba7a0df5a000a95bb7ceb6f135e0f07c6",
+        "tests/inference/test_inference.py": "86031cd1d66410c44aa40f1f2adf0eb9169f6b98f6f33b0343b98c893ca66031",
+        "tests/intake/test_intake.py": "639ab03eb695eb1f213e2ba42bb7bc18b1ecb4aff97b928eabc85b0bda81b568",
+        "tests/provider_comparison/test_comparison.py": "79290f6ad815b0a4ee0349c54cb37dcb43b671c3e40ea765c72e1482aa5ab53d",
+        "tests/worker/test_work.py": "f1d81194bb96f73ed9429f9b2992b2e5cd5df0ec7f5793eaf9b238a6f4d59719",
+        "uv.lock": "fb59ef82949bae6056a9bb697640b3f0004ff1eb10cc0d6665929f34725ca87d"
+      }
     },
     {
       "id": "T-07",
@@ -2602,6 +2725,292 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-15T17:55:59.025Z"
+    },
+    {
+      "id": "0cc7ec25-94da-4e60-8eb2-f7f295ea1bb1",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 54207,
+      "child_pid": 54533,
+      "started_at": "2026-12-15T18:29:49.071Z",
+      "status": "failed",
+      "before_hash": "14625263e3405594b2029ae54c17fc9f2465f7194b8f4c3ce485e11a2ce72a3a",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-15T18:29:49.821Z"
+    },
+    {
+      "id": "6294bf78-11f6-4d7b-bb2c-ee3731b46f1b",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 56216,
+      "child_pid": 56540,
+      "started_at": "2026-12-15T18:32:04.014Z",
+      "status": "passed",
+      "before_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:32:05.160Z"
+    },
+    {
+      "id": "36476d1b-6229-44e6-934f-6ac782197897",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 56216,
+      "child_pid": 57651,
+      "started_at": "2026-12-15T18:32:05.581Z",
+      "status": "passed",
+      "before_hash": "f3efe7c75e0f55a7f0f88799e2a455b5f4932d0f6de5f9aafd78bcc0ee5d39d3",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:32:06.576Z"
+    },
+    {
+      "id": "da25c750-15a8-45fe-bd1c-0a2a0746997b",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 60359,
+      "child_pid": 60808,
+      "started_at": "2026-12-15T18:37:34.321Z",
+      "status": "passed",
+      "before_hash": "21f7fb505347e617e384cfe9106a787ba643460313c39125fb0ed57e280dbed7",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:37:36.032Z"
+    },
+    {
+      "id": "a024be98-f53c-4c95-9729-0aa74f3f85b7",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 60359,
+      "child_pid": 62176,
+      "started_at": "2026-12-15T18:37:36.562Z",
+      "status": "passed",
+      "before_hash": "21f7fb505347e617e384cfe9106a787ba643460313c39125fb0ed57e280dbed7",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:37:37.883Z"
+    },
+    {
+      "id": "5f8452a4-6588-4a03-9313-e4a66e28ecaa",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 64563,
+      "child_pid": 65017,
+      "started_at": "2026-12-15T18:38:35.576Z",
+      "status": "passed",
+      "before_hash": "0abd4cfa62d56d448f078f2ca8961a5e9623cc41bd9d98c28c8c552dd33deb48",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:38:37.563Z"
+    },
+    {
+      "id": "ed260de2-6ff9-431e-a44c-f0617a9f4783",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 64563,
+      "child_pid": 66394,
+      "started_at": "2026-12-15T18:38:38.237Z",
+      "status": "passed",
+      "before_hash": "0abd4cfa62d56d448f078f2ca8961a5e9623cc41bd9d98c28c8c552dd33deb48",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:38:39.959Z"
+    },
+    {
+      "id": "56e8d707-23c2-4997-9a29-6656aeca1c52",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 68053,
+      "child_pid": 68505,
+      "started_at": "2026-12-15T18:39:56.901Z",
+      "status": "passed",
+      "before_hash": "14b3a8b40baa72803b9d8c404903a005ff9d3184f7a4d481455cc1e29a19f849",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:39:59.453Z"
+    },
+    {
+      "id": "b4a91041-88bc-438e-8580-8fc307fc474c",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 68053,
+      "child_pid": 69880,
+      "started_at": "2026-12-15T18:40:00.055Z",
+      "status": "passed",
+      "before_hash": "14b3a8b40baa72803b9d8c404903a005ff9d3184f7a4d481455cc1e29a19f849",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:40:01.450Z"
+    },
+    {
+      "id": "9bfaf74c-1cfe-41f1-8b80-d27246e45f88",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv run pytest -m 'not paid' tests/investigation",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 72098,
+      "child_pid": 72547,
+      "started_at": "2026-12-15T18:42:25.693Z",
+      "status": "passed",
+      "before_hash": "105c143c6f840518c646be13220281e733d3562f4ec3c11bded50b73555a10b1",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:42:27.601Z"
+    },
+    {
+      "id": "cfdc6390-50e9-471b-ac6c-a07af225a325",
+      "task": "T-06",
+      "kind": "gate",
+      "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 72098,
+      "child_pid": 73915,
+      "started_at": "2026-12-15T18:42:28.222Z",
+      "status": "passed",
+      "before_hash": "105c143c6f840518c646be13220281e733d3562f4ec3c11bded50b73555a10b1",
+      "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+      "environment": {
+        "node": "v24.10.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+        "variables": {
+          "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-15T18:42:29.572Z"
     }
   ],
   "authorizations": [],
@@ -2609,14 +3018,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-15T18:25:25.482Z",
+    "at": "2026-12-15T18:49:23.289Z",
     "revision": {
-      "commit": "f0c92dd4b51ca9665a4f2dace2d720a690df4bf5",
+      "commit": "c3ce7d78dea8d93390b282472b50e5fad6efe152",
       "dirty": true,
-      "source_hash": "40a263fbfe91b303226af3e7b64af3be9706047f7421df5cdbb60167edacca9f"
+      "source_hash": "42b48a8637a25456ccaff5c9e011fd76cce9c18b3852a056a87e389feb7b1371"
     },
-    "active_task": "T-05",
-    "next_action": "Review the T-05 diff and executable gate evidence independently before completion. The worker deployment needs a private persistent artifact directory and daily retention invocation."
+    "active_task": "T-06",
+    "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review."
   },
   "legacy": null
 }

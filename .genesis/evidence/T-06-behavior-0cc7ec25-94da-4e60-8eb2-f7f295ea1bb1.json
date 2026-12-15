@@ -1,0 +1,32 @@
+{
+  "task": "T-06",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "0cc7ec25-94da-4e60-8eb2-f7f295ea1bb1",
+  "command": "uv run pytest -m 'not paid' tests/investigation",
+  "started_at": "2026-12-15T18:29:49.071Z",
+  "observed_at": "2026-12-15T18:29:49.821Z",
+  "exit_code": 2,
+  "signal": null,
+  "stdout": "",
+  "stderr": "error: failed to open file `/Users/aamir/.cache/uv/sdists-v9/.git`: Operation not permitted (os error 1)\n",
+  "failure": "command-failed",
+  "receipt": null,
+  "revision": {
+    "commit": "952f6abf742bf7fc511c512071b42f8f3072753b",
+    "dirty": true
+  },
+  "source_hash": "14625263e3405594b2029ae54c17fc9f2465f7194b8f4c3ce485e11a2ce72a3a",
+  "before_hash": "14625263e3405594b2029ae54c17fc9f2465f7194b8f4c3ce485e11a2ce72a3a",
+  "config_hash": "66f169f7adfb5e4a307d59ab80d322f7eb631ee147ca02df461c31cc152c0c0d",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "c68cdd454bebfecf479f1099330150693c923706deb2e9aba464386f89e42eaf"
+}

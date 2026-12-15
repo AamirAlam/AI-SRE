@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "AI-SRE",
-  "revision": "f0c92dd4b51ca9665a4f2dace2d720a690df4bf5",
-  "sourceHash": "521f82d8b0ab262fdf72b56a599fa70d7a6ec69925ea11972462ebfcb0078906",
+  "revision": "c3ce7d78dea8d93390b282472b50e5fad6efe152",
+  "sourceHash": "c9d91d76e0a2368b65d6c1e80c272419f82ad9980b998898237d7d3e49af8828",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -87,7 +87,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "ccbda4cd40381460a7b3386fb15fa9b682f5ff570abed15555e5b735d70c08a8"
+      "contentHash": "2226fd46eaa976ca0079ad2725d667067466992dfe506d355f7e959ebef880b1"
     },
     {
       "id": "file:src/ai_sre/evaluation/compare.py",
@@ -117,7 +117,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "43d8cb21e814af1ceeb695620cf399e10befb2002088fd8ea40d3d8694a59718"
+      "contentHash": "1bd6018d3697ba578c797861a96deaeeceaf74233b87ade254f672ccb61dd17a"
     },
     {
       "id": "file:src/ai_sre/inference/fake.py",
@@ -127,7 +127,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "47abbdac67d5ff63d5197ca535cb3479b389bbeb885a6a09fc0eb74afef44c14"
+      "contentHash": "941f7b72a8354d67e8a234cad9b500a974a158d884978576a0aa2d1cbd45f937"
     },
     {
       "id": "file:src/ai_sre/inference/gateway.py",
@@ -137,7 +137,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "d333c01f7c18572133f7eba4f578364a26d2be9e8686a6999aaf4dd46f8e9474"
+      "contentHash": "e52f3c0e8fb38954938ccf0cd5d6a6784837ffddefe4caedfeb8b990bb5a09ff"
     },
     {
       "id": "file:src/ai_sre/inference/model.py",
@@ -147,7 +147,27 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "d35af475d32043c697ffe19b5eff89e42e3094386f0ee558971d883364d18be8"
+      "contentHash": "137d5e3b4a8ab3d79b094f5da993b1840dc6e2e25a4d39df8f5d22d9c674af31"
+    },
+    {
+      "id": "file:src/ai_sre/inference/openai.py",
+      "type": "file",
+      "label": "src/ai_sre/inference/openai.py",
+      "path": "src/ai_sre/inference/openai.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "3e9272a06f42e57343ac94398bbcc1e98e36d87b416b7f08700b24f651273a38"
+    },
+    {
+      "id": "file:src/ai_sre/investigation/__init__.py",
+      "type": "file",
+      "label": "src/ai_sre/investigation/__init__.py",
+      "path": "src/ai_sre/investigation/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "40ee60a270b0e0a463dc5c11464b8c1356ff9ae6ee44c0a9d366ee1e5351ad24"
     },
     {
       "id": "file:src/ai_sre/observability/__init__.py",
@@ -158,6 +178,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "4a996adcdbb7d68d6b5ea991abefc1c8a6f25880abb21bb356fb3a1d02731943"
+    },
+    {
+      "id": "file:src/ai_sre/retrieval/__init__.py",
+      "type": "file",
+      "label": "src/ai_sre/retrieval/__init__.py",
+      "path": "src/ai_sre/retrieval/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "792f1c65821478c4ec3585a818f2fb8d54995487cae4e2af1dbca6002c7d6186"
     },
     {
       "id": "file:src/ai_sre/storage/__init__.py",
@@ -177,7 +207,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "033fb4ee04d93be91ad411d6f1a466e454df9529c6df1c12ae8acb34297873b5"
+      "contentHash": "90dcd9c7e5a5085909ac9031278bc0a0fb21a8420bc400a159da9c8f15978cc4"
     },
     {
       "id": "file:src/ai_sre/storage/retention.py",
@@ -268,6 +298,36 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "b5c6350694e95d4857c10d2684008469d2ef1ac43f162d6ac078ad6471230787"
+    },
+    {
+      "id": "file:tests/investigation/test_environment.py",
+      "type": "file",
+      "label": "tests/investigation/test_environment.py",
+      "path": "tests/investigation/test_environment.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "ad49c7819fba4c66734adfb39f4abfbfdfde5c0a3b309cebe0492690a4d8a82e"
+    },
+    {
+      "id": "file:tests/investigation/test_investigation.py",
+      "type": "file",
+      "label": "tests/investigation/test_investigation.py",
+      "path": "tests/investigation/test_investigation.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "a8f06233d8018ede7b2873bfe43ce949b57c73dc7acdb98a93075fa30b0f8845"
+    },
+    {
+      "id": "file:tests/investigation/test_openai.py",
+      "type": "file",
+      "label": "tests/investigation/test_openai.py",
+      "path": "tests/investigation/test_openai.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "d26b004e274be48433fc24820cf622a9a6007eb32ec97acc2921465ab0a82310"
     },
     {
       "id": "file:tests/provider_comparison/test_comparison.py",
@@ -380,6 +440,24 @@
       "contentHash": "b46030e524f31a4d856339112b35beaca1460c0babed0c5e0346132c20212734"
     },
     {
+      "id": "package:pypi:ai_sre.inference.openai",
+      "type": "package",
+      "label": "ai_sre.inference.openai",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "15ecc9dcc1448c1ab5c52d90fb636c224afe82785c370c915e04a1689a35ace8"
+    },
+    {
+      "id": "package:pypi:ai_sre.investigation",
+      "type": "package",
+      "label": "ai_sre.investigation",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "f5f1efb6a0d03b592a0378171c30a0874d0f7869b434f8dba60301d4a17184f3"
+    },
+    {
       "id": "package:pypi:ai_sre.observability",
       "type": "package",
       "label": "ai_sre.observability",
@@ -387,6 +465,15 @@
       "confidence": 0.85,
       "extractor": "import",
       "contentHash": "dd7657cc459aa8045ab538fd2490f3373729bddded88bc9038c116eae918ab03"
+    },
+    {
+      "id": "package:pypi:ai_sre.retrieval",
+      "type": "package",
+      "label": "ai_sre.retrieval",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "fe96514b35c3d0ba6191f6ffab701b5369c014366b35f491197f8de3c40989c6"
     },
     {
       "id": "package:pypi:ai_sre.storage",
@@ -756,6 +843,15 @@
       "confidence": 0.85,
       "extractor": "standard-library",
       "contentHash": "f6af4a41a4bc3d2cb60eb88c89608090a9a5a580b088e60ea84e149d146d3f6b"
+    },
+    {
+      "id": "runtime:python:statistics",
+      "type": "runtime",
+      "label": "statistics",
+      "language": "python",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "2ed9b9dc26950e238cd496e77bad4874124c2026891dacb303b917274bc91ce8"
     },
     {
       "id": "runtime:python:tempfile",
@@ -1406,22 +1502,10 @@
       "name": "Claude",
       "label": "Claude",
       "path": "src/ai_sre/inference/claude.py",
-      "line": 38,
+      "line": 16,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "cdb5b5b63bdf21c66dc6092ec15bdbf596cc6018b8d5dbe33acd9e56a43e1c11"
-    },
-    {
-      "id": "symbol:src/ai_sre/inference/claude.py#function:_retry_after",
-      "type": "symbol",
-      "kind": "function",
-      "name": "_retry_after",
-      "label": "_retry_after",
-      "path": "src/ai_sre/inference/claude.py",
-      "line": 26,
-      "confidence": 1,
-      "extractor": "python-stdlib-ast",
-      "contentHash": "e4a3230df25da79049085d67413d69192b00cc7a641ad985d2c12b963dd8c244"
     },
     {
       "id": "symbol:src/ai_sre/inference/claude.py#function:Claude.__init__",
@@ -1430,7 +1514,7 @@
       "name": "Claude.__init__",
       "label": "Claude.__init__",
       "path": "src/ai_sre/inference/claude.py",
-      "line": 41,
+      "line": 19,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "50953342803f1cf199ff44e122cca3d5f9fd23e64f3463a8b62b22326337a69e"
@@ -1442,7 +1526,7 @@
       "name": "Claude._parse",
       "label": "Claude._parse",
       "path": "src/ai_sre/inference/claude.py",
-      "line": 86,
+      "line": 64,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "3be1719118aac807eb9c609010f35b4d514f5132c06dd5600754e89e78344140"
@@ -1454,7 +1538,7 @@
       "name": "Claude.complete",
       "label": "Claude.complete",
       "path": "src/ai_sre/inference/claude.py",
-      "line": 46,
+      "line": 24,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "feaa5e8685cbd15c8d638ffc270cbbaf76c47e26cf3683b70d95e464ed851554"
@@ -1514,7 +1598,7 @@
       "name": "ModelGateway",
       "label": "ModelGateway",
       "path": "src/ai_sre/inference/gateway.py",
-      "line": 30,
+      "line": 33,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "b7103a3f59b5f16f047f2b1dd19baed96ade7401aa44a2ef921c4c757fb983f9"
@@ -1526,7 +1610,7 @@
       "name": "_number",
       "label": "_number",
       "path": "src/ai_sre/inference/gateway.py",
-      "line": 103,
+      "line": 123,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "887b3492198d9c75fa8a1120425e17c260ce11608059e6296b7877cd223cf993"
@@ -1538,7 +1622,7 @@
       "name": "configured_gateway",
       "label": "configured_gateway",
       "path": "src/ai_sre/inference/gateway.py",
-      "line": 110,
+      "line": 130,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ed9899514fbec379b5359f4d9c3e47cc003aced50ec6c2a1fd605e6b6c3d5c66"
@@ -1550,10 +1634,22 @@
       "name": "ModelGateway.summarize",
       "label": "ModelGateway.summarize",
       "path": "src/ai_sre/inference/gateway.py",
-      "line": 35,
+      "line": 38,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "7174df5e163807015c416480ecd47c9343fa496485c3d93e54cc93c073af6911"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/model.py#class:Draft",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Draft",
+      "label": "Draft",
+      "path": "src/ai_sre/inference/model.py",
+      "line": 81,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "5244d53bdd490612c0cf2787d61f13bffd9dd1c2dbfad1b96061f49aa3233efc"
     },
     {
       "id": "symbol:src/ai_sre/inference/model.py#class:ModelRequest",
@@ -1562,7 +1658,7 @@
       "name": "ModelRequest",
       "label": "ModelRequest",
       "path": "src/ai_sre/inference/model.py",
-      "line": 59,
+      "line": 91,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "699319f507d13ff2bf04e4ec997d63f114ae45354865e6e2199940af965342a3"
@@ -1574,7 +1670,7 @@
       "name": "ModelResult",
       "label": "ModelResult",
       "path": "src/ai_sre/inference/model.py",
-      "line": 74,
+      "line": 127,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "11b41d798f0f853a8f6f709146416e590583c66059c3b5888bbe289bca7b4eac"
@@ -1586,7 +1682,7 @@
       "name": "Price",
       "label": "Price",
       "path": "src/ai_sre/inference/model.py",
-      "line": 82,
+      "line": 136,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "3d1906d9d48355a9e4a90a90b1a81590cc3129c999948dcedbde9ae640791f28"
@@ -1598,7 +1694,7 @@
       "name": "Provider",
       "label": "Provider",
       "path": "src/ai_sre/inference/model.py",
-      "line": 108,
+      "line": 162,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "28d03297a4efa74a8a8c1d1bb10655af9e84c7adf614dd0be8b5bea1490afe66"
@@ -1610,7 +1706,7 @@
       "name": "Triage",
       "label": "Triage",
       "path": "src/ai_sre/inference/model.py",
-      "line": 51,
+      "line": 74,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "2e723e96657011939b922e156481c1837dddaab902e8a638ddc567cef6317531"
@@ -1622,7 +1718,7 @@
       "name": "Usage",
       "label": "Usage",
       "path": "src/ai_sre/inference/model.py",
-      "line": 33,
+      "line": 56,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "2812c22115d3cf3022591ce4cff0ae87564ac5f45d860977b0e4d8079e430883"
@@ -1634,10 +1730,34 @@
       "name": "ModelRequest.evidence",
       "label": "ModelRequest.evidence",
       "path": "src/ai_sre/inference/model.py",
-      "line": 67,
+      "line": 118,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "4bbe03517c189116e75087ac765484200d0568b34232bda8e8f0d28a186ce5c9"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.instructions",
+      "type": "symbol",
+      "kind": "function",
+      "name": "ModelRequest.instructions",
+      "label": "ModelRequest.instructions",
+      "path": "src/ai_sre/inference/model.py",
+      "line": 98,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9d0e9c356be47b71381bacc9c8027f5ae562a20ca936fe75280203c429308751"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft",
+      "type": "symbol",
+      "kind": "function",
+      "name": "ModelRequest.parse_draft",
+      "label": "ModelRequest.parse_draft",
+      "path": "src/ai_sre/inference/model.py",
+      "line": 105,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "12d673f983f1f714653ff5f497b50dc61a9df53e496d92e100d051b351e5dc4c"
     },
     {
       "id": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.references",
@@ -1646,10 +1766,22 @@
       "name": "ModelRequest.references",
       "label": "ModelRequest.references",
       "path": "src/ai_sre/inference/model.py",
-      "line": 63,
+      "line": 114,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "64d8b649eef266cc7cb238fa402448188eb99f9191c84672021d1b5bc83ee1d2"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.response_type",
+      "type": "symbol",
+      "kind": "function",
+      "name": "ModelRequest.response_type",
+      "label": "ModelRequest.response_type",
+      "path": "src/ai_sre/inference/model.py",
+      "line": 102,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "495ac69b86b43964bb002ea9dce84830c940ef94677f541677e56370b6e9e3aa"
     },
     {
       "id": "symbol:src/ai_sre/inference/model.py#function:Price.microdollars",
@@ -1658,7 +1790,7 @@
       "name": "Price.microdollars",
       "label": "Price.microdollars",
       "path": "src/ai_sre/inference/model.py",
-      "line": 94,
+      "line": 148,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "887f725ea05017ad89cdd561103f2e52063312bb6da2a73a2df7daf1304f5e42"
@@ -1670,7 +1802,7 @@
       "name": "Price.reserved_microdollars",
       "label": "Price.reserved_microdollars",
       "path": "src/ai_sre/inference/model.py",
-      "line": 88,
+      "line": 142,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "6f8759af995436800fa7d0f092c0fb4319922cc96428bc554af77619f315e717"
@@ -1682,10 +1814,22 @@
       "name": "Provider.complete",
       "label": "Provider.complete",
       "path": "src/ai_sre/inference/model.py",
-      "line": 113,
+      "line": 167,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ebcbdfb79162369e056e4f5c8708697f70c04a0271371bb85cf6758bc684410c"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/model.py#function:retry_after",
+      "type": "symbol",
+      "kind": "function",
+      "name": "retry_after",
+      "label": "retry_after",
+      "path": "src/ai_sre/inference/model.py",
+      "line": 41,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "450c8928ddac5ccf94d2dc6b13e1f3aabc753f75b0739a3a6ccc87acb92beaf5"
     },
     {
       "id": "symbol:src/ai_sre/inference/model.py#function:Usage.total",
@@ -1694,10 +1838,106 @@
       "name": "Usage.total",
       "label": "Usage.total",
       "path": "src/ai_sre/inference/model.py",
-      "line": 42,
+      "line": 65,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "38845caf398b7dd22c79965b3fc88ba3ed4426527b0c63621fc44e07cdbd8c30"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/openai.py#class:OpenAI",
+      "type": "symbol",
+      "kind": "class",
+      "name": "OpenAI",
+      "label": "OpenAI",
+      "path": "src/ai_sre/inference/openai.py",
+      "line": 16,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "84e989a930bd8bbdda03a0630a98f1b0b7747f8fdb1d1809cd5ab3a193743549"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.__init__",
+      "type": "symbol",
+      "kind": "function",
+      "name": "OpenAI.__init__",
+      "label": "OpenAI.__init__",
+      "path": "src/ai_sre/inference/openai.py",
+      "line": 19,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "d5e77543749bedc86bc55e67e08ed6ff2ca8e4f97c375e04c163613ab12e9607"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "type": "symbol",
+      "kind": "function",
+      "name": "OpenAI._parse",
+      "label": "OpenAI._parse",
+      "path": "src/ai_sre/inference/openai.py",
+      "line": 67,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "3924ab25a9ec1620942cd113284a50c1c6c1cf8d5298e18170a0a8ac6fb82aa2"
+    },
+    {
+      "id": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "type": "symbol",
+      "kind": "function",
+      "name": "OpenAI.complete",
+      "label": "OpenAI.complete",
+      "path": "src/ai_sre/inference/openai.py",
+      "line": 24,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "d09507265c4570d71abc481af5609467f8586b131228bc2557d6c90081708e55"
+    },
+    {
+      "id": "symbol:src/ai_sre/investigation/__init__.py#class:InvestigationReport",
+      "type": "symbol",
+      "kind": "class",
+      "name": "InvestigationReport",
+      "label": "InvestigationReport",
+      "path": "src/ai_sre/investigation/__init__.py",
+      "line": 92,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "8425d1198c26d460780e80e10c147a409ba8acb501a336fe3ea8560513b9b426"
+    },
+    {
+      "id": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "type": "symbol",
+      "kind": "function",
+      "name": "conclude",
+      "label": "conclude",
+      "path": "src/ai_sre/investigation/__init__.py",
+      "line": 96,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2c6287c2cbcfd514d5c1757a2c95591f945444732d2571a4c3f39eb5572b06cf"
+    },
+    {
+      "id": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "type": "symbol",
+      "kind": "function",
+      "name": "prepare",
+      "label": "prepare",
+      "path": "src/ai_sre/investigation/__init__.py",
+      "line": 14,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2ce3afc4a2c273b76aa0a32e499ea5ad0361704758da0a8097424989708f7871"
+    },
+    {
+      "id": "symbol:src/ai_sre/investigation/__init__.py#function:valid_citations",
+      "type": "symbol",
+      "kind": "function",
+      "name": "valid_citations",
+      "label": "valid_citations",
+      "path": "src/ai_sre/investigation/__init__.py",
+      "line": 86,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "30aa29e38c0132537c4536c14a2a880816e2b91feae6c183454d06017765acc0"
     },
     {
       "id": "symbol:src/ai_sre/observability/__init__.py#class:IntakeMetrics",
@@ -1782,6 +2022,18 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "0856d40a267dbbe6a20d1433b43c1969ad5396a9c36579f10735592f8e188038"
+    },
+    {
+      "id": "symbol:src/ai_sre/retrieval/__init__.py#function:search",
+      "type": "symbol",
+      "kind": "function",
+      "name": "search",
+      "label": "search",
+      "path": "src/ai_sre/retrieval/__init__.py",
+      "line": 14,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "eff93d53fa00bf8404cb9497086d89da46446fbafcd9bbd3608b76766c3f55d6"
     },
     {
       "id": "symbol:src/ai_sre/storage/__init__.py#class:IntakeConflict",
@@ -1874,7 +2126,7 @@
       "name": "settle",
       "label": "settle",
       "path": "src/ai_sre/storage/budget.py",
-      "line": 136,
+      "line": 140,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "5b335eaeb44b49c70185c212a12ffa632c7c04cfb88878febf853f67d9c41b3f"
@@ -2610,6 +2862,318 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "7f9f21682789bb29914b6592bb919d40cb48c9244ec6cc13377a1a6949f9e47a"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:claude_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "claude_environment",
+      "label": "claude_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 103,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "7859a5bca52fccdcde861f086a0077ac4fb34d8e25ac1c6a0d62d35275bef05f"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "type": "symbol",
+      "kind": "function",
+      "name": "load_gateway",
+      "label": "load_gateway",
+      "path": "tests/investigation/test_environment.py",
+      "line": 49,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "708abb428dbc2b23f4c9fa2db891d34993b45f75d00990a3daed18bafe5d695a"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:load_gateway.configure",
+      "type": "symbol",
+      "kind": "function",
+      "name": "load_gateway.configure",
+      "label": "load_gateway.configure",
+      "path": "tests/investigation/test_environment.py",
+      "line": 50,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "968f30a42b4e6d5ce9db7881ad4632ddba90ed46140b44b1efd56ef148f8599f"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:openai_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "openai_environment",
+      "label": "openai_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 131,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "7e2b3c0181005bc07abc998c6b20a0eb38e3ed1ab245d402cdf7f27eddd29a02"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:pilot_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "pilot_environment",
+      "label": "pilot_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 31,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "a71e4ea30184ec3b724f6347c3715ecb127fd9a250184a134ecb7b0572b13692"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_actual_worker_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_actual_worker_environment",
+      "label": "test_actual_worker_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 161,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c8716e827d59bf2fdb692df8efe4d9c27b9666de9c8645a487bdbe33f887efd1"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_api_requires_startup_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_api_requires_startup_environment",
+      "label": "test_api_requires_startup_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 75,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "cecce4baccff5baadd015b52cf9ef4687a5421754d5f95a7e76ff1ba7d151407"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_claude_rejects_missing_or_invalid_settings",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_claude_rejects_missing_or_invalid_settings",
+      "label": "test_claude_rejects_missing_or_invalid_settings",
+      "path": "tests/investigation/test_environment.py",
+      "line": 121,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "ebd1bf233a72bb6cf164c5c7ef483a6e7cb68bce29cbfc18494e5a623ad05928"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_configured_claude_gateway",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_configured_claude_gateway",
+      "label": "test_configured_claude_gateway",
+      "path": "tests/investigation/test_environment.py",
+      "line": 110,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "6b9eee61b9afa44ed345025699bdd68edbb4350e2be9fa04c9da9881bf8f78f9"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_configured_openai_gateway",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_configured_openai_gateway",
+      "label": "test_configured_openai_gateway",
+      "path": "tests/investigation/test_environment.py",
+      "line": 138,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "6511e179fe758ec3b87d4378f0f60a3ba90ad29bec9e9c1b8ca952dbc4b2f28f"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_openai_rejects_missing_or_invalid_settings",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_openai_rejects_missing_or_invalid_settings",
+      "label": "test_openai_rejects_missing_or_invalid_settings",
+      "path": "tests/investigation/test_environment.py",
+      "line": 149,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "07e63afba95f00dd860ab900cfac96937c2f97b8de0f45c071ced84178a0b113"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_scripted_worker_and_api_start_with_pilot_environment",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_scripted_worker_and_api_start_with_pilot_environment",
+      "label": "test_scripted_worker_and_api_start_with_pilot_environment",
+      "path": "tests/investigation/test_environment.py",
+      "line": 58,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "50cb79890573e55ea35f20a55cbb68d0bcb5fec6ac0f9607fe4be08aad8d173a"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_unknown_model_provider_is_rejected",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_unknown_model_provider_is_rejected",
+      "label": "test_unknown_model_provider_is_rejected",
+      "path": "tests/investigation/test_environment.py",
+      "line": 96,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c291dcbaea74f43434bb36788e5550ccd88769741eea726a264d7a3346360ea1"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_worker_rejects_wrong_database_driver",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_rejects_wrong_database_driver",
+      "label": "test_worker_rejects_wrong_database_driver",
+      "path": "tests/investigation/test_environment.py",
+      "line": 89,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "ce88f6a901e7512e45077c93c1bed0da54e5fd344efbd0455b3c6006b6ae23d5"
+    },
+    {
+      "id": "symbol:tests/investigation/test_environment.py#function:test_worker_requires_database_url",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_requires_database_url",
+      "label": "test_worker_requires_database_url",
+      "path": "tests/investigation/test_environment.py",
+      "line": 82,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "3c63fae2a11ed24e956a8ce6f24d0911c42ce42b70f41b4d7e58df4cb08c0c07"
+    },
+    {
+      "id": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_bad_citations",
+      "label": "test_bad_citations",
+      "path": "tests/investigation/test_investigation.py",
+      "line": 72,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "06a9aecf6409a6a8956f5c0ccbbe498c368f03660467b9b6c5a5d95fc05a74ab"
+    },
+    {
+      "id": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_durable_reference_timing",
+      "label": "test_durable_reference_timing",
+      "path": "tests/investigation/test_investigation.py",
+      "line": 86,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9026dd9a9ee62e5b5ebdc99a926f18636756f2c4275f0afcef2c63e11f7c791f"
+    },
+    {
+      "id": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_frozen_handoffs",
+      "label": "test_frozen_handoffs",
+      "path": "tests/investigation/test_investigation.py",
+      "line": 35,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "61e7982fa6a5432807efc55f32d8ad9cd10324019bff04fd84b773efae0d5a48"
+    },
+    {
+      "id": "symbol:tests/investigation/test_investigation.py#function:test_versioned_retrieval",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_versioned_retrieval",
+      "label": "test_versioned_retrieval",
+      "path": "tests/investigation/test_investigation.py",
+      "line": 23,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "5cd8be3a443e8d528647cc2818277bbe3776a9ef197fbb1062e70c3023c3d068"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:completed",
+      "type": "symbol",
+      "kind": "function",
+      "name": "completed",
+      "label": "completed",
+      "path": "tests/investigation/test_openai.py",
+      "line": 23,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "958ce6ddee3f91f8d69fcc7397dbe70c30bdf818f9a882548f443d5cd49142a9"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_openai_responses",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_openai_responses",
+      "label": "test_openai_responses",
+      "path": "tests/investigation/test_openai.py",
+      "line": 63,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2ac6d888906c8dfde55df7ddf71dd3653f239b88cf6e892f097bab7202bb952b"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.reply",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_openai_responses.reply",
+      "label": "test_openai_responses.reply",
+      "path": "tests/investigation/test_openai.py",
+      "line": 64,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "9bed751f7837f7831aaf32a0ca4085b09569c7a00d83149627914665f23771fd"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_openai_responses.run",
+      "label": "test_openai_responses.run",
+      "path": "tests/investigation/test_openai.py",
+      "line": 77,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "7ebb329d1a95d915894b2ff9aa75ffb2993eae0834df98a9f05aa7ffa9a9f116"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_settles_openai_and_checks_citations",
+      "label": "test_worker_settles_openai_and_checks_citations",
+      "path": "tests/investigation/test_openai.py",
+      "line": 94,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "bf1a9bbc77f54eaf777ab31ff669169dcff964c0618ef881f7cbd9d834976ca2"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.reply",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_settles_openai_and_checks_citations.reply",
+      "label": "test_worker_settles_openai_and_checks_citations.reply",
+      "path": "tests/investigation/test_openai.py",
+      "line": 98,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "5a102c120e79db8b754b09d891b2f09cd410de0b8a463a7d1f4b51eb35370498"
+    },
+    {
+      "id": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_settles_openai_and_checks_citations.run",
+      "label": "test_worker_settles_openai_and_checks_citations.run",
+      "path": "tests/investigation/test_openai.py",
+      "line": 106,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "73718312a5e47289a49654a32dc922e4d4125057fcaa846f71dbce85ca484843"
     },
     {
       "id": "symbol:tests/provider_comparison/test_comparison.py#function:runs",
@@ -3353,11 +3917,14 @@
     },
     {
       "type": "calls",
-      "source": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
-      "target": "symbol:src/ai_sre/inference/claude.py#function:_retry_after",
-      "tier": "proven",
-      "resolved": true,
-      "confidence": 1,
+      "source": "symbol:src/ai_sre/inference/claude.py#function:Claude._parse",
+      "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -3395,11 +3962,35 @@
     },
     {
       "type": "calls",
+      "source": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+      "target": "symbol:src/ai_sre/inference/model.py#function:retry_after",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:retry_after"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider",
       "target": "symbol:src/ai_sre/inference/model.py#class:Price",
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/ai_sre/inference/model.py#class:Price"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
+      "target": "symbol:src/ai_sre/inference/model.py#class:Draft",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:Draft"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3444,18 +4035,6 @@
     {
       "type": "calls",
       "source": "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway",
-      "target": "symbol:src/ai_sre/inference/claude.py#class:Claude",
-      "tier": "ambiguous",
-      "candidates": [
-        "symbol:src/ai_sre/inference/claude.py#class:Claude"
-      ],
-      "resolved": false,
-      "confidence": 0.3,
-      "extractor": "python-stdlib-ast-calls"
-    },
-    {
-      "type": "calls",
-      "source": "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway",
       "target": "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway",
       "tier": "proven",
       "resolved": true,
@@ -3492,6 +4071,7 @@
         "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
         "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
         "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
         "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
       ],
       "resolved": false,
@@ -3545,6 +4125,165 @@
     },
     {
       "type": "calls",
+      "source": "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:conclude"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:prepare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:valid_citations",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:valid_citations"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "target": "symbol:src/ai_sre/inference/model.py#class:ModelResult",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:ModelResult"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "target": "symbol:src/ai_sre/inference/model.py#class:Usage",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:Usage"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "target": "symbol:src/ai_sre/inference/model.py#class:ModelResult",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:ModelResult"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "target": "symbol:src/ai_sre/inference/model.py#class:Usage",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:Usage"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "target": "symbol:src/ai_sre/inference/model.py#function:retry_after",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:retry_after"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "target": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#class:InvestigationReport",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:valid_citations",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "target": "symbol:src/ai_sre/inference/model.py#class:ModelRequest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:ModelRequest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "target": "symbol:src/ai_sre/retrieval/__init__.py#function:search",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/retrieval/__init__.py#function:search"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:src/ai_sre/observability/__init__.py#function:IntakeMetrics.render",
       "target": "symbol:src/ai_sre/observability/__init__.py#function:_histogram",
       "tier": "proven",
@@ -3568,6 +4307,18 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/retrieval/__init__.py#function:search",
+      "target": "symbol:src/ai_sre/inference/model.py#function:Usage.total",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:Usage.total"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -4258,6 +5009,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/evidence/test_evidence.py#function:test_raw_fields_are_discarded_before_serialization",
       "target": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
       "tier": "ambiguous",
@@ -4275,6 +5039,19 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_scoped_replay_reports_provenance_and_partial_evidence",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -4354,6 +5131,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/inference/test_inference.py#function:accepted",
       "target": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
       "tier": "ambiguous",
@@ -4411,6 +5201,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_claude_maps_failures_without_returning_provider_text",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/inference/test_inference.py#function:test_claude_maps_failures_without_returning_provider_text.verify",
       "target": "symbol:src/ai_sre/inference/claude.py#class:Claude",
       "tier": "ambiguous",
@@ -4430,6 +5233,7 @@
         "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
         "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
         "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
         "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
       ],
       "resolved": false,
@@ -4455,6 +5259,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_claude_only_accepts_complete_cited_output",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -4490,6 +5307,7 @@
         "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
         "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
         "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
         "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
       ],
       "resolved": false,
@@ -4557,6 +5375,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_gateway_never_sends_or_records_arbitrary_findings",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -4718,6 +5549,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_incident_money_and_token_limits_stop_before_dispatch",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/inference/test_inference.py#function:test_interrupted_settlement_is_not_dispatched_again_on_reclaim",
       "target": "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway",
       "tier": "ambiguous",
@@ -4798,6 +5642,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_interrupted_settlement_is_not_dispatched_again_on_reclaim",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -4913,6 +5770,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_report_settles_two_malformed_attempts_and_preserves_findings",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/inference/test_inference.py#function:test_timeout_keeps_charge_reserved_and_blocks_another_job",
       "target": "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway",
       "tier": "ambiguous",
@@ -4981,6 +5851,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/inference/test_inference.py#function:test_timeout_keeps_charge_reserved_and_blocks_another_job",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -5119,6 +6002,608 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway.configure",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:load_gateway.configure",
+      "target": "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_actual_worker_environment",
+      "target": "symbol:tests/inference/test_inference.py#function:test_interrupted_settlement_is_not_dispatched_again_on_reclaim.fail",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/inference/test_inference.py#function:test_interrupted_settlement_is_not_dispatched_again_on_reclaim.fail"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_actual_worker_environment",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_api_requires_startup_environment",
+      "target": "symbol:src/ai_sre/api/__init__.py#function:create_app",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/api/__init__.py#function:create_app"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_claude_rejects_missing_or_invalid_settings",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_configured_claude_gateway",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_configured_openai_gateway",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_openai_rejects_missing_or_invalid_settings",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_scripted_worker_and_api_start_with_pilot_environment",
+      "target": "symbol:src/ai_sre/api/__init__.py#function:create_app",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/api/__init__.py#function:create_app"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_scripted_worker_and_api_start_with_pilot_environment",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:main",
+        "symbol:src/ai_sre/storage/retention.py#function:main",
+        "symbol:src/ai_sre/worker/__main__.py#function:main"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_scripted_worker_and_api_start_with_pilot_environment",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_unknown_model_provider_is_rejected",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_worker_rejects_wrong_database_driver",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:main",
+        "symbol:src/ai_sre/storage/retention.py#function:main",
+        "symbol:src/ai_sre/worker/__main__.py#function:main"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_worker_rejects_wrong_database_driver",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_worker_requires_database_url",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:main",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:main",
+        "symbol:src/ai_sre/storage/retention.py#function:main",
+        "symbol:src/ai_sre/worker/__main__.py#function:main"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_environment.py#function:test_worker_requires_database_url",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:src/ai_sre/inference/fake.py#function:summarize",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#function:summarize",
+        "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:src/ai_sre/inference/model.py#class:Draft",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:Draft"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:conclude"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:prepare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "target": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/contracts/__init__.py#class:Alert"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "target": "symbol:src/ai_sre/storage/__init__.py#function:record_intake",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/__init__.py#function:record_intake"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "target": "symbol:src/ai_sre/storage/work.py#function:claim_next",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/work.py#function:claim_next"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "target": "symbol:src/ai_sre/worker/__main__.py#function:run_investigation",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/worker/__main__.py#function:run_investigation"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+        "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
+        "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+        "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/inference/fake.py#function:summarize",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#function:summarize",
+        "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:conclude"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:prepare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_investigation.py#function:test_versioned_retrieval",
+      "target": "symbol:src/ai_sre/retrieval/__init__.py#function:search",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/retrieval/__init__.py#function:search"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses",
+      "target": "symbol:src/ai_sre/inference/model.py#function:Price.microdollars",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#function:Price.microdollars"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.reply",
+      "target": "symbol:tests/investigation/test_openai.py#function:completed",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+        "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
+        "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+        "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "target": "symbol:src/ai_sre/inference/model.py#class:ModelRequest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/model.py#class:ModelRequest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "target": "symbol:src/ai_sre/inference/openai.py#class:OpenAI",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/openai.py#class:OpenAI"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "target": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/contracts/__init__.py#class:Alert"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "target": "symbol:src/ai_sre/storage/__init__.py#function:record_intake",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/__init__.py#function:record_intake"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "target": "symbol:src/ai_sre/storage/work.py#function:claim_next",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/work.py#function:claim_next"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.reply",
+      "target": "symbol:tests/investigation/test_openai.py#function:completed",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run",
+      "target": "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run",
+      "target": "symbol:src/ai_sre/inference/openai.py#class:OpenAI",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/openai.py#class:OpenAI"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run",
+      "target": "symbol:src/ai_sre/worker/__main__.py#function:run_investigation",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/worker/__main__.py#function:run_investigation"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -5282,6 +6767,19 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:findings_for",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -5547,6 +7045,19 @@
     },
     {
       "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:test_connector_timeout_is_bounded",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:tests/worker/test_work.py#function:test_metrics_exclude_unscoped_durable_and_intake_activity",
       "target": "symbol:src/ai_sre/api/__init__.py#function:create_app",
       "tier": "ambiguous",
@@ -5610,6 +7121,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:test_process_caps_concurrency",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -5848,6 +7372,19 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:test_seeded_evidence_never_crosses_scope",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -6412,16 +7949,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "symbol:src/ai_sre/inference/claude.py#class:Claude",
-      "line": 38,
-      "resolved": true,
-      "confidence": 1,
-      "extractor": "python-stdlib-ast"
-    },
-    {
-      "type": "defines",
-      "source": "file:src/ai_sre/inference/claude.py",
-      "target": "symbol:src/ai_sre/inference/claude.py#function:_retry_after",
-      "line": 26,
+      "line": 16,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6430,7 +7958,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.__init__",
-      "line": 41,
+      "line": 19,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6439,7 +7967,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "symbol:src/ai_sre/inference/claude.py#function:Claude._parse",
-      "line": 86,
+      "line": 64,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6448,7 +7976,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
-      "line": 46,
+      "line": 24,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6493,7 +8021,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "symbol:src/ai_sre/inference/gateway.py#class:ModelGateway",
-      "line": 30,
+      "line": 33,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6502,7 +8030,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "symbol:src/ai_sre/inference/gateway.py#function:_number",
-      "line": 103,
+      "line": 123,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6511,7 +8039,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway",
-      "line": 110,
+      "line": 130,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6520,7 +8048,16 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize",
-      "line": 35,
+      "line": 38,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "symbol:src/ai_sre/inference/model.py#class:Draft",
+      "line": 81,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6529,7 +8066,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:ModelRequest",
-      "line": 59,
+      "line": 91,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6538,7 +8075,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:ModelResult",
-      "line": 74,
+      "line": 127,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6547,7 +8084,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:Price",
-      "line": 82,
+      "line": 136,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6556,7 +8093,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:Provider",
-      "line": 108,
+      "line": 162,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6565,7 +8102,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:Triage",
-      "line": 51,
+      "line": 74,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6574,7 +8111,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#class:Usage",
-      "line": 33,
+      "line": 56,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6583,7 +8120,25 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.evidence",
-      "line": 67,
+      "line": 118,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.instructions",
+      "line": 98,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.parse_draft",
+      "line": 105,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6592,7 +8147,16 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.references",
-      "line": 63,
+      "line": 114,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "symbol:src/ai_sre/inference/model.py#function:ModelRequest.response_type",
+      "line": 102,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6601,7 +8165,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:Price.microdollars",
-      "line": 94,
+      "line": 148,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6610,7 +8174,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:Price.reserved_microdollars",
-      "line": 88,
+      "line": 142,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6619,7 +8183,16 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
-      "line": 113,
+      "line": 167,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "symbol:src/ai_sre/inference/model.py#function:retry_after",
+      "line": 41,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6628,7 +8201,79 @@
       "type": "defines",
       "source": "file:src/ai_sre/inference/model.py",
       "target": "symbol:src/ai_sre/inference/model.py#function:Usage.total",
-      "line": 42,
+      "line": 65,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "symbol:src/ai_sre/inference/openai.py#class:OpenAI",
+      "line": 16,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.__init__",
+      "line": 19,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "symbol:src/ai_sre/inference/openai.py#function:OpenAI._parse",
+      "line": 67,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+      "line": 24,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#class:InvestigationReport",
+      "line": 92,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "line": 96,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "line": 14,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:valid_citations",
+      "line": 86,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6692,6 +8337,15 @@
       "source": "file:src/ai_sre/observability/__init__.py",
       "target": "symbol:src/ai_sre/observability/__init__.py#function:queue_prometheus",
       "line": 21,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "symbol:src/ai_sre/retrieval/__init__.py#function:search",
+      "line": 14,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6763,7 +8417,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/budget.py",
       "target": "symbol:src/ai_sre/storage/budget.py#function:settle",
-      "line": 136,
+      "line": 140,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -7313,6 +8967,240 @@
       "source": "file:tests/intake/test_intake.py",
       "target": "symbol:tests/intake/test_intake.py#function:test_concurrent_replay_conflict_open_recurrence_and_restart.deliver",
       "line": 162,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:claude_environment",
+      "line": 103,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway",
+      "line": 49,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:load_gateway.configure",
+      "line": 50,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:openai_environment",
+      "line": 131,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:pilot_environment",
+      "line": 31,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_actual_worker_environment",
+      "line": 161,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_api_requires_startup_environment",
+      "line": 75,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_claude_rejects_missing_or_invalid_settings",
+      "line": 121,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_configured_claude_gateway",
+      "line": 110,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_configured_openai_gateway",
+      "line": 138,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_openai_rejects_missing_or_invalid_settings",
+      "line": 149,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_scripted_worker_and_api_start_with_pilot_environment",
+      "line": 58,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_unknown_model_provider_is_rejected",
+      "line": 96,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_worker_rejects_wrong_database_driver",
+      "line": 89,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "symbol:tests/investigation/test_environment.py#function:test_worker_requires_database_url",
+      "line": 82,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "symbol:tests/investigation/test_investigation.py#function:test_bad_citations",
+      "line": 72,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "symbol:tests/investigation/test_investigation.py#function:test_durable_reference_timing",
+      "line": 86,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "symbol:tests/investigation/test_investigation.py#function:test_frozen_handoffs",
+      "line": 35,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "symbol:tests/investigation/test_investigation.py#function:test_versioned_retrieval",
+      "line": 23,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:completed",
+      "line": 23,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses",
+      "line": 63,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.reply",
+      "line": 64,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "line": 77,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations",
+      "line": 94,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.reply",
+      "line": 98,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run",
+      "line": 106,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -8132,7 +10020,7 @@
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "package:pypi:ai_sre.inference.model",
       "specifier": "ai_sre.inference.model",
-      "line": 10,
+      "line": 6,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8142,49 +10030,9 @@
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "package:pypi:httpx",
       "specifier": "httpx",
-      "line": 7,
-      "resolved": false,
-      "confidence": 0.5,
-      "extractor": "python-imports"
-    },
-    {
-      "type": "imports",
-      "source": "file:src/ai_sre/inference/claude.py",
-      "target": "package:pypi:pydantic",
-      "specifier": "pydantic",
-      "line": 8,
-      "resolved": false,
-      "confidence": 0.5,
-      "extractor": "python-imports"
-    },
-    {
-      "type": "imports",
-      "source": "file:src/ai_sre/inference/claude.py",
-      "target": "runtime:python:datetime",
-      "specifier": "datetime",
-      "line": 3,
-      "resolved": true,
-      "confidence": 0.85,
-      "extractor": "python-imports"
-    },
-    {
-      "type": "imports",
-      "source": "file:src/ai_sre/inference/claude.py",
-      "target": "runtime:python:email.utils",
-      "specifier": "email.utils",
       "line": 4,
-      "resolved": true,
-      "confidence": 0.85,
-      "extractor": "python-imports"
-    },
-    {
-      "type": "imports",
-      "source": "file:src/ai_sre/inference/claude.py",
-      "target": "runtime:python:math",
-      "specifier": "math",
-      "line": 1,
-      "resolved": true,
-      "confidence": 0.85,
+      "resolved": false,
+      "confidence": 0.5,
       "extractor": "python-imports"
     },
     {
@@ -8192,7 +10040,7 @@
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "runtime:python:re",
       "specifier": "re",
-      "line": 2,
+      "line": 1,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -8202,7 +10050,7 @@
       "source": "file:src/ai_sre/inference/claude.py",
       "target": "runtime:python:typing",
       "specifier": "typing",
-      "line": 5,
+      "line": 2,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -8280,9 +10128,19 @@
     {
       "type": "imports",
       "source": "file:src/ai_sre/inference/gateway.py",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/gateway.py",
       "target": "package:pypi:ai_sre.inference.claude",
       "specifier": "ai_sre.inference.claude",
-      "line": 13,
+      "line": 14,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8292,7 +10150,7 @@
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "package:pypi:ai_sre.inference.fake",
       "specifier": "ai_sre.inference.fake",
-      "line": 14,
+      "line": 15,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8302,7 +10160,27 @@
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "package:pypi:ai_sre.inference.model",
       "specifier": "ai_sre.inference.model",
-      "line": 15,
+      "line": 16,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/gateway.py",
+      "target": "package:pypi:ai_sre.inference.openai",
+      "specifier": "ai_sre.inference.openai",
+      "line": 24,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/gateway.py",
+      "target": "package:pypi:ai_sre.investigation",
+      "specifier": "ai_sre.investigation",
+      "line": 25,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8312,7 +10190,7 @@
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "package:pypi:ai_sre.storage.budget",
       "specifier": "ai_sre.storage.budget",
-      "line": 23,
+      "line": 26,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8322,7 +10200,7 @@
       "source": "file:src/ai_sre/inference/gateway.py",
       "target": "package:pypi:ai_sre.storage.work",
       "specifier": "ai_sre.storage.work",
-      "line": 24,
+      "line": 27,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8422,7 +10300,7 @@
       "source": "file:src/ai_sre/inference/model.py",
       "target": "package:pypi:pydantic",
       "specifier": "pydantic",
-      "line": 5,
+      "line": 9,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8432,7 +10310,17 @@
       "source": "file:src/ai_sre/inference/model.py",
       "target": "runtime:python:dataclasses",
       "specifier": "dataclasses",
-      "line": 1,
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 4,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -8442,6 +10330,36 @@
       "source": "file:src/ai_sre/inference/model.py",
       "target": "runtime:python:decimal",
       "specifier": "decimal",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "runtime:python:email.utils",
+      "specifier": "email.utils",
+      "line": 6,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/model.py",
+      "target": "runtime:python:math",
+      "specifier": "math",
       "line": 2,
       "resolved": true,
       "confidence": 0.85,
@@ -8452,6 +10370,116 @@
       "source": "file:src/ai_sre/inference/model.py",
       "target": "runtime:python:typing",
       "specifier": "typing",
+      "line": 7,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "package:pypi:ai_sre.inference.model",
+      "specifier": "ai_sre.inference.model",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "package:pypi:httpx",
+      "specifier": "httpx",
+      "line": 4,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "runtime:python:re",
+      "specifier": "re",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/inference/openai.py",
+      "target": "runtime:python:typing",
+      "specifier": "typing",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 5,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "package:pypi:ai_sre.inference.model",
+      "specifier": "ai_sre.inference.model",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "package:pypi:ai_sre.retrieval",
+      "specifier": "ai_sre.retrieval",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/investigation/__init__.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
       "line": 3,
       "resolved": true,
       "confidence": 0.85,
@@ -8533,6 +10561,56 @@
       "target": "runtime:python:threading",
       "specifier": "threading",
       "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "runtime:python:collections",
+      "specifier": "collections",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "runtime:python:math",
+      "specifier": "math",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/retrieval/__init__.py",
+      "target": "runtime:python:re",
+      "specifier": "re",
+      "line": 2,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -9619,6 +11697,396 @@
     },
     {
       "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "package:pypi:ai_sre.api",
+      "specifier": "ai_sre.api",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "package:pypi:ai_sre.inference.gateway",
+      "specifier": "ai_sre.inference.gateway",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "package:pypi:ai_sre.worker",
+      "specifier": "ai_sre.worker",
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "runtime:python:contextlib",
+      "specifier": "contextlib",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "runtime:python:os",
+      "specifier": "os",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_environment.py",
+      "target": "runtime:python:unittest.mock",
+      "specifier": "unittest.mock",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.inference.fake",
+      "specifier": "ai_sre.inference.fake",
+      "line": 11,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.inference.model",
+      "specifier": "ai_sre.inference.model",
+      "line": 12,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.investigation",
+      "specifier": "ai_sre.investigation",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.retrieval",
+      "specifier": "ai_sre.retrieval",
+      "line": 14,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.storage",
+      "specifier": "ai_sre.storage",
+      "line": 15,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.storage.work",
+      "specifier": "ai_sre.storage.work",
+      "line": 16,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.telemetry.seeded",
+      "specifier": "ai_sre.telemetry.seeded",
+      "line": 17,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:ai_sre.worker.__main__",
+      "specifier": "ai_sre.worker.__main__",
+      "line": 18,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "package:pypi:sqlalchemy",
+      "specifier": "sqlalchemy",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "runtime:python:statistics",
+      "specifier": "statistics",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_investigation.py",
+      "target": "runtime:python:uuid",
+      "specifier": "uuid",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 11,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.inference.gateway",
+      "specifier": "ai_sre.inference.gateway",
+      "line": 12,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.inference.model",
+      "specifier": "ai_sre.inference.model",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.inference.openai",
+      "specifier": "ai_sre.inference.openai",
+      "line": 14,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.storage",
+      "specifier": "ai_sre.storage",
+      "line": 15,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.storage.work",
+      "specifier": "ai_sre.storage.work",
+      "line": 16,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:ai_sre.worker.__main__",
+      "specifier": "ai_sre.worker.__main__",
+      "line": 17,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:httpx",
+      "specifier": "httpx",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "package:pypi:sqlalchemy",
+      "specifier": "sqlalchemy",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "runtime:python:decimal",
+      "specifier": "decimal",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_openai.py",
+      "target": "runtime:python:uuid",
+      "specifier": "uuid",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:tests/provider_comparison/test_comparison.py",
       "target": "package:pypi:ai_sre.evaluation.compare",
       "specifier": "ai_sre.evaluation.compare",
@@ -9887,6 +12355,6 @@
   ],
   "warnings": [],
   "stats": {
-    "unresolvedCalls": 801
+    "unresolvedCalls": 935
   }
 }
