@@ -6,7 +6,9 @@ from uuid import UUID, uuid4
 from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.engine import Connection, Engine, Row
 
+from ai_sre.artifacts.local import checkpoint_payload
 from ai_sre.contracts import SeededFindings, SeededReport
+from ai_sre.evidence.pilot import PilotFindings
 from ai_sre.storage import append_event, incidents, jobs
 
 POLL_SECONDS = 5
@@ -30,6 +32,7 @@ class Claim:
     environment: str
     alert_started_at: datetime
     checkpoint: dict | None
+    org: str = "pilot"
 
 
 def _locked_job(connection: Connection, incident_id: UUID) -> Row:
@@ -195,6 +198,7 @@ def claim_next(engine: Engine) -> Claim | None:
                 incident.environment,
                 incident.first_occurrence_at,
                 job.checkpoint,
+                incident.org,
             )
     return None
 
@@ -290,8 +294,16 @@ def record_result(
             return False
         if findings is not None:
             if job.checkpoint is None:
+                if isinstance(findings, PilotFindings) and findings.scope_denied:
+                    append_event(
+                        connection,
+                        incident.id,
+                        "security_scope_denied",
+                        "worker",
+                        {"operation": "collect"},
+                    )
                 _job_update(
-                    connection, job, checkpoint=findings.model_dump(mode="json")
+                    connection, job, checkpoint=checkpoint_payload(findings, now)
                 )
                 _transition(
                     connection,
