@@ -4,7 +4,7 @@ from decimal import Decimal
 from typing import Literal
 
 from ai_sre.contracts import SeededFindings, SeededReport
-from ai_sre.inference.model import ModelRequest, ModelResult, Price, Usage
+from ai_sre.inference.model import Draft, ModelRequest, ModelResult, Price, Usage
 
 
 def summarize(findings: SeededFindings) -> SeededReport:
@@ -35,4 +35,22 @@ class ScriptedProvider:
         await asyncio.sleep(self.delay)
         if self.results is not None:
             return next(self.results)
-        return ModelResult("succeeded", Usage(input_tokens=32, output_tokens=16))
+        draft = None
+        if request.context is not None:
+            observed = request.context["observations"]
+            candidate = (
+                "rollout"
+                if observed.get("deploy", {}).get("status") == "observed"
+                else "unknown"
+            )
+            draft = Draft(
+                candidate=candidate,
+                evidence_references=[
+                    source
+                    for source, item in observed.items()
+                    if item["status"] == "observed"
+                ],
+            )
+        return ModelResult(
+            "succeeded", Usage(input_tokens=32, output_tokens=16), draft=draft
+        )

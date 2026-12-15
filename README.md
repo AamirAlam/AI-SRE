@@ -17,21 +17,58 @@ The first pilot focuses on read-only triage. An authorized responder owns produc
 
 The local build includes signed intake, duplicate handling, durable worker recovery, and a deterministic report from a synthetic checkout incident. Operators can read scoped incident status, replay the timeline, and cancel work while retaining saved findings.
 
-The worker defaults to a scripted provider, so the demo runs without model credentials or spend. A configurable Claude adapter and PostgreSQL budget reservations are implemented. Live provider evaluation, richer telemetry and cited diagnosis, and independent recovery verification are tracked in the [pilot milestones](spec.md#134-milestones-m0m5).
+The worker defaults to a scripted provider, so the demo runs without model credentials or spend. Claude and OpenAI are optional providers and use the same PostgreSQL budget reservations and evidence checks. Live provider evaluation, richer telemetry and cited diagnosis, and independent recovery verification are tracked in the [pilot milestones](spec.md#134-milestones-m0m5).
 
 ## Quick start
 
-Install Docker with Compose v2, Python 3.12.11, and uv 0.8.3. From a fresh checkout:
+Use this setup to run the API, worker, and PostgreSQL locally and run tests from your checkout. Install Git, Docker with Compose v2, and uv 0.8.3. Start Docker before running the Compose commands. The project uses Python 3.12.11.
+
+### Clone and install dependencies
 
 ```sh
-git clone https://github.com/AamirAlam/AI-SRE.git
+git clone --branch dev https://github.com/AamirAlam/AI-SRE.git
 cd AI-SRE
 cp .env.example .env
+uv python install 3.12.11
+uv sync --locked
+```
+
+For the synthetic alert below, keep the local defaults from `.env.example`. Compose uses them for PostgreSQL authentication, webhook signing, and operator access. The scripted worker runs without an AI provider key or model spend.
+
+### Verify your environment
+
+Run these checks from the repository root after creating `.env`:
+
+```sh
+docker compose config --quiet
+uv run --locked pytest -q tests/investigation/test_environment.py
+```
+
+The Compose check validates your local configuration and reports missing required settings without printing resolved credentials. The unit tests use dummy values to check the API and worker startup rules, including missing database and API credentials and missing or blank Claude settings.
+
+To use a live provider, set `MODEL_PROVIDER` to `claude` or `openai` and fill in that provider's block in [`.env.example`](.env.example) in your local `.env`. For OpenAI, set `OPENAI_MODEL` to an exact model ID that supports Structured Outputs in the Responses API. Set the input and output prices in USD per million tokens for that model, a price revision label, and the monthly organization cap in USD.
+
+```sh
+# Claude
+AI_SRE_CHECK_CLAUDE_ENV=1 uv run --locked --env-file .env \
+  pytest -q tests/investigation/test_environment.py
+
+# OpenAI
+AI_SRE_CHECK_OPENAI_ENV=1 uv run --locked --env-file .env \
+  pytest -q tests/investigation/test_environment.py
+```
+
+Run the check for your selected provider. It fails if the provider is unselected or a required setting is missing, blank, or invalid. It makes no provider requests. Key authentication and model access require a separate live check. Compose passes the provider settings to the worker. Use `MODEL_PROVIDER=scripted` for the offline demo.
+
+### Start the local stack
+
+```sh
 docker compose up --build -d --wait
+docker compose ps
 curl -fsS http://127.0.0.1:8000/health/ready
 ```
 
-The API applies the database migrations on startup. The example credentials and loopback ports are for local development. A pilot deployment needs distinct credentials, explicit service and environment scopes, and an approved signing hop for Alertmanager.
+The API applies database migrations on startup and listens on `127.0.0.1:8000`. PostgreSQL is available to host tools on `127.0.0.1:54329`. A successful readiness check confirms that the API can reach the database. If startup fails, inspect `docker compose logs --tail=100 postgres api worker`.
 
 ### Submit the synthetic HTTP 500 alert
 
@@ -80,6 +117,19 @@ Expect an inconclusive report that cites the seeded observation and leaves the i
 | `GET /metrics` | Read scoped Prometheus metrics, including worker progress and queue age. |
 
 These endpoints use the operator Bearer token. Stop the stack with `docker compose down`. It keeps the database volume. Use `docker compose down --volumes` only to reset a disposable local database.
+
+### Develop and test
+
+Edit files in your checkout. Rerun `docker compose up --build -d --wait` to run your changed code in the containers. Use `docker compose logs -f api worker` to follow the API and investigation worker during the synthetic alert.
+
+```sh
+uv run ruff check .
+uv run pytest -m 'not integration and not paid'
+docker compose up -d --wait postgres
+uv run pytest -m 'integration and not paid'
+```
+
+The integration tests create and remove isolated schemas in the disposable local PostgreSQL database. If you changed the database password or use a different local test database, set `TEST_DATABASE_URL` to its `postgresql+psycopg://` URL with a user that can create schemas. See the [contribution guide](CONTRIBUTING.md) for branches and pull requests.
 
 ## Contributing
 
