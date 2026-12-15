@@ -29,7 +29,7 @@
 - state/risk: active / high
 - requirements: FR-05, FR-06, NFR-02, NFR-03, NFR-05, AC-03
 - scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example
-- gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
+- gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
 - next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
 
 ### T-04 — M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles

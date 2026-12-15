@@ -1,76 +1,88 @@
 # AI SRE
 
-The M0 pilot accepts signed synthetic Alertmanager notifications, stores incidents and jobs in PostgreSQL, and runs a separate worker that produces a deterministic report from seeded HTTP 500 evidence. Operators can read the incident and its timeline or request cancellation within their service and environment scope.
+AI SRE helps on-call engineers investigate HTTP 500 alerts in Python services. During an incident, responders often have to piece together repeated alerts, error logs, metrics, and deployment history by hand. AI SRE gives them one incident record with a timeline, the evidence behind the findings, and a next step when the cause is unclear.
 
-## Run locally
+The first pilot focuses on read-only triage. An authorized responder owns production changes and incident closure. Remediation exercises use disposable synthetic fixtures.
 
-Use Docker Compose v2, Python 3.12.11, and uv 0.8.3.
+[Quick start](#quick-start) · [Contributing](CONTRIBUTING.md) · [Product specification](spec.md)
+
+## How it works
+
+1. **Accept the alert.** The API authenticates a signed Alertmanager payload and commits the incident and investigation job to PostgreSQL before acknowledging it. Retries with the same idempotency key return the original result. A new delivery for the same open alert updates the occurrence count.
+2. **Investigate within scope.** A separate worker leases the job and saves checkpoints in PostgreSQL so another worker can resume after interruption. The planned investigation gathers authorized logs, metrics, traces when available, and recent deployment or configuration changes.
+3. **Report or escalate.** Findings cite the observations that support them. If evidence is missing, conflicting, or the investigation reaches its time or model budget, the handoff preserves what was found and gives the responder a next safe check.
+4. **Verify recovery.** After a human makes a change, the planned recovery checks probe the original failure and service health. The on-call responder decides when to close the incident.
+
+## Pilot status
+
+The local build includes signed intake, duplicate handling, durable worker recovery, and a deterministic report from a synthetic checkout incident. Operators can read scoped incident status, replay the timeline, and cancel work while retaining saved findings.
+
+The worker defaults to a scripted provider, so the demo runs without model credentials or spend. A configurable Claude adapter and PostgreSQL budget reservations are implemented. Live provider evaluation, richer telemetry and cited diagnosis, and independent recovery verification are tracked in the [pilot milestones](spec.md#134-milestones-m0m5).
+
+## Quick start
+
+Install Docker with Compose v2, Python 3.12.11, and uv 0.8.3. From a fresh checkout:
 
 ```sh
+git clone https://github.com/AamirAlam/AI-SRE.git
+cd AI-SRE
 cp .env.example .env
-docker compose up --build -d
-curl --retry 15 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8000/health/ready
+docker compose up --build -d --wait
+curl -fsS http://127.0.0.1:8000/health/ready
 ```
 
-The API applies Alembic migrations at startup, and the worker starts after the API becomes ready. PostgreSQL data survives `docker compose restart` and ordinary `docker compose down`. The API and database host ports bind to loopback. The example credentials are for disposable local use. Configure a strong webhook secret and operator token for a controlled pilot. Set `PILOT_SCOPE` and, optionally, `OPERATOR_SCOPE` to comma-separated `service:environment` pairs. `OPERATOR_SCOPE` defaults to `PILOT_SCOPE`.
+The API applies the database migrations on startup. The example credentials and loopback ports are for local development. A pilot deployment needs distinct credentials, explicit service and environment scopes, and an approved signing hop for Alertmanager.
 
-## Submit the synthetic HTTP 500 alert
+### Submit the synthetic HTTP 500 alert
 
-The route accepts one firing alert per body up to 64 KiB. The signer computes HMAC-SHA256 over the exact UTF-8 body. Pass its lowercase hexadecimal digest as `X-Alertmanager-Signature: sha256=<digest>`. Send a stable `Idempotency-Key` for each delivery. A real Alertmanager sender needs the approved trusted signing hop.
-
-With the unmodified local example credentials:
+Run this from the repository root with the example credentials. It signs the sample alert, submits it twice with the same key, and prints the incident's status URL.
 
 ```sh
-uv run python - <<'PY'
+uv run --locked python - <<'PY'
 import hmac
 import json
 from pathlib import Path
-from uuid import uuid4
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 base_url = "http://127.0.0.1:8000"
 body = Path("tests/fixtures/alerts/checkout-http-500.json").read_bytes()
 signature = hmac.digest(b"local-synthetic-webhook-secret", body, "sha256").hex()
-request = Request(base_url + "/v1/incidents", data=body, headers={
+alert = Request(base_url + "/v1/incidents", data=body, headers={
     "Content-Type": "application/json",
-    "X-Alertmanager-Signature": "sha256=" + signature,
     "Idempotency-Key": str(uuid4()),
+    "X-Alertmanager-Signature": "sha256=" + signature,
 })
-with urlopen(request) as response:
+with urlopen(alert, timeout=5) as response:
+    assert response.status == 202
     accepted = json.load(response)
-    print(response.status, accepted)
-with urlopen(request) as response:
+with urlopen(alert, timeout=5) as response:
     assert response.status == 202 and json.load(response) == accepted
 
-request = Request(base_url + accepted["status_url"], headers={
-    "Authorization": "Bearer local-synthetic-operator-token",
-})
-with urlopen(request) as response:
-    print(response.status, json.load(response))
+print(json.dumps(accepted, indent=2))
 PY
 ```
 
-- Successful intake returns 202 after commit. The same key and normalized JSON replay the original response for 24 hours. Reusing a current key with changed JSON returns 409.
-- A fresh key for an open alert increments the occurrence count. Alerts match within the organization, service, and environment by fingerprint, falling back to alert name when fingerprint is absent. A fresh delivery after closure creates an incident linked to its predecessor.
-- Invalid credentials return 401, authenticated requests outside their scope return 403, and malformed alert context returns 422. Only validated alert fields and a request digest are retained. The intake never retains webhook annotations or raw bodies.
-- Incident status starts as `open`. The investigation stage begins at `queued` and worker progress appears in subsequent status reads. Once the report completes, independent incident recovery remains a separate decision.
-
-## Read progress and recover a worker
-
-Use `GET /v1/incidents/{id}/events` for replay and `POST /v1/incidents/{id}/cancel` to cancel an investigation. Both accept the same Bearer credential as incident status. Event pages contain up to 50 entries by default and 200 at most. Pass the last page's `next_cursor` to continue in sequence order. Cancellation preserves committed findings.
-
-The worker polls every five seconds, runs up to three investigations, and renews 60-second leases every 20 seconds. A replacement worker resumes committed findings after lease expiry and backoff. The original five-minute deadline and three-attempt cap still apply.
-
-Use the operator Bearer credential on `GET /metrics` to read the Prometheus metrics for authorized services and environments. The scrape includes API intake response counts and latency only when the operator can see every webhook scope. `ai_sre_queue_age_alert` becomes `1` when the oldest eligible job is more than two minutes old. See the [M0 demo](docs/demo/m0-durable-worker.md) for the checkpoint crash, replay, and database restart steps.
-
-## Verify
+Read the status URL with the operator token. Repeat the request after a few seconds if the worker is still processing the alert.
 
 ```sh
-uv sync --locked
-uv run ruff check .
-uv run pytest -m 'not integration and not paid'
-docker compose up -d --wait postgres
-uv run pytest -m 'not paid' tests/intake tests/worker
+curl -fsS -H 'Authorization: Bearer local-synthetic-operator-token' \
+  http://127.0.0.1:8000/v1/incidents/REPLACE_WITH_RETURNED_ID
 ```
 
-Integration tests create isolated schemas in disposable PostgreSQL and apply Alembic to each. The default test database is the local Compose database on port 54329. Set `TEST_DATABASE_URL` to a `postgresql+psycopg://` URL for a different disposable database. The integration tests require a reachable database and schema creation privileges.
+Expect an inconclusive report that cites the seeded observation and leaves the incident open. To see checkpoint recovery, event replay, and database readiness during an outage, run the [durable worker demo](docs/demo/m0-durable-worker.md).
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /v1/incidents/{id}` | Read current status, findings, and the report. |
+| `GET /v1/incidents/{id}/events` | Read timeline events in sequence. Pass `next_cursor` as the next request's `cursor`. |
+| `POST /v1/incidents/{id}/cancel` | Request cancellation and retain committed findings. |
+| `GET /metrics` | Read scoped Prometheus metrics, including worker progress and queue age. |
+
+These endpoints use the operator Bearer token. Stop the stack with `docker compose down`. It keeps the database volume. Use `docker compose down --volumes` only to reset a disposable local database.
+
+## Contributing
+
+Bug reports, documentation fixes, synthetic incident fixtures, and regression tests are welcome. See the [contribution guide](CONTRIBUTING.md) for setup, checks, and the review process.
+
+License terms are currently unspecified.
