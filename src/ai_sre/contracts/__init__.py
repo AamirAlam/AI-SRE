@@ -41,7 +41,7 @@ class SeededFindings(BaseModel):
 
 class SeededReport(BaseModel):
     schema_version: Literal[1] = 1
-    adapter: Literal["scripted-fake-v1"] = "scripted-fake-v1"
+    adapter: Literal["scripted-fake-v1", "claude-v1"] = "scripted-fake-v1"
     classification: Literal["inconclusive"] = "inconclusive"
     summary: str
     evidence_references: list[str]
