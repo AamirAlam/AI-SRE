@@ -1,0 +1,32 @@
+{
+  "task": "T-05",
+  "gate": "behavior",
+  "kind": "command",
+  "attempt": "c8c05ede-7247-4182-b654-dec465aac672",
+  "command": "uv run pytest -m 'not paid' tests/evidence",
+  "started_at": "2026-12-15T17:53:19.013Z",
+  "observed_at": "2026-12-15T17:53:19.826Z",
+  "exit_code": 2,
+  "signal": null,
+  "stdout": "",
+  "stderr": "error: failed to open file `/Users/aamir/.cache/uv/sdists-v9/.git`: Operation not permitted (os error 1)\n",
+  "failure": "command-failed",
+  "receipt": null,
+  "revision": {
+    "commit": "5e480908c612d4389661e46fda17be83bb22ea8c",
+    "dirty": true
+  },
+  "source_hash": "d5640365b087ce9c109ec23818698f0c0663748fd0c767eed22626993522a4e9",
+  "before_hash": "d5640365b087ce9c109ec23818698f0c0663748fd0c767eed22626993522a4e9",
+  "config_hash": "ad68400cd35936ff6100ed733f421ad3bb1b27711fb98e3618ff89d9915198e4",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "04f191fb2afe7befb326c8e52d831637277806828ab46c378a5a4ec25380c6ab"
+}

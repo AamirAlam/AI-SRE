@@ -11,6 +11,7 @@ from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.exc import SQLAlchemyError
 
 from ai_sre.contracts import SeededFindings
+from ai_sre.evidence.pilot import PilotFindings
 from ai_sre.inference.gateway import OFFLINE_GATEWAY, ModelGateway, configured_gateway
 from ai_sre.observability import log_worker
 from ai_sre.storage.work import (
@@ -61,7 +62,11 @@ async def _in_lease(
 async def _collect(claim: Claim) -> SeededFindings:
     async with asyncio.timeout(CONNECTOR_TIMEOUT):
         return await collect(
-            claim.service, claim.environment, claim.alertname, claim.alert_started_at
+            claim.service,
+            claim.environment,
+            claim.alertname,
+            claim.alert_started_at,
+            claim.org,
         )
 
 
@@ -72,7 +77,7 @@ async def _investigate(
     if not await asyncio.to_thread(check_lease, engine, claim):
         raise LeaseLost
     if claim.checkpoint is not None:
-        findings = SeededFindings.model_validate(claim.checkpoint)
+        findings = PilotFindings.model_validate(claim.checkpoint)
     else:
         try:
             findings, heartbeat_at = await _in_lease(

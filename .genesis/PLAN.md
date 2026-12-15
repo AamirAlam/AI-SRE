@@ -34,7 +34,7 @@
 
 ### T-04 — M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-06, NFR-03, NFR-05, AC-03, AC-11, AC-12
 - scope: evals/manifests, evals/fixtures, evals/grader, src/ai_sre/evaluation, tests/provider_comparison, docs/evaluation, pyproject.toml, uv.lock
 - gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
@@ -42,11 +42,11 @@
 
 ### T-05 — M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-04, FR-08, NFR-04, NFR-05, NFR-06, AC-04, AC-06
 - scope: src/ai_sre/telemetry, src/ai_sre/evidence, src/ai_sre/artifacts, src/ai_sre/storage, src/ai_sre/api, src/ai_sre/worker, migrations, tests/evidence, tests/fixtures/telemetry, docs/operations
-- gates: behavior: uv run pytest -m 'not paid' tests/evidence, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- gates: behavior: uv run pytest -m 'not paid' tests/evidence, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Review the T-05 diff and executable gate evidence independently before completion. The worker deployment needs a private persistent artifact directory and daily retention invocation.
 
 ### T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
 

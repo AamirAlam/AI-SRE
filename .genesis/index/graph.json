@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "AI-SRE",
-  "revision": "c5abb9bab27e8e6af09b62457678ea36596f60c9",
-  "sourceHash": "a87b8e05c23847c02a03d59c5685ed19d68d32e5ee3faba239756ec5ac7a5f32",
+  "revision": "f0c92dd4b51ca9665a4f2dace2d720a690df4bf5",
+  "sourceHash": "521f82d8b0ab262fdf72b56a599fa70d7a6ec69925ea11972462ebfcb0078906",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -70,6 +70,16 @@
       "contentHash": "3373d658bff6dfb5f9e14bc866ca38b76b796c9029c9635846a204e6c4509a69"
     },
     {
+      "id": "file:src/ai_sre/artifacts/local.py",
+      "type": "file",
+      "label": "src/ai_sre/artifacts/local.py",
+      "path": "src/ai_sre/artifacts/local.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "3a1e8e039047e1be7bfa09cd03b3cb9cc5fa3cd1f564ae27ee400a30f53cc05d"
+    },
+    {
       "id": "file:src/ai_sre/contracts/__init__.py",
       "type": "file",
       "label": "src/ai_sre/contracts/__init__.py",
@@ -88,6 +98,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "6ef75e97b6e06aa02dc7542e10826ebbd8d3f402585c5b50b62a746b50a759c4"
+    },
+    {
+      "id": "file:src/ai_sre/evidence/pilot.py",
+      "type": "file",
+      "label": "src/ai_sre/evidence/pilot.py",
+      "path": "src/ai_sre/evidence/pilot.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "fd50b41baf4af6e8c9e6f40b4050a05c7448ede073be3eebe327dc166087792b"
     },
     {
       "id": "file:src/ai_sre/inference/claude.py",
@@ -160,6 +180,16 @@
       "contentHash": "033fb4ee04d93be91ad411d6f1a466e454df9529c6df1c12ae8acb34297873b5"
     },
     {
+      "id": "file:src/ai_sre/storage/retention.py",
+      "type": "file",
+      "label": "src/ai_sre/storage/retention.py",
+      "path": "src/ai_sre/storage/retention.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "b7a67bdbe32dcfa3bc66dbb36df32866b66e99545a850da2cbb78a21cf5151c2"
+    },
+    {
       "id": "file:src/ai_sre/storage/work.py",
       "type": "file",
       "label": "src/ai_sre/storage/work.py",
@@ -167,7 +197,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "ac6aea356b913bf092fdfb4e15301f86cd1534fdee3794e5d66e84b0fc62a055"
+      "contentHash": "d6d748c7ed74c3067345d2c3bb7c03a4c154d19a35cd91cb475e600ab89c3b53"
     },
     {
       "id": "file:src/ai_sre/telemetry/seeded.py",
@@ -177,7 +207,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "7f45c50f9c844a81f3395e190e97c61427e176b26e7db64b21a12edeb27b02da"
+      "contentHash": "6764e92462adc8cd6ddb691df4143738b507d966b611c64e53259585d31e2c16"
     },
     {
       "id": "file:src/ai_sre/worker/__main__.py",
@@ -187,7 +217,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "942232db460229f58de242bf0e06c8e46b705f13fa42cf0bfe1d9ceae1b243fe"
+      "contentHash": "3d7f4b8a8b5559e99127e580c74b060ad9372103044f113acf67254a9bf7cbbf"
     },
     {
       "id": "file:tests/conftest.py",
@@ -198,6 +228,26 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "adfd5b3b4f2b53827fd98b9fd5945ddcfb55f0ac3f10982ca73c81e50003ca25"
+    },
+    {
+      "id": "file:tests/evidence/test_evidence.py",
+      "type": "file",
+      "label": "tests/evidence/test_evidence.py",
+      "path": "tests/evidence/test_evidence.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0731ee096118811082638bf9c22bd12bef96505449f073209eb085eed65e1d4d"
+    },
+    {
+      "id": "file:tests/evidence/test_persistence.py",
+      "type": "file",
+      "label": "tests/evidence/test_persistence.py",
+      "path": "tests/evidence/test_persistence.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0fcfd507c183ac3bd74854b5bda3572333c2d2053cd574d9c80f05d8cc7949d0"
     },
     {
       "id": "file:tests/inference/test_inference.py",
@@ -249,6 +299,15 @@
       "contentHash": "1bb43c501cbc69dba1f7fac7d9feaa5e143f0a60922a7565bad629d8062616f4"
     },
     {
+      "id": "package:pypi:ai_sre.artifacts.local",
+      "type": "package",
+      "label": "ai_sre.artifacts.local",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "fda86ece14fed3432a364aeb439b926190f7b6d44acbc0863d6b9f72ef5a38b3"
+    },
+    {
       "id": "package:pypi:ai_sre.contracts",
       "type": "package",
       "label": "ai_sre.contracts",
@@ -265,6 +324,15 @@
       "confidence": 0.85,
       "extractor": "import",
       "contentHash": "cb35e010fa965b2ba317fc329de0e82c28e8ceb0ed2530665cc3f981a042ccc0"
+    },
+    {
+      "id": "package:pypi:ai_sre.evidence.pilot",
+      "type": "package",
+      "label": "ai_sre.evidence.pilot",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "931d62739842807c97b6bc97fb72b8ecb65272b99a81bf0e702e11643a1cd34c"
     },
     {
       "id": "package:pypi:ai_sre.inference",
@@ -337,6 +405,15 @@
       "confidence": 0.85,
       "extractor": "import",
       "contentHash": "24ba252217a47608b223d61919a7503e922804aea088856887035d0a579fa88f"
+    },
+    {
+      "id": "package:pypi:ai_sre.storage.retention",
+      "type": "package",
+      "label": "ai_sre.storage.retention",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "fd1866faa7ad6badcf0ed49a7ccb71c45450f6adb4486ec08063ba4e8519a641"
     },
     {
       "id": "package:pypi:ai_sre.storage.work",
@@ -679,6 +756,15 @@
       "confidence": 0.85,
       "extractor": "standard-library",
       "contentHash": "f6af4a41a4bc3d2cb60eb88c89608090a9a5a580b088e60ea84e149d146d3f6b"
+    },
+    {
+      "id": "runtime:python:tempfile",
+      "type": "runtime",
+      "label": "tempfile",
+      "language": "python",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "dd9fd267fbfe9cf999a4f0db8925cc25d637fb255b4430913b2a99b6abcddc09"
     },
     {
       "id": "runtime:python:threading",
@@ -1050,6 +1136,30 @@
       "contentHash": "0f3928bbfac00a39d620c5ea04837ce8f63dd866886746f35046f13a7c6c456d"
     },
     {
+      "id": "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload",
+      "type": "symbol",
+      "kind": "function",
+      "name": "checkpoint_payload",
+      "label": "checkpoint_payload",
+      "path": "src/ai_sre/artifacts/local.py",
+      "line": 22,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "81b506bddfda9602f3ea4de9144a566cc9a0235e5caccd776737bd1a3148f1d9"
+    },
+    {
+      "id": "symbol:src/ai_sre/artifacts/local.py#function:directory",
+      "type": "symbol",
+      "kind": "function",
+      "name": "directory",
+      "label": "directory",
+      "path": "src/ai_sre/artifacts/local.py",
+      "line": 14,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "98413adf131dd3e9f2ec12e5ab4090d73c1e3a7aa84d3163514d6ff96b683148"
+    },
+    {
       "id": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
       "type": "symbol",
       "kind": "class",
@@ -1252,6 +1362,42 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "1dc17179ac50ce784d10e681e8a91d8811a764f07ef9bf2dcbfc9d9472098cae"
+    },
+    {
+      "id": "symbol:src/ai_sre/evidence/pilot.py#class:Observation",
+      "type": "symbol",
+      "kind": "class",
+      "name": "Observation",
+      "label": "Observation",
+      "path": "src/ai_sre/evidence/pilot.py",
+      "line": 11,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "8bd14b7da59893380e2549eb7f61d0164196bcb90677c527e0c047e8ad42be50"
+    },
+    {
+      "id": "symbol:src/ai_sre/evidence/pilot.py#class:PilotFindings",
+      "type": "symbol",
+      "kind": "class",
+      "name": "PilotFindings",
+      "label": "PilotFindings",
+      "path": "src/ai_sre/evidence/pilot.py",
+      "line": 19,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "e1cc0ee503d2131a89704b6cae6c48d5b08914652b7eecb05c5d5a3e458e2155"
+    },
+    {
+      "id": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
+      "type": "symbol",
+      "kind": "function",
+      "name": "capture",
+      "label": "capture",
+      "path": "src/ai_sre/evidence/pilot.py",
+      "line": 27,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "1d53c8cd26fe16258252d85988de1ec205571b6833a33e5d90e0195f8af73950"
     },
     {
       "id": "symbol:src/ai_sre/inference/claude.py#class:Claude",
@@ -1734,13 +1880,49 @@
       "contentHash": "5b335eaeb44b49c70185c212a12ffa632c7c04cfb88878febf853f67d9c41b3f"
     },
     {
+      "id": "symbol:src/ai_sre/storage/retention.py#function:main",
+      "type": "symbol",
+      "kind": "function",
+      "name": "main",
+      "label": "main",
+      "path": "src/ai_sre/storage/retention.py",
+      "line": 64,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
+    },
+    {
+      "id": "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts",
+      "type": "symbol",
+      "kind": "function",
+      "name": "purge_artifacts",
+      "label": "purge_artifacts",
+      "path": "src/ai_sre/storage/retention.py",
+      "line": 52,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "3246889ed8a647a4e0cfd2f765c1f62a0ca9ccac579977a29ef98dca5b33ab4d"
+    },
+    {
+      "id": "symbol:src/ai_sre/storage/retention.py#function:purge_incidents",
+      "type": "symbol",
+      "kind": "function",
+      "name": "purge_incidents",
+      "label": "purge_incidents",
+      "path": "src/ai_sre/storage/retention.py",
+      "line": 19,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "d671fcc57caf8806aa43c9783a9e6a698ad042cdb6286f4a2dd865eede62b4fa"
+    },
+    {
       "id": "symbol:src/ai_sre/storage/work.py#class:Claim",
       "type": "symbol",
       "kind": "class",
       "name": "Claim",
       "label": "Claim",
       "path": "src/ai_sre/storage/work.py",
-      "line": 21,
+      "line": 23,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "3fcad1769b04926c3c1b2e5b93799e341bc4cb92e946e73e63e325a1ea02447f"
@@ -1752,7 +1934,7 @@
       "name": "_current",
       "label": "_current",
       "path": "src/ai_sre/storage/work.py",
-      "line": 224,
+      "line": 228,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e05f9f4213841ac6387b1d91153ea7e3fe6c7e08b326b2978d1b6a71f27b81cb"
@@ -1764,7 +1946,7 @@
       "name": "_finish",
       "label": "_finish",
       "path": "src/ai_sre/storage/work.py",
-      "line": 76,
+      "line": 79,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "b34e33dc34f700f1ffd60d840998504a27ec285debb36dfc2d13518e2af8c124"
@@ -1776,7 +1958,7 @@
       "name": "_job_update",
       "label": "_job_update",
       "path": "src/ai_sre/storage/work.py",
-      "line": 72,
+      "line": 75,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "a55f22f62f83e80a24e9931bdd0719e0016cea5570aac36b72b8c0cdfd6f78b9"
@@ -1788,7 +1970,7 @@
       "name": "_locked_incident",
       "label": "_locked_incident",
       "path": "src/ai_sre/storage/work.py",
-      "line": 41,
+      "line": 44,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "be8c93115bb1a15f37592aa4bbb27b9b49a04ef015e3198e5e17c0a0226deb27"
@@ -1800,7 +1982,7 @@
       "name": "_locked_job",
       "label": "_locked_job",
       "path": "src/ai_sre/storage/work.py",
-      "line": 35,
+      "line": 38,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "22c0e42c2ff519071083f049522ae0943175fda95763110c9af1ba6f725bba84"
@@ -1812,7 +1994,7 @@
       "name": "_retry_delay",
       "label": "_retry_delay",
       "path": "src/ai_sre/storage/work.py",
-      "line": 65,
+      "line": 68,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "642162f69c14d989ca54b4efbf8bd6b41f1e55417d02af222f8a5bda99881fa0"
@@ -1824,7 +2006,7 @@
       "name": "_transition",
       "label": "_transition",
       "path": "src/ai_sre/storage/work.py",
-      "line": 47,
+      "line": 50,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "b7064cbfc745101433c94e2fc636cb6d4976c791dd258ec6ea8f60934eda793d"
@@ -1836,7 +2018,7 @@
       "name": "_valid",
       "label": "_valid",
       "path": "src/ai_sre/storage/work.py",
-      "line": 232,
+      "line": 236,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "33a06ab18ffe49e0e7f8dd9fb25752327e2e816dabdf5a3b4c29cd13e934aa37"
@@ -1848,7 +2030,7 @@
       "name": "acknowledge_stop",
       "label": "acknowledge_stop",
       "path": "src/ai_sre/storage/work.py",
-      "line": 261,
+      "line": 265,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "332147d95bf1e234df38cc943cdea3669f1a223582ced5e448c9858829015fd6"
@@ -1860,7 +2042,7 @@
       "name": "check_lease",
       "label": "check_lease",
       "path": "src/ai_sre/storage/work.py",
-      "line": 241,
+      "line": 245,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "0d912833fa8f618f24da6ec3df8f59f27e69df01651eb011d98e35f7135a91a5"
@@ -1872,7 +2054,7 @@
       "name": "claim_next",
       "label": "claim_next",
       "path": "src/ai_sre/storage/work.py",
-      "line": 108,
+      "line": 111,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "83b2b5181aed92700a85c2e8648c422bfd13e61a0073eb34e87d35c36dd804d6"
@@ -1884,7 +2066,7 @@
       "name": "record_result",
       "label": "record_result",
       "path": "src/ai_sre/storage/work.py",
-      "line": 269,
+      "line": 273,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "67f02886b86bad0d8d2ddfca0d70035cbab9131d1ef1b3fe0d6c47da2ee974c9"
@@ -1896,7 +2078,7 @@
       "name": "request_cancellation",
       "label": "request_cancellation",
       "path": "src/ai_sre/storage/work.py",
-      "line": 202,
+      "line": 206,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "872e4f7241b145b85114542c22418fbe156fd2b0816fdb81073cbd40b36d9da7"
@@ -1908,7 +2090,7 @@
       "name": "collect",
       "label": "collect",
       "path": "src/ai_sre/telemetry/seeded.py",
-      "line": 8,
+      "line": 18,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f61a9f4debdc4604f3d73a18970a7c90a43486d82f0bc2f09469f0f15761bd60"
@@ -1920,7 +2102,7 @@
       "name": "LeaseLost",
       "label": "LeaseLost",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 30,
+      "line": 31,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "d554c6eeb1895a90db541da116c16e391dc73a5970855fc6d65048e43295adeb"
@@ -1932,7 +2114,7 @@
       "name": "_collect",
       "label": "_collect",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 61,
+      "line": 62,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "3ba9efd80aee26e765ca033f2ef33a5033968e2b13f1cccebc8a248ec2cb82b6"
@@ -1944,7 +2126,7 @@
       "name": "_in_lease",
       "label": "_in_lease",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 34,
+      "line": 35,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e4edac3760fb22ec7c3fd59cfd7e146464258b7e7691024ea991280893780d98"
@@ -1956,7 +2138,7 @@
       "name": "_investigate",
       "label": "_investigate",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 68,
+      "line": 73,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e90cb6b4c824f9b1ff53065c659a280c0b5caa7ad8a2fff15c9d2f0e4cfd90ce"
@@ -1968,7 +2150,7 @@
       "name": "main",
       "label": "main",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 167,
+      "line": 172,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
@@ -1980,7 +2162,7 @@
       "name": "run_investigation",
       "label": "run_investigation",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 106,
+      "line": 111,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ea59c561ff23b2164cd100d68e469ca83526ae3ea2b90d0f03c77c19adc3e2fd"
@@ -1992,7 +2174,7 @@
       "name": "serve",
       "label": "serve",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 132,
+      "line": 137,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f3660fed635198a321bfd086a4a02578b21d8a3129bae7d98f1c4e07f2bfdcfb"
@@ -2008,6 +2190,54 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f51188f826f6c8395a5a7736b3c2142ef2e2ae473237ad8ba58834528f59748a"
+    },
+    {
+      "id": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_private_artifact_over_inline_limit_expires",
+      "label": "test_private_artifact_over_inline_limit_expires",
+      "path": "tests/evidence/test_evidence.py",
+      "line": 55,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "f5606eae8c3a419d9c9d343f95c3a67c19b7ba41c4940b6c4b6f49edcd929412"
+    },
+    {
+      "id": "symbol:tests/evidence/test_evidence.py#function:test_raw_fields_are_discarded_before_serialization",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_raw_fields_are_discarded_before_serialization",
+      "label": "test_raw_fields_are_discarded_before_serialization",
+      "path": "tests/evidence/test_evidence.py",
+      "line": 37,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c46f361910b33c46224a23be937c16f72f8c0849d8fdc2bf1b312bc99ef4ae87"
+    },
+    {
+      "id": "symbol:tests/evidence/test_evidence.py#function:test_scoped_replay_reports_provenance_and_partial_evidence",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_scoped_replay_reports_provenance_and_partial_evidence",
+      "label": "test_scoped_replay_reports_provenance_and_partial_evidence",
+      "path": "tests/evidence/test_evidence.py",
+      "line": 15,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "bdb418cd57300d039cc2fb8783ea0af49d3d4cd95ea85b731608eb2cfff54c74"
+    },
+    {
+      "id": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_worker_audits_scope_denial_and_retains_recent_events",
+      "label": "test_worker_audits_scope_denial_and_retains_recent_events",
+      "path": "tests/evidence/test_persistence.py",
+      "line": 16,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "8c8bb95433cc0e757b6c7ee798755f3d58e5cefad2677dcc4ceec8b9e70f904a"
     },
     {
       "id": "symbol:tests/inference/test_inference.py#function:accepted",
@@ -2994,6 +3224,15 @@
     },
     {
       "type": "calls",
+      "source": "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:directory",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:src/ai_sre/evaluation/compare.py#function:compare",
       "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
       "tier": "proven",
@@ -3086,6 +3325,15 @@
       "type": "calls",
       "source": "symbol:src/ai_sre/evaluation/compare.py#function:score",
       "target": "symbol:src/ai_sre/evaluation/compare.py#function:normalize",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#class:Observation",
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
@@ -3420,6 +3668,36 @@
     },
     {
       "type": "calls",
+      "source": "symbol:src/ai_sre/storage/retention.py#function:main",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/storage/retention.py#function:main",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_incidents",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:directory",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/artifacts/local.py#function:directory"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
       "source": "symbol:src/ai_sre/storage/work.py#function:_finish",
       "target": "symbol:src/ai_sre/contracts/__init__.py#class:SeededReport",
       "tier": "ambiguous",
@@ -3607,6 +3885,18 @@
     {
       "type": "calls",
       "source": "symbol:src/ai_sre/storage/work.py#function:record_result",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/storage/work.py#function:record_result",
       "target": "symbol:src/ai_sre/storage/__init__.py#function:append_event",
       "tier": "ambiguous",
       "candidates": [
@@ -3727,10 +4017,22 @@
     {
       "type": "calls",
       "source": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
-      "target": "symbol:src/ai_sre/contracts/__init__.py#class:SeededFindings",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#class:PilotFindings",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/ai_sre/contracts/__init__.py#class:SeededFindings"
+        "symbol:src/ai_sre/evidence/pilot.py#class:PilotFindings"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evidence/pilot.py#function:capture"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -3913,6 +4215,138 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:tests/inference/test_inference.py#function:test_interrupted_settlement_is_not_dispatched_again_on_reclaim.fail"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_raw_fields_are_discarded_before_serialization",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evidence/pilot.py#function:capture"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_evidence.py#function:test_scoped_replay_reports_provenance_and_partial_evidence",
+      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/contracts/__init__.py#class:Alert"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/storage/__init__.py#function:record_intake",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/__init__.py#function:record_intake"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_incidents",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/retention.py#function:purge_incidents"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/storage/work.py#function:claim_next",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/work.py#function:claim_next"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/storage/work.py#function:record_result",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/storage/work.py#function:record_result"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
+      "target": "symbol:src/ai_sre/worker/__main__.py#function:_collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/worker/__main__.py#function:_collect"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -4801,6 +5235,7 @@
       "tier": "ambiguous",
       "candidates": [
         "symbol:src/ai_sre/evaluation/compare.py#function:main",
+        "symbol:src/ai_sre/storage/retention.py#function:main",
         "symbol:src/ai_sre/worker/__main__.py#function:main"
       ],
       "resolved": false,
@@ -5777,6 +6212,24 @@
     },
     {
       "type": "defines",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:checkpoint_payload",
+      "line": 22,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "symbol:src/ai_sre/artifacts/local.py#function:directory",
+      "line": 14,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
       "source": "file:src/ai_sre/contracts/__init__.py",
       "target": "symbol:src/ai_sre/contracts/__init__.py#class:Alert",
       "line": 20,
@@ -5924,6 +6377,33 @@
       "source": "file:src/ai_sre/evaluation/compare.py",
       "target": "symbol:src/ai_sre/evaluation/compare.py#function:score",
       "line": 99,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#class:Observation",
+      "line": 11,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#class:PilotFindings",
+      "line": 19,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "symbol:src/ai_sre/evidence/pilot.py#function:capture",
+      "line": 27,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6290,9 +6770,36 @@
     },
     {
       "type": "defines",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:main",
+      "line": 64,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_artifacts",
+      "line": 52,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "symbol:src/ai_sre/storage/retention.py#function:purge_incidents",
+      "line": 19,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#class:Claim",
-      "line": 21,
+      "line": 23,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6301,7 +6808,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_current",
-      "line": 224,
+      "line": 228,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6310,7 +6817,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_finish",
-      "line": 76,
+      "line": 79,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6319,7 +6826,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_job_update",
-      "line": 72,
+      "line": 75,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6328,7 +6835,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_locked_incident",
-      "line": 41,
+      "line": 44,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6337,7 +6844,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_locked_job",
-      "line": 35,
+      "line": 38,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6346,7 +6853,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_retry_delay",
-      "line": 65,
+      "line": 68,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6355,7 +6862,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_transition",
-      "line": 47,
+      "line": 50,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6364,7 +6871,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:_valid",
-      "line": 232,
+      "line": 236,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6373,7 +6880,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:acknowledge_stop",
-      "line": 261,
+      "line": 265,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6382,7 +6889,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:check_lease",
-      "line": 241,
+      "line": 245,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6391,7 +6898,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:claim_next",
-      "line": 108,
+      "line": 111,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6400,7 +6907,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:record_result",
-      "line": 269,
+      "line": 273,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6409,7 +6916,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "symbol:src/ai_sre/storage/work.py#function:request_cancellation",
-      "line": 202,
+      "line": 206,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6418,7 +6925,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/telemetry/seeded.py",
       "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
-      "line": 8,
+      "line": 18,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6427,7 +6934,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#class:LeaseLost",
-      "line": 30,
+      "line": 31,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6436,7 +6943,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:_collect",
-      "line": 61,
+      "line": 62,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6445,7 +6952,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:_in_lease",
-      "line": 34,
+      "line": 35,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6454,7 +6961,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:_investigate",
-      "line": 68,
+      "line": 73,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6463,7 +6970,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:main",
-      "line": 167,
+      "line": 172,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6472,7 +6979,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:run_investigation",
-      "line": 106,
+      "line": 111,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6481,7 +6988,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:serve",
-      "line": 132,
+      "line": 137,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -6490,6 +6997,42 @@
       "type": "defines",
       "source": "file:tests/conftest.py",
       "target": "symbol:tests/conftest.py#function:db_url",
+      "line": 16,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "symbol:tests/evidence/test_evidence.py#function:test_private_artifact_over_inline_limit_expires",
+      "line": 55,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "symbol:tests/evidence/test_evidence.py#function:test_raw_fields_are_discarded_before_serialization",
+      "line": 37,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "symbol:tests/evidence/test_evidence.py#function:test_scoped_replay_reports_provenance_and_partial_evidence",
+      "line": 15,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "symbol:tests/evidence/test_persistence.py#function:test_worker_audits_scope_denial_and_retains_recent_events",
       "line": 16,
       "resolved": true,
       "confidence": 1,
@@ -7356,6 +7899,76 @@
     },
     {
       "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:os",
+      "specifier": "os",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 6,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/artifacts/local.py",
+      "target": "runtime:python:tempfile",
+      "specifier": "tempfile",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:src/ai_sre/contracts/__init__.py",
       "target": "package:pypi:pydantic",
       "specifier": "pydantic",
@@ -7470,6 +8083,46 @@
       "target": "runtime:python:typing",
       "specifier": "typing",
       "line": 11,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "package:pypi:pydantic",
+      "specifier": "pydantic",
+      "line": 4,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/evidence/pilot.py",
+      "target": "runtime:python:typing",
+      "specifier": "typing",
+      "line": 2,
       "resolved": true,
       "confidence": 0.85,
       "extractor": "python-imports"
@@ -8026,10 +8679,90 @@
     },
     {
       "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "package:pypi:ai_sre.artifacts.local",
+      "specifier": "ai_sre.artifacts.local",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "package:pypi:ai_sre.storage",
+      "specifier": "ai_sre.storage",
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "package:pypi:sqlalchemy",
+      "specifier": "sqlalchemy",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "package:pypi:sqlalchemy.engine",
+      "specifier": "sqlalchemy.engine",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/retention.py",
+      "target": "runtime:python:os",
+      "specifier": "os",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/work.py",
+      "target": "package:pypi:ai_sre.artifacts.local",
+      "specifier": "ai_sre.artifacts.local",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:src/ai_sre/storage/work.py",
       "target": "package:pypi:ai_sre.contracts",
       "specifier": "ai_sre.contracts",
-      "line": 9,
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/storage/work.py",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
+      "line": 11,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8039,7 +8772,7 @@
       "source": "file:src/ai_sre/storage/work.py",
       "target": "package:pypi:ai_sre.storage",
       "specifier": "ai_sre.storage",
-      "line": 10,
+      "line": 12,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8107,8 +8840,8 @@
     {
       "type": "imports",
       "source": "file:src/ai_sre/telemetry/seeded.py",
-      "target": "package:pypi:ai_sre.contracts",
-      "specifier": "ai_sre.contracts",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
       "line": 3,
       "resolved": false,
       "confidence": 0.5,
@@ -8137,9 +8870,19 @@
     {
       "type": "imports",
       "source": "file:src/ai_sre/worker/__main__.py",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
+      "line": 14,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:src/ai_sre/worker/__main__.py",
       "target": "package:pypi:ai_sre.inference.gateway",
       "specifier": "ai_sre.inference.gateway",
-      "line": 14,
+      "line": 15,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8149,7 +8892,7 @@
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "package:pypi:ai_sre.observability",
       "specifier": "ai_sre.observability",
-      "line": 15,
+      "line": 16,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8159,7 +8902,7 @@
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "package:pypi:ai_sre.storage.work",
       "specifier": "ai_sre.storage.work",
-      "line": 16,
+      "line": 17,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8169,7 +8912,7 @@
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "package:pypi:ai_sre.telemetry.seeded",
       "specifier": "ai_sre.telemetry.seeded",
-      "line": 25,
+      "line": 26,
       "resolved": false,
       "confidence": 0.5,
       "extractor": "python-imports"
@@ -8357,6 +9100,196 @@
     {
       "type": "imports",
       "source": "file:tests/conftest.py",
+      "target": "runtime:python:uuid",
+      "specifier": "uuid",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "package:pypi:ai_sre.artifacts.local",
+      "specifier": "ai_sre.artifacts.local",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "package:pypi:ai_sre.evidence.pilot",
+      "specifier": "ai_sre.evidence.pilot",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "package:pypi:ai_sre.storage.retention",
+      "specifier": "ai_sre.storage.retention",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "package:pypi:ai_sre.telemetry.seeded",
+      "specifier": "ai_sre.telemetry.seeded",
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "runtime:python:hashlib",
+      "specifier": "hashlib",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_evidence.py",
+      "target": "runtime:python:os",
+      "specifier": "os",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:ai_sre.contracts",
+      "specifier": "ai_sre.contracts",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:ai_sre.storage",
+      "specifier": "ai_sre.storage",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:ai_sre.storage.retention",
+      "specifier": "ai_sre.storage.retention",
+      "line": 10,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:ai_sre.storage.work",
+      "specifier": "ai_sre.storage.work",
+      "line": 11,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:ai_sre.worker.__main__",
+      "specifier": "ai_sre.worker.__main__",
+      "line": 12,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 5,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "package:pypi:sqlalchemy",
+      "specifier": "sqlalchemy",
+      "line": 6,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/evidence/test_persistence.py",
       "target": "runtime:python:uuid",
       "specifier": "uuid",
       "line": 3,
@@ -8954,6 +9887,6 @@
   ],
   "warnings": [],
   "stats": {
-    "unresolvedCalls": 709
+    "unresolvedCalls": 801
   }
 }
