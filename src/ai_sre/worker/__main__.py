@@ -3,7 +3,7 @@ import logging
 import os
 import signal
 from collections.abc import Awaitable
-from contextlib import suppress
+from contextlib import AsyncExitStack, suppress
 from time import monotonic
 
 from sqlalchemy import create_engine
@@ -11,7 +11,7 @@ from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.exc import SQLAlchemyError
 
 from ai_sre.contracts import SeededFindings
-from ai_sre.inference.fake import summarize
+from ai_sre.inference.gateway import OFFLINE_GATEWAY, ModelGateway, configured_gateway
 from ai_sre.observability import log_worker
 from ai_sre.storage.work import (
     HEARTBEAT_SECONDS,
@@ -65,7 +65,9 @@ async def _collect(claim: Claim) -> SeededFindings:
         )
 
 
-async def _investigate(engine: Engine, claim: Claim, pause: float) -> str:
+async def _investigate(
+    engine: Engine, claim: Claim, pause: float, gateway: ModelGateway
+) -> str:
     heartbeat_at = asyncio.get_running_loop().time() + HEARTBEAT_SECONDS
     if not await asyncio.to_thread(check_lease, engine, claim):
         raise LeaseLost
@@ -85,22 +87,32 @@ async def _investigate(engine: Engine, claim: Claim, pause: float) -> str:
             raise LeaseLost
         log_worker("checkpoint_committed", attempt=claim.attempt)
         if pause and claim.attempt == 1:
-            await _in_lease(engine, claim, asyncio.sleep(pause), heartbeat_at)
+            _, heartbeat_at = await _in_lease(
+                engine, claim, asyncio.sleep(pause), heartbeat_at
+            )
     if not await asyncio.to_thread(check_lease, engine, claim):
         raise LeaseLost
-    report = summarize(findings)
+    report, _ = await _in_lease(
+        engine, claim, gateway.summarize(engine, claim, findings), heartbeat_at
+    )
+    if report is None:
+        raise LeaseLost
+    if report.reason == "authentication_failed":
+        log_worker("model_authentication_failed")
     accepted = await asyncio.to_thread(record_result, engine, claim, report=report)
     return "report_committed" if accepted else "late_result_ignored"
 
 
-async def run_investigation(engine: Engine, claim: Claim, pause: float) -> None:
+async def run_investigation(
+    engine: Engine, claim: Claim, pause: float, gateway: ModelGateway = OFFLINE_GATEWAY
+) -> None:
     log_worker(
         "lease_claimed", attempt=claim.attempt, resumed=claim.checkpoint is not None
     )
     try:
         try:
             async with asyncio.timeout(claim.monotonic_deadline - monotonic()):
-                outcome = await _investigate(engine, claim, pause)
+                outcome = await _investigate(engine, claim, pause, gateway)
         except LeaseLost:
             outcome = "lease_stopped"
         except TimeoutError:
@@ -117,7 +129,12 @@ async def run_investigation(engine: Engine, claim: Claim, pause: float) -> None:
     log_worker(outcome, attempt=claim.attempt)
 
 
-async def serve(engine: Engine, stopping: asyncio.Event, pause: float) -> None:
+async def serve(
+    engine: Engine,
+    stopping: asyncio.Event,
+    pause: float,
+    gateway: ModelGateway = OFFLINE_GATEWAY,
+) -> None:
     active: set[asyncio.Task] = set()
     try:
         while not stopping.is_set():
@@ -130,7 +147,9 @@ async def serve(engine: Engine, stopping: asyncio.Event, pause: float) -> None:
                     if claim is None:
                         break
                     active.add(
-                        asyncio.create_task(run_investigation(engine, claim, pause))
+                        asyncio.create_task(
+                            run_investigation(engine, claim, pause, gateway)
+                        )
                     )
             except SQLAlchemyError:
                 log_worker("store_unavailable")
@@ -167,7 +186,9 @@ async def main() -> None:
     for signum in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(signum, stopping.set)
     try:
-        await serve(engine, stopping, pause)
+        async with AsyncExitStack() as resources:
+            gateway = await configured_gateway(resources)
+            await serve(engine, stopping, pause, gateway)
     finally:
         await asyncio.to_thread(engine.dispose)
 
