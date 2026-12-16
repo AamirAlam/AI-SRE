@@ -1,0 +1,32 @@
+{
+  "task": "T-06",
+  "gate": "offline-ci",
+  "kind": "command",
+  "attempt": "ac86372a-fa51-4205-9ba1-eb51aa98dba5",
+  "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+  "started_at": "2026-12-16T12:07:52.994Z",
+  "observed_at": "2026-12-16T12:07:54.345Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "All checks passed!\n============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 101 items / 23 deselected / 78 selected\n\ntests/evidence/test_evidence.py ...                                      [  3%]\ntests/inference/test_inference.py .......                                [ 12%]\ntests/intake/test_intake.py .                                            [ 14%]\ntests/investigation/test_environment.py ................................ [ 55%]\n.............ss                                                          [ 74%]\ntests/investigation/test_investigation.py .......                        [ 83%]\ntests/investigation/test_openai.py ......                                [ 91%]\ntests/provider_comparison/test_comparison.py .....                       [ 97%]\ntests/worker/test_work.py ..                                             [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/aamir/Downloads/ai-engg/AI-SRE/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========== 76 passed, 2 skipped, 23 deselected, 1 warning in 0.30s ============\n",
+  "stderr": "Resolved 32 packages in 1ms\nAudited 30 packages in 0.04ms\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "f998baa21075fd8f86b473b1d7daf966f4c74c84",
+    "dirty": true
+  },
+  "source_hash": "d26cfb5fb7e6bd248c2ea7f6fc0c33c334b5ad60d3ea06eec63e38279e03fee9",
+  "before_hash": "d26cfb5fb7e6bd248c2ea7f6fc0c33c334b5ad60d3ea06eec63e38279e03fee9",
+  "config_hash": "9989e7f629d4ac5d58f30d5f4f8e0c849c5fea5c1dd1de88880b716320f4843f",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Offline, versioned synthetic fixtures and locally available evaluation artifacts": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "8a48fd59324d9a12a4cb753cf6b2fa844e6fdf4238742a9c0860203671d1b30e"
+}

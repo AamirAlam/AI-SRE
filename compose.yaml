@@ -26,6 +26,7 @@ services:
       PILOT_ORG: ${PILOT_ORG:-pilot}
       PILOT_SCOPE: ${PILOT_SCOPE:-checkout:staging}
       OPERATOR_SCOPE: ${OPERATOR_SCOPE:-}
+      LOCAL_MONITOR: ${LOCAL_MONITOR:-1}
     ports:
       - "127.0.0.1:8000:8000"
     command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn ai_sre.api:create_app --factory --host 0.0.0.0"]

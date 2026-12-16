@@ -4,11 +4,11 @@
 
 - objective: Deliver the AI SRE v1 pilot for on-call backend engineers to triage Python HTTP 500 incidents through durable alert intake, scoped read-only evidence collection, cited diagnosis or escalation, and independent recovery verification. Remediation exercises are confined to disposable synthetic fixtures.
 - phase/status: build/active
-- active task: T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
+- active task: T-07 — M3 — Test a bounded synthetic configuration change on an isolated disposable fixture
 - blocker: none
-- next action: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
+- next action: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: behavior:stale, offline-ci:stale, independent-review:pending
+- gates: behavior:pending, offline-ci:pending, independent-review:pending
 - recent failures: none
 
 ## Resume
@@ -17,6 +17,9 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 49c5e6023d6cf79ea3e43d9e71af4540f885ce7a12b266ddbec9efb69a6d7707. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 0032872b9decde67f7c863fb6f0807dd9e3fb86403d6792ecb5ee55b9929a51b. Use --since only after receiving that full packet; kickoff is not the packet.
+- KNOWLEDGE-bf79464d: T-02 M0 verification on the merged product tree
+- DECISION-c6efd20c: T-02 start authorization
+- DECISION-ec8243ca: T-03 implementation approval on dev
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

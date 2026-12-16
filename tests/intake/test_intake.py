@@ -235,3 +235,39 @@ def test_closed_incident_history_and_expired_delivery_key(api):
         )
     assert submit(client, "original").json() == recurrence
     assert counts(engine) == (2, 2, 2)
+
+
+@pytest.mark.integration
+def test_local_monitor_lists_only_in_scope_incidents(db_url, app_env, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", db_url.render_as_string(hide_password=False))
+    monkeypatch.setenv("LOCAL_MONITOR", "1")
+    monkeypatch.setenv("PILOT_SCOPE", "checkout:staging,other:staging")
+    monkeypatch.setenv("OPERATOR_SCOPE", "checkout:staging")
+    browser = {"Sec-Fetch-Site": "same-origin", "X-AI-SRE-Monitor": "1"}
+    with TestClient(create_app(), base_url="http://127.0.0.1:8000") as client:
+        accepted = submit(client, "monitor-visible").json()
+        other = json.loads(ALERT.read_bytes())
+        other["alerts"][0]["labels"]["service"] = "other"
+        assert (
+            submit(client, "monitor-hidden", json.dumps(other).encode()).status_code
+            == 202
+        )
+
+        assert client.get(INTAKE).status_code == 401
+        assert (
+            client.get(
+                INTAKE, headers=browser | {"Sec-Fetch-Site": "cross-site"}
+            ).status_code
+            == 401
+        )
+        assert (
+            client.get(INTAKE, headers=browser | {"Host": "other.example"}).status_code
+            == 401
+        )
+        visible = client.get(INTAKE, headers=browser).json()["incidents"]
+        assert [row["incident_id"] for row in visible] == [accepted["incident_id"]]
+        assert visible[0]["stage"] == "queued"
+        path = accepted["status_url"]
+        assert client.get(path, headers=browser).status_code == 200
+        assert client.get(f"{path}/events", headers=browser).status_code == 200
+        assert client.post(f"{path}/cancel", headers=browser).status_code == 401

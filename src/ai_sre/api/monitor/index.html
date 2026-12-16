@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#163c35">
+  <title>Incident monitor · AI SRE</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./monitor.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span aria-hidden="true">↗</span> AI SRE</a>
+    <nav aria-label="Workspace"><a href="./" aria-current="page">Incident monitor</a></nav>
+  </aside>
+  <main>
+    <header class="page-heading">
+      <h1>Incident monitor</h1>
+      <p>Incoming alerts and agent investigations.</p>
+    </header>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <section id="inbox" class="panel" aria-label="Recent incidents">
+      <div class="list-heading"><h2>Recent incidents</h2><button id="refresh-list" class="secondary" type="button">Refresh</button></div>
+      <ul id="incidents"></ul>
+    </section>
+    <section id="workspace" hidden aria-label="Incident details">
+      <a id="back" class="back" href="./">← All incidents</a>
+      <div class="panel incident">
+        <div><p id="scope" class="muted"></p><h2 id="title"></h2><p id="incident-id" class="mono muted"></p></div>
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+        <dl id="metadata"></dl>
+      </div>
+      <div class="detail-grid">
+        <div class="stack">
+          <section class="panel"><h2>Investigation</h2><div id="report"></div></section>
+          <section class="panel"><h2>Evidence</h2><div id="evidence"></div></section>
+        </div>
+        <section class="panel timeline"><h2>Timeline</h2><ol id="events"></ol>
+          <button id="more" class="secondary" type="button" hidden>Load more events</button>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

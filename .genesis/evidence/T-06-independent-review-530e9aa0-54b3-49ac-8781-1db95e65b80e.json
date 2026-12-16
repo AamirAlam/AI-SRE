@@ -1,0 +1,13 @@
+{
+  "task": "T-06",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "530e9aa0-54b3-49ac-8781-1db95e65b80e",
+  "human": "Independent Reviewer",
+  "reason": "Independent code and acceptance review passed for 952f6ab..HEAD",
+  "observed_at": "2026-12-16T12:07:54.965Z",
+  "source_hash": "d26cfb5fb7e6bd248c2ea7f6fc0c33c334b5ad60d3ea06eec63e38279e03fee9",
+  "config_hash": "9989e7f629d4ac5d58f30d5f4f8e0c849c5fea5c1dd1de88880b716320f4843f",
+  "reviewed_proofs": "5cc939c13b13bfa433e8f913bffaf62b4f6caece384f1c92fe64567f42d81e7e",
+  "hash": "21e9816e776ec3cffd974f0708131dd98d23993e54b0fd9546e9ae9f88edd3c1"
+}
