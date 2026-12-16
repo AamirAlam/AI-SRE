@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Aamir at 2026-12-12T12:54:43.810Z
+- plan approval: Aamir at 2026-12-16T12:07:47.856Z
 
 ## Tasks
 
@@ -26,39 +26,39 @@
 
 ### T-03 — M1 — Enforce bounded Claude inference with atomic spend reservations and deterministic offline failure cases
 
-- state/risk: active / high
+- state/risk: done / high
 - requirements: FR-05, FR-06, NFR-02, NFR-03, NFR-05, AC-03
-- scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example
-- gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- scope: src/ai_sre/inference, src/ai_sre/worker, src/ai_sre/storage, src/ai_sre/contracts, migrations, tests/inference, tests/fixtures/model, pyproject.toml, uv.lock, .env.example, README.md, CONTRIBUTING.md
+- gates: behavior: uv run pytest -m 'not paid' tests/inference, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Close the verified task and activate T-04.
 
 ### T-04 — M1 — Freeze grader-only reference cases and compare pinned Claude and offline Tinker profiles
 
-- state/risk: queued / medium
+- state/risk: done / medium
 - requirements: FR-06, NFR-03, NFR-05, AC-03, AC-11, AC-12
 - scope: evals/manifests, evals/fixtures, evals/grader, src/ai_sre/evaluation, tests/provider_comparison, docs/evaluation, pyproject.toml, uv.lock
-- gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- gates: behavior: uv run pytest -m 'not paid' tests/provider_comparison, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Defer paired provider runs until a scale-out evaluation is needed. Keep Claude as the serving profile and preserve the approved offline harness. AC-03 paired provider evidence and M1 sign-off remain pending.
 
 ### T-05 — M2 — Collect scoped read-only evidence, redact sensitive data and enforce artifact retention
 
-- state/risk: queued / high
+- state/risk: done / high
 - requirements: FR-04, FR-08, NFR-04, NFR-05, NFR-06, AC-04, AC-06
 - scope: src/ai_sre/telemetry, src/ai_sre/evidence, src/ai_sre/artifacts, src/ai_sre/storage, src/ai_sre/api, src/ai_sre/worker, migrations, tests/evidence, tests/fixtures/telemetry, docs/operations
-- gates: behavior: uv run pytest -m 'not paid' tests/evidence, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- gates: behavior: uv run pytest -m 'not paid' tests/evidence, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Review the T-05 diff and executable gate evidence independently before completion. The worker deployment needs a private persistent artifact directory and daily retention invocation.
 
 ### T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
 
-- state/risk: queued / high
+- state/risk: done / high
 - requirements: FR-04, FR-05, FR-06, FR-07, NFR-02, NFR-05, NFR-07, AC-04, AC-05, AC-06, AC-12
-- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo
-- gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Present this task and its verification plan for explicit start approval after the predecessor is reviewed, completed and merged.
+- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo, src/ai_sre/contracts, compose.yaml, .env.example, README.md, src/ai_sre/retrieval,src/ai_sre/investigation,src/ai_sre/worker,src/ai_sre/inference,src/ai_sre/storage,migrations,runbooks,prompts,tests/investigation,evals/manifests,docs/demo,src/ai_sre/contracts,compose.yaml,.env.example,README.md,src/ai_sre/api,tests/intake, src/ai_sre/api, tests/intake
+- gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
+- next: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
 
 ### T-07 — M3 — Test a bounded synthetic configuration change on an isolated disposable fixture
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-10, NFR-04, AC-07, AC-12
 - scope: src/ai_sre/fixture/candidate.py, src/ai_sre/fixture/runner.py, fixtures/remediation, harness/fixture, tests/fixture_runner, docs/fixture, docs/demo
 - gates: behavior: uv run pytest -m 'not paid' tests/fixture_runner, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending

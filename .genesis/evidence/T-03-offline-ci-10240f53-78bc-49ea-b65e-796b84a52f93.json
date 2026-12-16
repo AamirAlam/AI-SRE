@@ -1,0 +1,32 @@
+{
+  "task": "T-03",
+  "gate": "offline-ci",
+  "kind": "command",
+  "attempt": "10240f53-78bc-49ea-b65e-796b84a52f93",
+  "command": "uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid'",
+  "started_at": "2026-12-15T17:38:05.106Z",
+  "observed_at": "2026-12-15T17:38:06.351Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "All checks passed!\n============================= test session starts ==============================\nplatform darwin -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/aamir/Downloads/ai-engg/AI-SRE\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollected 28 items / 18 deselected / 10 selected\n\ntests/inference/test_inference.py .......                                [ 70%]\ntests/intake/test_intake.py .                                            [ 80%]\ntests/worker/test_work.py ..                                             [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/aamir/Downloads/ai-engg/AI-SRE/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================= 10 passed, 18 deselected, 1 warning in 0.25s =================\n",
+  "stderr": "Resolved 32 packages in 0.64ms\nAudited 30 packages in 0.04ms\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "4ad45bbe1ae572df81bd838b7e2c512e251a13ce",
+    "dirty": true
+  },
+  "source_hash": "6c6759b1f78742d1f705849adf85f7c71a7d53385bea4ca86d7a4762de685d83",
+  "before_hash": "6c6759b1f78742d1f705849adf85f7c71a7d53385bea4ca86d7a4762de685d83",
+  "config_hash": "5da07b1db944dbf7593c7b2809476aec37a81b4f202c5bc55a2fda86e2f92de9",
+  "environment": {
+    "node": "v24.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "a3c46e2eab6246959d0d08389e1c68f36c5fe7bd45bfc6594132c189a3d9f0ea",
+    "variables": {
+      "Controlled Docker Compose pilot with disposable PostgreSQL and synthetic services": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+    }
+  },
+  "hash": "8a15d04b0e8a0b36e657506b121742657f8f68524ccb26083bfcec713a7504a2"
+}

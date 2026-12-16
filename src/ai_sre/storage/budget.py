@@ -35,7 +35,11 @@ class Stop:
 
 
 def reserve(
-    engine: Engine, claim: Claim, provider: Provider, monthly_cap: Decimal
+    engine: Engine,
+    claim: Claim,
+    provider: Provider,
+    monthly_cap: Decimal,
+    prompt_version: str = PROMPT_VERSION,
 ) -> Reservation | Stop:
     attempts = model_attempts.c
     with engine.begin() as connection:
@@ -122,7 +126,7 @@ def reserve(
                 attempt=attempt,
                 adapter=provider.adapter,
                 model=provider.model,
-                prompt_version=PROMPT_VERSION,
+                prompt_version=prompt_version,
                 price_version=provider.price.version,
                 started_at=now,
                 outcome="reserved",

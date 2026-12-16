@@ -1,0 +1,13 @@
+{
+  "task": "T-05",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "e28aab64-1c53-44bb-95dc-0c06b024f2df",
+  "human": "Aamir",
+  "reason": "Aamir confirmed independent review of commit f0c92dd, including its diff and executable test evidence, in this conversation.",
+  "observed_at": "2026-12-15T18:25:24.771Z",
+  "source_hash": "40a263fbfe91b303226af3e7b64af3be9706047f7421df5cdbb60167edacca9f",
+  "config_hash": "ad68400cd35936ff6100ed733f421ad3bb1b27711fb98e3618ff89d9915198e4",
+  "reviewed_proofs": "82bd18e2eca108a280b03cf01bde9fdcc5bc832d90307c5969ce893413b5632f",
+  "hash": "80f83ca72dd6c6e4fb1eff88e9e886913a6fcbb235645b7f79f6c09ef8316858"
+}

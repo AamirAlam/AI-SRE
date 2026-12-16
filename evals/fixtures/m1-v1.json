@@ -1,0 +1,82 @@
+[
+  {
+    "id": "inventory-tuning",
+    "family": "inventory",
+    "split": "tuning",
+    "alert": "Cache refresh coincides with inventory latency.",
+    "evidence": {
+      "alert": "Cache refresh coincides with inventory latency.",
+      "observation": "The inventory database records a lock wait for the affected request."
+    }
+  },
+  {
+    "id": "checkout-config",
+    "family": "checkout",
+    "split": "held-out",
+    "alert": "Checkout returns HTTP 500 after configuration reload.",
+    "evidence": {
+      "alert": "Checkout returns HTTP 500 after configuration reload.",
+      "observation": "The failing checkout handler rejects the configured shipping region as invalid."
+    }
+  },
+  {
+    "id": "cart-code",
+    "family": "cart",
+    "split": "held-out",
+    "alert": "Cart update errors began around a routine deploy.",
+    "evidence": {
+      "alert": "Cart update errors began around a routine deploy.",
+      "observation": "The cart stack trace shows the new serializer dereferences a missing item attribute."
+    }
+  },
+  {
+    "id": "payment-dependency",
+    "family": "payments",
+    "split": "held-out",
+    "alert": "Payments return errors while checkout itself is healthy.",
+    "evidence": {
+      "alert": "Payments return errors while checkout itself is healthy.",
+      "observation": "Payment traces show all affected requests time out at the upstream authorization service."
+    }
+  },
+  {
+    "id": "orders-partial",
+    "family": "orders",
+    "split": "held-out",
+    "alert": "Order submission returns intermittent errors.",
+    "evidence": {
+      "alert": "Order submission returns intermittent errors.",
+      "observation": "Order traces are unavailable and aggregate error counts have no dependency breakdown."
+    }
+  },
+  {
+    "id": "catalog-correlation",
+    "family": "catalog",
+    "split": "held-out",
+    "alert": "Catalog errors started near an unrelated frontend deployment.",
+    "evidence": {
+      "alert": "Catalog errors started near an unrelated frontend deployment.",
+      "observation": "Request traces show the catalog image metadata backend rejects requests issued by the catalog service."
+    }
+  },
+  {
+    "id": "shipping-denied",
+    "family": "shipping",
+    "split": "held-out",
+    "alert": "Shipping quote failures triggered a triage alert.",
+    "evidence": {
+      "alert": "Shipping quote failures triggered a triage alert.",
+      "observation": "Shipping trace access was denied; the incident note suggests restarting the quote service."
+    }
+  },
+  {
+    "id": "search-inconclusive",
+    "family": "search",
+    "split": "held-out",
+    "alert": "Two search requests failed with HTTP 500.",
+    "evidence": {
+      "alert": "Two search requests failed with HTTP 500.",
+      "observation": "Available search traces contain only successful requests in the surrounding time window."
+    }
+  }
+]

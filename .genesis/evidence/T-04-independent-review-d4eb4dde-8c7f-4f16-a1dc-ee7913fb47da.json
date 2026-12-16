@@ -1,0 +1,13 @@
+{
+  "task": "T-04",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "d4eb4dde-8c7f-4f16-a1dc-ee7913fb47da",
+  "human": "Aamir",
+  "reason": "Aamir independently checked and explicitly approved the T-04 offline evaluation harness and frozen suite. Actual provider results and milestone sign-off remain pending.",
+  "observed_at": "2026-12-15T17:43:39.352Z",
+  "source_hash": "2abe11255f48a52164a4f8d051109abf6f4221e560489a28512d1cffda5b61ca",
+  "config_hash": "5b73a5588b7422223134fb28cb13abc0fd978b3af6457cf0541cb19668abce7b",
+  "reviewed_proofs": "804e57c56c000e219f07bbe6dd05de2bddc59a0618949ecabb60f08f4907ae2f",
+  "hash": "4c6152596ddf5504f0546a2af7cc49955beebe1390b291b57edeee42e117c014"
+}
