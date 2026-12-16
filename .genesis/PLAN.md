@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: pending
+- plan approval: Aamir at 2026-12-16T12:07:47.856Z
 
 ## Tasks
 
@@ -50,15 +50,15 @@
 
 ### T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
 
-- state/risk: active / high
+- state/risk: done / high
 - requirements: FR-04, FR-05, FR-06, FR-07, NFR-02, NFR-05, NFR-07, AC-04, AC-05, AC-06, AC-12
-- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo, src/ai_sre/contracts, compose.yaml, .env.example, README.md
-- gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
+- scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo, src/ai_sre/contracts, compose.yaml, .env.example, README.md, src/ai_sre/retrieval,src/ai_sre/investigation,src/ai_sre/worker,src/ai_sre/inference,src/ai_sre/storage,migrations,runbooks,prompts,tests/investigation,evals/manifests,docs/demo,src/ai_sre/contracts,compose.yaml,.env.example,README.md,src/ai_sre/api,tests/intake, src/ai_sre/api, tests/intake
+- gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pass
 - next: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
 
 ### T-07 — M3 — Test a bounded synthetic configuration change on an isolated disposable fixture
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-10, NFR-04, AC-07, AC-12
 - scope: src/ai_sre/fixture/candidate.py, src/ai_sre/fixture/runner.py, fixtures/remediation, harness/fixture, tests/fixture_runner, docs/fixture, docs/demo
 - gates: behavior: uv run pytest -m 'not paid' tests/fixture_runner, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
