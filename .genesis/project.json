@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T07:08:27.803Z",
-    "updated_at": "2026-12-15T18:49:23.376Z"
+    "updated_at": "2026-12-16T10:19:19.875Z"
   },
   "policy": {
     "ponytail": "full",
@@ -27,7 +27,7 @@
     "status": "active",
     "active_task": "T-06",
     "blocker": null,
-    "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review."
+    "next_action": "Review the connected incident playground at http://127.0.0.1:8001 and docs/demo/playground.md; explicitly approve the current expanded T-06 plan, rerun formal Genesis gates, then obtain independent review. Direct lint and all 105 non-paid tests passed; live provider evaluation and browser visual checks remain unverified."
   },
   "commands": {},
   "workflow": {
@@ -266,6 +266,26 @@
       "recorded_at": "2026-12-15T18:44:37.735Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-e668a822",
+      "title": "Minimal incident playground requested",
+      "text": "The user requested a minimal demo app to generate mocked incidents, connect them to AI SRE and compare proposed diagnoses with expected outcomes. Implement this as the active T-06 synthetic investigation demo: docs/demo browser app and fixtures, tests/investigation checks, a small optional collector injection in src/ai_sre/worker, opt-in isolated Compose demo services and README instructions. Preserve current production behavior. Use real signed durable intake, worker leases, inference gateway, model budgets and reports. Do not treat scripted results or these inconclusive fixtures as known-cause diagnosis accuracy, and do not approve the pending plan or independent review on the user behalf.",
+      "status": "accepted",
+      "source": "User request in this Codex session, 2026-12-16",
+      "recorded_at": "2026-12-16T08:36:27.220Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-c3c35655",
+      "title": "Reuse design issue 2 visual language",
+      "text": "The user supplied design/issue-2 as the existing mock UI. Reuse its evergreen sidebar, warm neutral surfaces, sage/amber status colors, and incident/evidence/timeline layout for the minimal connected playground. The branch mockup is a broad browser-local prototype; keep the playground bounded to actual supported backend investigations and label the current inconclusive-only diagnosis limitation.",
+      "status": "accepted",
+      "source": "https://github.com/AamirAlam/AI-SRE/tree/design/issue-2/mockup",
+      "recorded_at": "2026-12-16T08:38:48.216Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -303,6 +323,24 @@
       "source": null,
       "tags": [],
       "recorded_at": "2026-12-15T18:47:28.975Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-ca2777d2",
+      "title": "Incident playground verification",
+      "text": "Implemented the user-requested minimal browser playground in docs/demo using the design/issue-2 visual language, four synthetic connector scenarios, signed intake, an isolated Compose demo database, the existing leased worker, and the configured budgeted inference gateway. Verification on 2026-12-16: locked uv environment in the project Python 3.12.11 Docker image; Ruff passed; pytest -q -m not-paid-equivalent (actual marker expression: not paid) passed 105 tests, skipped 2 opt-in environment checks, with one existing Starlette/httpx deprecation warning. Includes all PostgreSQL integration tests in isolated schemas on demo-postgres, five distinct generated demo incidents, durable model-attempt settlement and security_scope_denied timeline event. node --check docs/demo/app.js and git diff --check passed. Formal genesis gate . T-06 was rejected because current specification and plan approval are required; no gate or review approval is claimed. Browser localhost permission was declined, so visual/responsive verification is not claimed. No live provider calls or known-cause accuracy measurements were performed. Demo is running in scripted mode at http://127.0.0.1:8001.",
+      "source": "Local Docker test command outputs and Genesis gate rejection in this Codex session, 2026-12-16",
+      "tags": [],
+      "recorded_at": "2026-12-16T09:06:12.430Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-6c0cbeeb",
+      "title": "Simple incident walkthrough PDF",
+      "text": "Created output/pdf/ai-sre-demo-walkthrough.pdf at the user request: four pages explaining how to run the demo, the four mocked incidents, the real intake/worker/model/report path, and how to read checks and timing. Uses an approximate 80 percent ASD-STE100 style target, without claiming a measured compliance score. Checked the current demo implementation and the official ASD-STE100 Issue 9 writing guidance. The guide distinguishes fixed scripted responses from live model evaluation, model proposals from final reports, and behavior checks from known-cause diagnosis accuracy. Verified four pages, all scenario names, extractable text, text within page margins, and all four final page renders. Product implementation and approvals were not changed during this documentation session.",
+      "source": "User documentation request and local PDF validation on 2026-12-16",
+      "tags": [],
+      "recorded_at": "2026-12-16T09:17:55.132Z",
       "paths": []
     }
   ],
@@ -1196,15 +1234,16 @@
           "evidence": null
         }
       ],
-      "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.",
+      "next_action": "Review the connected incident playground at http://127.0.0.1:8001 and docs/demo/playground.md; explicitly approve the current expanded T-06 plan, rerun formal Genesis gates, then obtain independent review. Direct lint and all 105 non-paid tests passed; live provider evaluation and browser visual checks remain unverified.",
       "blocker": null,
       "notes": [],
       "failures": [],
       "limitations": [
-        "Synthetic fixtures establish timing and symptoms. Known-cause accuracy, paid provider output and loaded queue latency remain unmeasured."
+        "Synthetic fixtures establish timing and symptoms. Known-cause accuracy, paid provider output and loaded queue latency remain unmeasured.",
+        "The playground measures inconclusive handoff behavior on public synthetic development fixtures, not known-cause diagnostic accuracy or independent holdout performance. Formal gate recording remains blocked by pending plan approval."
       ],
       "created_at": "2026-12-12T08:28:51.005Z",
-      "updated_at": "2026-12-15T18:47:27.679Z",
+      "updated_at": "2026-12-16T09:06:12.966Z",
       "base_manifest": {
         ".DS_Store": "fabbf5c16595f32cf28bdf34dd97783c493f4139c806392622bfcace35af15fe",
         ".dockerignore": "a18855b8a291f1a7fe4cbffc631d8c0f506b314302c6d4021eb126a82ad02697",
@@ -3018,14 +3057,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-15T18:49:23.289Z",
+    "at": "2026-12-16T10:19:19.793Z",
     "revision": {
-      "commit": "c3ce7d78dea8d93390b282472b50e5fad6efe152",
+      "commit": "c6fecbd0751acb4f100bec8449e39e21f9412a80",
       "dirty": true,
-      "source_hash": "42b48a8637a25456ccaff5c9e011fd76cce9c18b3852a056a87e389feb7b1371"
+      "source_hash": "a2e810295e39b833c7f0bafffb4353d1b7f476f4e688643d30185e3d535ebbb6"
     },
     "active_task": "T-06",
-    "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review."
+    "next_action": "Review the connected incident playground at http://127.0.0.1:8001 and docs/demo/playground.md; explicitly approve the current expanded T-06 plan, rerun formal Genesis gates, then obtain independent review. Direct lint and all 105 non-paid tests passed; live provider evaluation and browser visual checks remain unverified."
   },
   "legacy": null
 }

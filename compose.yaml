@@ -39,7 +39,7 @@ services:
     depends_on:
       api:
         condition: service_healthy
-    environment:
+    environment: &worker-environment
       DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
       SYNTHETIC_CHECKPOINT_PAUSE_SECONDS: ${SYNTHETIC_CHECKPOINT_PAUSE_SECONDS:-0}
       MODEL_PROVIDER: ${MODEL_PROVIDER:-scripted}
@@ -55,5 +55,44 @@ services:
       OPENAI_OUTPUT_USD_PER_MTOK: ${OPENAI_OUTPUT_USD_PER_MTOK:-}
       MODEL_MONTHLY_ORG_CAP_USD: ${MODEL_MONTHLY_ORG_CAP_USD:-}
     command: ["python", "-m", "ai_sre.worker"]
+  demo-postgres:
+    image: postgres:16-alpine
+    profiles: [demo]
+    environment:
+      POSTGRES_DB: demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: local-disposable-demo
+    volumes:
+      - demo-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  demo:
+    build: .
+    profiles: [demo]
+    depends_on:
+      demo-postgres:
+        condition: service_healthy
+    environment:
+      <<: *worker-environment
+      DATABASE_URL: postgresql+psycopg://demo:local-disposable-demo@demo-postgres:5432/demo
+      WEBHOOK_SECRET: local-demo-webhook
+      OPERATOR_TOKEN: local-demo-operator
+      PILOT_ORG: pilot
+      PILOT_SCOPE: checkout:staging
+      OPERATOR_SCOPE: checkout:staging
+    volumes:
+      - ./docs/demo:/app/demo:ro
+    ports:
+      - "127.0.0.1:8001:8001"
+    command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn app:create_demo --factory --app-dir /app/demo --host 0.0.0.0 --port 8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8001/health/ready', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
 volumes:
   intake-db:
+  demo-db:

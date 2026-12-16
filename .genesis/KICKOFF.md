@@ -6,7 +6,7 @@
 - phase/status: build/active
 - active task: T-06 — M2 — Retrieve scoped versioned guidance and produce a cited diagnosis or actionable handoff
 - blocker: none
-- next action: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
+- next action: Review the connected incident playground at http://127.0.0.1:8001 and docs/demo/playground.md; explicitly approve the current expanded T-06 plan, rerun formal Genesis gates, then obtain independent review. Direct lint and all 105 non-paid tests passed; live provider evaluation and browser visual checks remain unverified.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
 - gates: behavior:stale, offline-ci:stale, independent-review:pending
 - recent failures: none
@@ -17,6 +17,6 @@ Load Genesis and official Ponytail full, then run `genesis brief .` for the curr
 Fetch full records with `genesis context . --id ID` only when needed. Do not load project.json or historical proof wholesale.
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
-Context fingerprint: 49c5e6023d6cf79ea3e43d9e71af4540f885ce7a12b266ddbec9efb69a6d7707. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: c5f721343939b15ebd65ab444f5791302207f0c2e9aa528701fbbe63c701dce2. Use --since only after receiving that full packet; kickoff is not the packet.
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

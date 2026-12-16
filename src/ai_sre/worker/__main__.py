@@ -2,7 +2,7 @@ import asyncio
 import logging
 import os
 import signal
-from collections.abc import Awaitable
+from collections.abc import Awaitable, Callable
 from contextlib import AsyncExitStack, suppress
 from time import monotonic
 
@@ -59,9 +59,11 @@ async def _in_lease(
                 await task
 
 
-async def _collect(claim: Claim) -> SeededFindings:
+async def _collect(
+    claim: Claim, collector: Callable[..., Awaitable[SeededFindings]] | None = None
+) -> SeededFindings:
     async with asyncio.timeout(CONNECTOR_TIMEOUT):
-        return await collect(
+        return await (collector or collect)(
             claim.service,
             claim.environment,
             claim.alertname,
@@ -71,7 +73,7 @@ async def _collect(claim: Claim) -> SeededFindings:
 
 
 async def _investigate(
-    engine: Engine, claim: Claim, pause: float, gateway: ModelGateway
+    engine: Engine, claim: Claim, pause: float, gateway: ModelGateway, collector=None
 ) -> str:
     heartbeat_at = asyncio.get_running_loop().time() + HEARTBEAT_SECONDS
     if not await asyncio.to_thread(check_lease, engine, claim):
@@ -81,7 +83,7 @@ async def _investigate(
     else:
         try:
             findings, heartbeat_at = await _in_lease(
-                engine, claim, _collect(claim), heartbeat_at
+                engine, claim, _collect(claim, collector), heartbeat_at
             )
         except TimeoutError:
             await asyncio.to_thread(
@@ -109,7 +111,12 @@ async def _investigate(
 
 
 async def run_investigation(
-    engine: Engine, claim: Claim, pause: float, gateway: ModelGateway = OFFLINE_GATEWAY
+    engine: Engine,
+    claim: Claim,
+    pause: float,
+    gateway: ModelGateway = OFFLINE_GATEWAY,
+    *,
+    collector: Callable[..., Awaitable[SeededFindings]] | None = None,
 ) -> None:
     log_worker(
         "lease_claimed", attempt=claim.attempt, resumed=claim.checkpoint is not None
@@ -117,7 +124,7 @@ async def run_investigation(
     try:
         try:
             async with asyncio.timeout(claim.monotonic_deadline - monotonic()):
-                outcome = await _investigate(engine, claim, pause, gateway)
+                outcome = await _investigate(engine, claim, pause, gateway, collector)
         except LeaseLost:
             outcome = "lease_stopped"
         except TimeoutError:
@@ -139,6 +146,8 @@ async def serve(
     stopping: asyncio.Event,
     pause: float,
     gateway: ModelGateway = OFFLINE_GATEWAY,
+    *,
+    collector: Callable[..., Awaitable[SeededFindings]] | None = None,
 ) -> None:
     active: set[asyncio.Task] = set()
     try:
@@ -153,7 +162,9 @@ async def serve(
                         break
                     active.add(
                         asyncio.create_task(
-                            run_investigation(engine, claim, pause, gateway)
+                            run_investigation(
+                                engine, claim, pause, gateway, collector=collector
+                            )
                         )
                     )
             except SQLAlchemyError:

@@ -72,6 +72,18 @@ The API applies database migrations on startup and listens on `127.0.0.1:8000`. 
 
 ### Submit the synthetic HTTP 500 alert
 
+For a browser-based incident generator, start the isolated playground and open
+[http://127.0.0.1:8001](http://127.0.0.1:8001):
+
+```sh
+MODEL_PROVIDER=scripted docker compose --profile demo up --build -d --wait demo
+```
+
+It runs four mock scenarios through the real intake and worker, shows the model
+proposal alongside the final report, and checks expected handoff behavior.
+See the [playground guide](docs/demo/playground.md) for real-model configuration
+and the current diagnosis limits.
+
 Run this from the repository root with the example credentials. It signs the sample alert, submits it twice with the same key, and prints the incident's status URL.
 
 ```sh

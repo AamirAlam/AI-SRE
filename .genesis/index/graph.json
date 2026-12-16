@@ -1,14 +1,34 @@
 {
   "schemaVersion": 2,
   "project": "AI-SRE",
-  "revision": "c3ce7d78dea8d93390b282472b50e5fad6efe152",
-  "sourceHash": "c9d91d76e0a2368b65d6c1e80c272419f82ad9980b998898237d7d3e49af8828",
+  "revision": "c6fecbd0751acb4f100bec8449e39e21f9412a80",
+  "sourceHash": "8087d45fef3c925c98acc3ee5045eea790dabacfe645af20f17c5175d452b5c3",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
     "confidenceScale": "0..1"
   },
   "nodes": [
+    {
+      "id": "file:docs/demo/app.js",
+      "type": "file",
+      "label": "docs/demo/app.js",
+      "path": "docs/demo/app.js",
+      "language": "javascript",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "4ce97c00a4456f6ca5ed1fb18863e088b18272e3ee9e47abae5d628b503befa9"
+    },
+    {
+      "id": "file:docs/demo/app.py",
+      "type": "file",
+      "label": "docs/demo/app.py",
+      "path": "docs/demo/app.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "5533bc499238528b44db1d09640f1153d78b2a21fa41d3d8141520af0195c421"
+    },
     {
       "id": "file:migrations/env.py",
       "type": "file",
@@ -247,7 +267,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "3d7f4b8a8b5559e99127e580c74b060ad9372103044f113acf67254a9bf7cbbf"
+      "contentHash": "83c075f0cf7cb9549c938cdcb4c4b9843d3e77fd94f6d60fafdd6cebb02ba457"
     },
     {
       "id": "file:tests/conftest.py",
@@ -298,6 +318,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "b5c6350694e95d4857c10d2684008469d2ef1ac43f162d6ac078ad6471230787"
+    },
+    {
+      "id": "file:tests/investigation/test_demo.py",
+      "type": "file",
+      "label": "tests/investigation/test_demo.py",
+      "path": "tests/investigation/test_demo.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "676b9a38a5ef7dbdbe37a3dc992814d3dca3313484e010db1f2f2fd298178b3e"
     },
     {
       "id": "file:tests/investigation/test_environment.py",
@@ -665,6 +695,15 @@
       "contentHash": "cedd20cb90c1a3b3176f127df8390f26c42e361e3faa435215dd88e0de643f69"
     },
     {
+      "id": "package:pypi:starlette.middleware.trustedhost",
+      "type": "package",
+      "label": "starlette.middleware.trustedhost",
+      "ecosystem": "pypi",
+      "confidence": 0.85,
+      "extractor": "import",
+      "contentHash": "80891ee8a6a70be87b4177da93797a7e66e09d2b2806d0aea83f92faba420837"
+    },
+    {
       "id": "runtime:python:argparse",
       "type": "runtime",
       "label": "argparse",
@@ -836,6 +875,15 @@
       "contentHash": "7e94b3e53ed926a0862ab420950da1727eead16cbd6a34908b9d475846791a02"
     },
     {
+      "id": "runtime:python:runpy",
+      "type": "runtime",
+      "label": "runpy",
+      "language": "python",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "98ad37eb40f1bd30f5793c5ecfbe21ee70e2c9dae46f9efd93a554fd910b9a9d"
+    },
+    {
       "id": "runtime:python:signal",
       "type": "runtime",
       "label": "signal",
@@ -906,6 +954,294 @@
       "confidence": 0.85,
       "extractor": "standard-library",
       "contentHash": "6669c9e7a67c8b11dbd583e6bafa963dd54a301236cadf75f7c404980ee01683"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:$",
+      "type": "symbol",
+      "kind": "function",
+      "name": "$",
+      "label": "$",
+      "path": "docs/demo/app.js",
+      "line": 1,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "e3a706e65968f389c5614133f54ee0d2332abe3c52ea3d4b89f1b10958bc330b"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:api",
+      "type": "symbol",
+      "kind": "function",
+      "name": "api",
+      "label": "api",
+      "path": "docs/demo/app.js",
+      "line": 7,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "c1e02d202f7286ce9614785a24643b156a8b618e3caa7830b3e7783022a9615a"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:escape",
+      "type": "symbol",
+      "kind": "function",
+      "name": "escape",
+      "label": "escape",
+      "path": "docs/demo/app.js",
+      "line": 2,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "5b4b7371e2f393c65957076ce34b1dd187082cf24d13bb2dd9b85f8795965ceb"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:execute",
+      "type": "symbol",
+      "kind": "function",
+      "name": "execute",
+      "label": "execute",
+      "path": "docs/demo/app.js",
+      "line": 62,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "0fab16212a385ae16d162243c8d2bc2af197d4bff9c8ef6173be03d900ec72bb"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:generate",
+      "type": "symbol",
+      "kind": "function",
+      "name": "generate",
+      "label": "generate",
+      "path": "docs/demo/app.js",
+      "line": 49,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "5b17af7ee5fceb40d5b35b9118d771016d448c9b066f9d60c0e3178d521eecf9"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:init",
+      "type": "symbol",
+      "kind": "function",
+      "name": "init",
+      "label": "init",
+      "path": "docs/demo/app.js",
+      "line": 83,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "56e581e381627fd553432e4340ede405c48ecf613b95dbedf72efffebac1f724"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:render",
+      "type": "symbol",
+      "kind": "function",
+      "name": "render",
+      "label": "render",
+      "path": "docs/demo/app.js",
+      "line": 20,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "174a1f232b8296668ef9fbb8e608a36828a57c9c4b976870773f1410a1809667"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:seconds",
+      "type": "symbol",
+      "kind": "function",
+      "name": "seconds",
+      "label": "seconds",
+      "path": "docs/demo/app.js",
+      "line": 15,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "9b166d2caa39772fb3c179fa37a145e336371fc1da46ac8327b7f237d89bac9c"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#function:setBusy",
+      "type": "symbol",
+      "kind": "function",
+      "name": "setBusy",
+      "label": "setBusy",
+      "path": "docs/demo/app.js",
+      "line": 44,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "6b3a7f26ea4197278e31eab809681452372aac557d490ddfd0a3003bf98a94da"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#variable:config",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "config",
+      "label": "config",
+      "path": "docs/demo/app.js",
+      "line": 3,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "fa68a46777d18eec059f7f507958c623528d149c73b1b604a076f192cbe108fa"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#variable:runs",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "runs",
+      "label": "runs",
+      "path": "docs/demo/app.js",
+      "line": 4,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "cd704f7c15dfb6778e7617b4e174cda9a058f64e692daee262cbac4dbcb64bd1"
+    },
+    {
+      "id": "symbol:docs/demo/app.js#variable:terminal",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "terminal",
+      "label": "terminal",
+      "path": "docs/demo/app.js",
+      "line": 5,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "17091a183220c1f7d799d287b1012149456912d1abc010dd7e3cb1e72f53d94c"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#class:RunRequest",
+      "type": "symbol",
+      "kind": "class",
+      "name": "RunRequest",
+      "label": "RunRequest",
+      "path": "docs/demo/app.py",
+      "line": 54,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "6b92102254c01624f3e93ef1a884195cb94dee4b814f2b2fdbba1fb0589f4cf6"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:collect_demo",
+      "type": "symbol",
+      "kind": "function",
+      "name": "collect_demo",
+      "label": "collect_demo",
+      "path": "docs/demo/app.py",
+      "line": 60,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "8618539bd8d54e939e147c71c459a33f0a093396e00f89034c830969f5e87609"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo",
+      "label": "create_demo",
+      "path": "docs/demo/app.py",
+      "line": 140,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "107115a0f01127941ae3ceaa877680564b71ef0ac8538d654700b087013f3630"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.api_request",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.api_request",
+      "label": "create_demo.api_request",
+      "path": "docs/demo/app.py",
+      "line": 192,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "16a985a89e5a3a7f5e1593af70a4b10e42e781949808d2cbb8c2f047bed01b38"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.config",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.config",
+      "label": "create_demo.config",
+      "path": "docs/demo/app.py",
+      "line": 207,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "57e3c093eb57f42b12d002e2828c115d1d53dadbc3774201c19e734911e96b65"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.generate",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.generate",
+      "label": "create_demo.generate",
+      "path": "docs/demo/app.py",
+      "line": 211,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "1cdfc7491b30d02cebafe16fad1b37be6e20c1887c5b6f0d8ba619f4c9143209"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.index",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.index",
+      "label": "create_demo.index",
+      "path": "docs/demo/app.py",
+      "line": 199,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "106736850686de0a30a4f01b78884dad24cec770b7044c84adc2dd8ebef3f0bd"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.javascript",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.javascript",
+      "label": "create_demo.javascript",
+      "path": "docs/demo/app.py",
+      "line": 203,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c776571ec9eba8cbfe25e5bd07d52376107d50f047458483f6b4f793a85726a2"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.lifespan",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.lifespan",
+      "label": "create_demo.lifespan",
+      "path": "docs/demo/app.py",
+      "line": 145,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "c7c6df33895926a0f53d60bf8b116fcfb851ec9e513a4da13ffcd2083ee0c4e1"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.local_requests",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.local_requests",
+      "label": "create_demo.local_requests",
+      "path": "docs/demo/app.py",
+      "line": 172,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "2673e77a27c291b313b197e4eda9b708d2c70d71731256f9383a5dc57cf754d6"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:create_demo.result",
+      "type": "symbol",
+      "kind": "function",
+      "name": "create_demo.result",
+      "label": "create_demo.result",
+      "path": "docs/demo/app.py",
+      "line": 234,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "43f53f64125d582c3836a66aff63c5f9f19e970e8b12db17034504e6b4d01a66"
+    },
+    {
+      "id": "symbol:docs/demo/app.py#function:grade",
+      "type": "symbol",
+      "kind": "function",
+      "name": "grade",
+      "label": "grade",
+      "path": "docs/demo/app.py",
+      "line": 90,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "dab6babf7989f9faf128742ef53a538a9b93cb9442e4ff93b495b2b6cceba54a"
     },
     {
       "id": "symbol:migrations/versions/0001_intake.py#function:downgrade",
@@ -2390,7 +2726,7 @@
       "name": "_investigate",
       "label": "_investigate",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 73,
+      "line": 75,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "e90cb6b4c824f9b1ff53065c659a280c0b5caa7ad8a2fff15c9d2f0e4cfd90ce"
@@ -2402,7 +2738,7 @@
       "name": "main",
       "label": "main",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 172,
+      "line": 183,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f583c61a40c09d3bfca9b3e6ef3e28a4f4dfaced58f9b895d0d76c0d77a8dd4c"
@@ -2414,7 +2750,7 @@
       "name": "run_investigation",
       "label": "run_investigation",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 111,
+      "line": 113,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "ea59c561ff23b2164cd100d68e469ca83526ae3ea2b90d0f03c77c19adc3e2fd"
@@ -2426,7 +2762,7 @@
       "name": "serve",
       "label": "serve",
       "path": "src/ai_sre/worker/__main__.py",
-      "line": 137,
+      "line": 144,
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "f3660fed635198a321bfd086a4a02578b21d8a3129bae7d98f1c4e07f2bfdcfb"
@@ -2862,6 +3198,66 @@
       "confidence": 1,
       "extractor": "python-stdlib-ast",
       "contentHash": "7f9f21682789bb29914b6592bb919d40cb48c9244ec6cc13377a1a6949f9e47a"
+    },
+    {
+      "id": "symbol:tests/investigation/test_demo.py#function:demo_config",
+      "type": "symbol",
+      "kind": "function",
+      "name": "demo_config",
+      "label": "demo_config",
+      "path": "tests/investigation/test_demo.py",
+      "line": 66,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "90a65691f7782098d0f9f82eb8cd6d1c66a78bae043f75a1a7d2ee1927ce4dbf"
+    },
+    {
+      "id": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "label": "test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "path": "tests/investigation/test_demo.py",
+      "line": 46,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "7e06fb4016e185f79f043d3f921903a696092e09e386c3521e3d01085a178b92"
+    },
+    {
+      "id": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_demo_outcomes_and_truth_separation",
+      "label": "test_demo_outcomes_and_truth_separation",
+      "path": "tests/investigation/test_demo.py",
+      "line": 22,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "b6992d387f89a665697930f9b0e5814988da53dbc2d40c20a43674dc41d72c4c"
+    },
+    {
+      "id": "symbol:tests/investigation/test_demo.py#function:test_demo_real_intake_worker_reports_and_budget_ledger",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_demo_real_intake_worker_reports_and_budget_ledger",
+      "label": "test_demo_real_intake_worker_reports_and_budget_ledger",
+      "path": "tests/investigation/test_demo.py",
+      "line": 99,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "22329fc4f0fae6bd0c31a5127a7f4902de4a036401bff84ea119a5b0d9d23745"
+    },
+    {
+      "id": "symbol:tests/investigation/test_demo.py#function:test_demo_rejects_invalid_cases_cross_origin_and_untrusted_hosts",
+      "type": "symbol",
+      "kind": "function",
+      "name": "test_demo_rejects_invalid_cases_cross_origin_and_untrusted_hosts",
+      "label": "test_demo_rejects_invalid_cases_cross_origin_and_untrusted_hosts",
+      "path": "tests/investigation/test_demo.py",
+      "line": 75,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast",
+      "contentHash": "a0d693d00768ff8e49682096d72841f9d6d3577c3d86caeb312e2fee0dec55e0"
     },
     {
       "id": "symbol:tests/investigation/test_environment.py#function:claude_environment",
@@ -3537,6 +3933,228 @@
     }
   ],
   "edges": [
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:execute",
+      "target": "symbol:docs/demo/app.js#function:$",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:execute",
+      "target": "symbol:docs/demo/app.js#function:api",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:execute",
+      "target": "symbol:docs/demo/app.js#function:generate",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:execute",
+      "target": "symbol:docs/demo/app.js#function:render",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:execute",
+      "target": "symbol:docs/demo/app.js#function:setBusy",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:generate",
+      "target": "symbol:docs/demo/app.js#function:api",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:generate",
+      "target": "symbol:docs/demo/app.js#function:render",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:init",
+      "target": "symbol:docs/demo/app.js#function:$",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:init",
+      "target": "symbol:docs/demo/app.js#function:api",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:init",
+      "target": "symbol:docs/demo/app.js#function:escape",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:init",
+      "target": "symbol:docs/demo/app.js#function:setBusy",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:render",
+      "target": "symbol:docs/demo/app.js#function:$",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:render",
+      "target": "symbol:docs/demo/app.js#function:escape",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:render",
+      "target": "symbol:docs/demo/app.js#function:seconds",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.js#function:setBusy",
+      "target": "symbol:docs/demo/app.js#function:$",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:collect_demo",
+      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo",
+      "target": "symbol:src/ai_sre/api/__init__.py#function:create_app",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/api/__init__.py#function:create_app"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.generate",
+      "target": "symbol:docs/demo/app.py#function:create_demo.api_request",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.generate",
+      "target": "symbol:src/ai_sre/evaluation/compare.py#function:digest",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/evaluation/compare.py#function:digest"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.lifespan",
+      "target": "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/gateway.py#function:configured_gateway"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.lifespan",
+      "target": "symbol:src/ai_sre/worker/__main__.py#function:serve",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/worker/__main__.py#function:serve"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.result",
+      "target": "symbol:docs/demo/app.py#function:create_demo.api_request",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:docs/demo/app.py#function:create_demo.result",
+      "target": "symbol:docs/demo/app.py#function:grade",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
     {
       "type": "calls",
       "source": "symbol:src/ai_sre/api/__init__.py#function:_webhook_body",
@@ -4791,11 +5409,11 @@
     },
     {
       "type": "calls",
-      "source": "symbol:src/ai_sre/worker/__main__.py#function:_collect",
-      "target": "symbol:src/ai_sre/telemetry/seeded.py#function:collect",
+      "source": "symbol:src/ai_sre/worker/__main__.py#function:_in_lease",
+      "target": "symbol:docs/demo/app.py#function:create_demo.result",
       "tier": "ambiguous",
       "candidates": [
-        "symbol:src/ai_sre/telemetry/seeded.py#function:collect"
+        "symbol:docs/demo/app.py#function:create_demo.result"
       ],
       "resolved": false,
       "confidence": 0.3,
@@ -5950,6 +6568,18 @@
     {
       "type": "calls",
       "source": "symbol:tests/intake/test_intake.py#function:test_commit_precedes_acknowledgement_and_real_transaction_rollback",
+      "target": "symbol:docs/demo/app.py#function:create_demo.result",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:create_demo.result"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/intake/test_intake.py#function:test_commit_precedes_acknowledgement_and_real_transaction_rollback",
       "target": "symbol:tests/intake/test_intake.py#function:counts",
       "tier": "proven",
       "resolved": true,
@@ -5963,6 +6593,18 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/intake/test_intake.py#function:test_concurrent_replay_conflict_open_recurrence_and_restart",
+      "target": "symbol:docs/demo/app.py#function:create_demo.result",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:create_demo.result"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -6002,6 +6644,234 @@
       "tier": "proven",
       "resolved": true,
       "confidence": 1,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:docs/demo/app.py#function:collect_demo",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:collect_demo"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:docs/demo/app.py#function:grade",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:grade"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+        "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
+        "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+        "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:src/ai_sre/inference/fake.py#function:summarize",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#function:summarize",
+        "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:conclude"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:prepare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:docs/demo/app.py#function:collect_demo",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:collect_demo"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:docs/demo/app.py#function:grade",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:grade"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/claude.py#function:Claude.complete",
+        "symbol:src/ai_sre/inference/fake.py#function:ScriptedProvider.complete",
+        "symbol:src/ai_sre/inference/model.py#function:Provider.complete",
+        "symbol:src/ai_sre/inference/openai.py#function:OpenAI.complete",
+        "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake.complete"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#class:ScriptedProvider"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:src/ai_sre/inference/fake.py#function:summarize",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/inference/fake.py#function:summarize",
+        "symbol:src/ai_sre/inference/gateway.py#function:ModelGateway.summarize"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:conclude",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:conclude"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:src/ai_sre/investigation/__init__.py#function:prepare",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:src/ai_sre/investigation/__init__.py#function:prepare"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "target": "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:tests/investigation/test_openai.py#function:test_openai_responses.run",
+        "symbol:tests/investigation/test_openai.py#function:test_worker_settles_openai_and_checks_citations.run"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_real_intake_worker_reports_and_budget_ledger",
+      "target": "symbol:docs/demo/app.py#function:create_demo",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:create_demo"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/investigation/test_demo.py#function:test_demo_rejects_invalid_cases_cross_origin_and_untrusted_hosts",
+      "target": "symbol:docs/demo/app.py#function:create_demo",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:create_demo"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
       "extractor": "python-stdlib-ast-calls"
     },
     {
@@ -6812,6 +7682,18 @@
     {
       "type": "calls",
       "source": "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake",
+      "target": "symbol:docs/demo/app.py#function:create_demo.result",
+      "tier": "ambiguous",
+      "candidates": [
+        "symbol:docs/demo/app.py#function:create_demo.result"
+      ],
+      "resolved": false,
+      "confidence": 0.3,
+      "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:tests/worker/test_work.py#function:test_cancellation_racing_completion_and_recurring_intake",
       "target": "symbol:src/ai_sre/api/__init__.py#function:create_app",
       "tier": "ambiguous",
       "candidates": [
@@ -7503,6 +8385,222 @@
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast-calls"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:$",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:api",
+      "line": 7,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:escape",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:execute",
+      "line": 62,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:generate",
+      "line": 49,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:init",
+      "line": 83,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:render",
+      "line": 20,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:seconds",
+      "line": 15,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#function:setBusy",
+      "line": 44,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#variable:config",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#variable:runs",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.js",
+      "target": "symbol:docs/demo/app.js#variable:terminal",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#class:RunRequest",
+      "line": 54,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:collect_demo",
+      "line": 60,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo",
+      "line": 140,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.api_request",
+      "line": 192,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.config",
+      "line": 207,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.generate",
+      "line": 211,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.index",
+      "line": 199,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.javascript",
+      "line": 203,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.lifespan",
+      "line": 145,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.local_requests",
+      "line": 172,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:create_demo.result",
+      "line": 234,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:docs/demo/app.py",
+      "target": "symbol:docs/demo/app.py#function:grade",
+      "line": 90,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
     },
     {
       "type": "defines",
@@ -8615,7 +9713,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:_investigate",
-      "line": 73,
+      "line": 75,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -8624,7 +9722,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:main",
-      "line": 172,
+      "line": 183,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -8633,7 +9731,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:run_investigation",
-      "line": 111,
+      "line": 113,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -8642,7 +9740,7 @@
       "type": "defines",
       "source": "file:src/ai_sre/worker/__main__.py",
       "target": "symbol:src/ai_sre/worker/__main__.py#function:serve",
-      "line": 137,
+      "line": 144,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -8967,6 +10065,51 @@
       "source": "file:tests/intake/test_intake.py",
       "target": "symbol:tests/intake/test_intake.py#function:test_concurrent_replay_conflict_open_recurrence_and_restart.deliver",
       "line": 162,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "symbol:tests/investigation/test_demo.py#function:demo_config",
+      "line": 66,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "symbol:tests/investigation/test_demo.py#function:test_demo_grader_fails_wrong_reasons_and_fabricated_citations",
+      "line": 46,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "symbol:tests/investigation/test_demo.py#function:test_demo_outcomes_and_truth_separation",
+      "line": 22,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "symbol:tests/investigation/test_demo.py#function:test_demo_real_intake_worker_reports_and_budget_ledger",
+      "line": 99,
+      "resolved": true,
+      "confidence": 1,
+      "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "defines",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "symbol:tests/investigation/test_demo.py#function:test_demo_rejects_invalid_cases_cross_origin_and_untrusted_hosts",
+      "line": 75,
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
@@ -9474,6 +10617,186 @@
       "resolved": true,
       "confidence": 1,
       "extractor": "python-stdlib-ast"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:ai_sre.api",
+      "specifier": "ai_sre.api",
+      "line": 19,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:ai_sre.inference.gateway",
+      "specifier": "ai_sre.inference.gateway",
+      "line": 20,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:ai_sre.telemetry.seeded",
+      "specifier": "ai_sre.telemetry.seeded",
+      "line": 21,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:ai_sre.worker.__main__",
+      "specifier": "ai_sre.worker.__main__",
+      "line": 22,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:fastapi",
+      "specifier": "fastapi",
+      "line": 14,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:fastapi.responses",
+      "specifier": "fastapi.responses",
+      "line": 15,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:httpx",
+      "specifier": "httpx",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:pydantic",
+      "specifier": "pydantic",
+      "line": 16,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "package:pypi:starlette.middleware.trustedhost",
+      "specifier": "starlette.middleware.trustedhost",
+      "line": 17,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:contextlib",
+      "specifier": "contextlib",
+      "line": 7,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 8,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:hmac",
+      "specifier": "hmac",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:json",
+      "specifier": "json",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:os",
+      "specifier": "os",
+      "line": 6,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 9,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:typing",
+      "specifier": "typing",
+      "line": 10,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:docs/demo/app.py",
+      "target": "runtime:python:uuid",
+      "specifier": "uuid",
+      "line": 11,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
     },
     {
       "type": "imports",
@@ -11697,6 +13020,116 @@
     },
     {
       "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:ai_sre.inference.fake",
+      "specifier": "ai_sre.inference.fake",
+      "line": 11,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:ai_sre.investigation",
+      "specifier": "ai_sre.investigation",
+      "line": 12,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:ai_sre.storage",
+      "specifier": "ai_sre.storage",
+      "line": 13,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:fastapi.testclient",
+      "specifier": "fastapi.testclient",
+      "line": 8,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:pytest",
+      "specifier": "pytest",
+      "line": 7,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "package:pypi:sqlalchemy",
+      "specifier": "sqlalchemy",
+      "line": 9,
+      "resolved": false,
+      "confidence": 0.5,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "runtime:python:asyncio",
+      "specifier": "asyncio",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "runtime:python:datetime",
+      "specifier": "datetime",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "runtime:python:pathlib",
+      "specifier": "pathlib",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "runtime:python:runpy",
+      "specifier": "runpy",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:tests/investigation/test_demo.py",
+      "target": "runtime:python:time",
+      "specifier": "time",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "python-imports"
+    },
+    {
+      "type": "imports",
       "source": "file:tests/investigation/test_environment.py",
       "target": "package:pypi:ai_sre.api",
       "specifier": "ai_sre.api",
@@ -12355,6 +13788,6 @@
   ],
   "warnings": [],
   "stats": {
-    "unresolvedCalls": 935
+    "unresolvedCalls": 1016
   }
 }

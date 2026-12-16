@@ -54,7 +54,7 @@
 - requirements: FR-04, FR-05, FR-06, FR-07, NFR-02, NFR-05, NFR-07, AC-04, AC-05, AC-06, AC-12
 - scope: src/ai_sre/retrieval, src/ai_sre/investigation, src/ai_sre/worker, src/ai_sre/inference, src/ai_sre/storage, migrations, runbooks, prompts, tests/investigation, evals/manifests, docs/demo, src/ai_sre/contracts, compose.yaml, .env.example, README.md
 - gates: behavior: uv run pytest -m 'not paid' tests/investigation, offline-ci: uv sync --locked && uv run ruff check . && uv run pytest -m 'not integration and not paid', independent-review: pending
-- next: Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review.
+- next: Review the connected incident playground at http://127.0.0.1:8001 and docs/demo/playground.md; explicitly approve the current expanded T-06 plan, rerun formal Genesis gates, then obtain independent review. Direct lint and all 105 non-paid tests passed; live provider evaluation and browser visual checks remain unverified.
 
 ### T-07 — M3 — Test a bounded synthetic configuration change on an isolated disposable fixture
 
