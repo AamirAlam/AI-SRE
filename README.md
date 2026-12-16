@@ -109,6 +109,12 @@ curl -fsS -H 'Authorization: Bearer local-synthetic-operator-token' \
 
 Expect an inconclusive report that cites the seeded observation and leaves the incident open. To see checkpoint recovery, event replay, and database readiness during an outage, run the [durable worker demo](docs/demo/m0-durable-worker.md).
 
+### Follow the investigation in the browser
+
+Open [the local incident monitor](http://127.0.0.1:8000/monitor/) to see the latest 50 incidents in scope. The list refreshes automatically. Choose an incident to see its acknowledgement, investigation stage, timeline, and the evidence and next safe check when a report is available.
+
+The loopback-only Compose setup enables browser reads for the monitor. Keep `LOCAL_MONITOR=0` outside a local setup and use the operator-authenticated API with your access controls.
+
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /v1/incidents/{id}` | Read current status, findings, and the report. |

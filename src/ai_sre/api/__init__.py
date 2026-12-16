@@ -5,13 +5,15 @@ import os
 import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from time import perf_counter
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import TypeAdapter
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, tuple_
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
@@ -74,6 +76,7 @@ def create_app() -> FastAPI:
     org = scope_label.validate_python(os.environ.get("PILOT_ORG", "pilot"))
     webhook_secret = _secret("WEBHOOK_SECRET")
     operator_token = _secret("OPERATOR_TOKEN")
+    local_monitor = os.environ.get("LOCAL_MONITOR", "") == "1"
     webhook_scope = _scope(os.environ.get("PILOT_SCOPE", "checkout:staging"))
     operator_scope_value = os.environ.get("OPERATOR_SCOPE")
     operator_scope = (
@@ -201,6 +204,19 @@ def create_app() -> FastAPI:
         ):
             raise Problem(401, "unauthorized", "Missing or invalid operator credential")
 
+    def authenticate_incident_read(request: Request) -> None:
+        # The local Compose API is published on loopback. Only its same-origin
+        # browser monitor can use the convenience path, and only for reads.
+        if (
+            local_monitor
+            and request.url.hostname in {"127.0.0.1", "localhost", "::1"}
+            and request.headers.get("Sec-Fetch-Site") == "same-origin"
+            and request.headers.get("X-AI-SRE-Monitor") == "1"
+            and not request.headers.get("Authorization")
+        ):
+            return
+        authenticate_operator(request)
+
     def parse_incident_id(incident_id: str) -> UUID:
         try:
             return UUID(incident_id)
@@ -236,9 +252,39 @@ def create_app() -> FastAPI:
             media_type="text/plain; version=0.0.4",
         )
 
+    @app.get("/v1/incidents")
+    def list_incidents(request: Request) -> dict[str, object]:
+        authenticate_incident_read(request)
+        query = (
+            select(
+                incidents.c.id.label("incident_id"),
+                incidents.c.service,
+                incidents.c.environment,
+                incidents.c.alertname,
+                incidents.c.status,
+                incidents.c.stage,
+                incidents.c.occurrences,
+                incidents.c.created_at,
+            )
+            .where(
+                incidents.c.org == org,
+                tuple_(incidents.c.service, incidents.c.environment).in_(
+                    sorted(operator_scope)
+                ),
+            )
+            .order_by(incidents.c.created_at.desc(), incidents.c.id.desc())
+            .limit(50)
+        )
+        with engine.connect() as connection:
+            return {
+                "incidents": [
+                    dict(record) for record in connection.execute(query).mappings()
+                ]
+            }
+
     @app.get("/v1/incidents/{incident_id}")
     def status(incident_id: str, request: Request) -> dict[str, object]:
-        authenticate_operator(request)
+        authenticate_incident_read(request)
         identifier = parse_incident_id(incident_id)
         with engine.connect() as connection:
             record = scoped_incident(connection, identifier, include_results=True)
@@ -267,7 +313,7 @@ def create_app() -> FastAPI:
 
     @app.get("/v1/incidents/{incident_id}/events")
     def timeline(incident_id: str, request: Request) -> dict[str, object]:
-        authenticate_operator(request)
+        authenticate_incident_read(request)
         identifier = parse_incident_id(incident_id)
         with engine.connect() as connection:
             record = scoped_incident(connection, identifier)
@@ -310,4 +356,9 @@ def create_app() -> FastAPI:
             record = scoped_incident(connection, identifier)
         return request_cancellation(engine, record["id"])
 
+    app.mount(
+        "/monitor",
+        StaticFiles(directory=Path(__file__).with_name("monitor"), html=True),
+        name="incident-monitor",
+    )
     return app

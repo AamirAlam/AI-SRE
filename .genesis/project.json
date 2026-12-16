@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T07:08:27.803Z",
-    "updated_at": "2026-12-15T18:49:23.376Z"
+    "updated_at": "2026-12-16T11:55:01.627Z"
   },
   "policy": {
     "ponytail": "full",
@@ -266,6 +266,26 @@
       "recorded_at": "2026-12-15T18:44:37.735Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-e9c03224",
+      "title": "Add an operator incident monitor",
+      "text": "User requested a new branch from current dev with a lightweight version of the demo UI. Remote app_demo is the same commit as dev and has no mockup files; use the committed mockup from origin/design/issue-2. Use existing scoped status and events endpoints.",
+      "status": "accepted",
+      "source": "User request and Git branch comparison",
+      "recorded_at": "2026-12-16T10:18:39.643Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-acb2cc09",
+      "title": "Show incoming incidents in the local monitor",
+      "text": "User requested a live incident list and clickable reports with no ID or operator-token form. Add a scoped recent list and poll it. Allow local Compose same-origin browser reads and preserve operator auth for write actions and normal API clients.",
+      "status": "accepted",
+      "source": "User request in this conversation",
+      "recorded_at": "2026-12-16T10:47:47.529Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -303,6 +323,24 @@
       "source": null,
       "tags": [],
       "recorded_at": "2026-12-15T18:47:28.975Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-3e3b1745",
+      "title": "Incident monitor branch verification",
+      "text": "The monitor uses the existing operator-scoped incident and timeline API. Verified a real completed incident through a temporary browser and API, invalid-token feedback, the acknowledgement and stage fields, evidence anchor links, five ordered events, and a 390px mobile viewport. Offline suite passed with 76 tests and two opt-in checks skipped. Local PostgreSQL integration suite passed with 22 tests.",
+      "source": null,
+      "tags": [],
+      "recorded_at": "2026-12-16T10:20:56.926Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-2e472a82",
+      "title": "Live monitor verified on the local Compose stack",
+      "text": "Headless browser verified the live list without an ID or token form, automatic appearance of one signed synthetic alert, queued detail, back navigation, and opening a completed report. The new alert also completed under a temporary scripted worker and produced four persisted lifecycle events. Offline suite passed with 76 tests; PostgreSQL integration suite passed with 23 tests.",
+      "source": null,
+      "tags": [],
+      "recorded_at": "2026-12-16T10:50:11.218Z",
       "paths": []
     }
   ],
@@ -3018,11 +3056,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-15T18:49:23.289Z",
+    "at": "2026-12-16T11:55:01.535Z",
     "revision": {
-      "commit": "c3ce7d78dea8d93390b282472b50e5fad6efe152",
+      "commit": "c6fecbd0751acb4f100bec8449e39e21f9412a80",
       "dirty": true,
-      "source_hash": "42b48a8637a25456ccaff5c9e011fd76cce9c18b3852a056a87e389feb7b1371"
+      "source_hash": "d26cfb5fb7e6bd248c2ea7f6fc0c33c334b5ad60d3ea06eec63e38279e03fee9"
     },
     "active_task": "T-06",
     "next_action": "Obtain explicit approval of the expanded T-06 plan scope, rerun the Genesis gates, and submit the diff for independent review."
