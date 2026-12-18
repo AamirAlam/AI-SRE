@@ -177,6 +177,7 @@ Rules:
 
 2. Startup handshake:
    On server startup, send a non-blocking POST to {AI_SRE_URL}/v1/apps/handshake with header "X-AI-SRE-Key: {AI_SRE_KEY}" and body "{}".
+   Log the handshake outcome (HTTP status or failure reason) without exposing credentials.
 
 3. Capture server errors (non-blocking, fire-and-forget, 3s timeout, swallow errors):
    ${stackDetails.where}
@@ -193,7 +194,10 @@ Rules:
        "error_message": "<raw error message or stack trace, max 2000 chars>"
      }
 
-4. Never block or crash requests if AI-SRE is unreachable.`;
+4. Deployment packaging & verification:
+   - Ensure the "ai-sre-monitoring/" folder is included in the production build, Dockerfile / container image, and deployment ignore rules (.gitignore / .dockerignore).
+   - Never block or crash requests if AI-SRE is unreachable.
+   - Remind the user at the end to set AI_SRE_URL and AI_SRE_KEY in their hosting environment, deploy the updated source code, and verify from the deployed app's startup logs that the handshake returned HTTP 200.`;
 }
 
 function deploySnippet(service, environment) {
