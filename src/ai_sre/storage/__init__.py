@@ -272,11 +272,20 @@ def record_intake(
                 )
             )
 
+        event_data: dict[str, object] = {}
+        if labels.category is not None:
+            event_data["category"] = labels.category
+        if labels.severity is not None:
+            event_data["severity"] = labels.severity
+        if alert.annotations:
+            event_data["annotations"] = alert.annotations
+
         append_event(
             connection,
             incident_id,
             "alert_repeated" if current else "incident_accepted",
             "alertmanager",
+            data=event_data or None,
             occurred_at=alert.startsAt,
         )
         connection.execute(

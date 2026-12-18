@@ -432,22 +432,57 @@ def create_app() -> FastAPI:
         if app_row is None:
             raise Problem(401, "unauthorized", "Missing or invalid app ingest key")
         started_at = payload.starts_at or datetime.now(UTC)
+        annotations: dict[str, str] = {}
+        if payload.summary:
+            annotations["summary"] = payload.summary
+        if payload.error_message:
+            annotations["error_message"] = payload.error_message
+        if payload.component:
+            annotations["component"] = payload.component
         alert = Alert(
             status="firing",
             labels=AlertLabels(
                 service=str(app_row["service"]),
                 environment=str(app_row["environment"]),
                 alertname=payload.alertname,
+                category=payload.category,
+                severity=payload.severity,
             ),
             startsAt=started_at,
             fingerprint=payload.fingerprint,
+            annotations=annotations or None,
         )
         key = request.headers.get("Idempotency-Key", "").strip()
         if not REQUEST_KEY.fullmatch(key):
             key = f"app-{uuid4()}"
-        digest = hashlib.sha256(
-            f"{app_row['org']}:{app_row['service']}:{app_row['environment']}:{payload.alertname}:{key}".encode()
-        ).hexdigest()
+        digest_parts = [
+            str(app_row["org"]),
+            str(app_row["service"]),
+            str(app_row["environment"]),
+            payload.alertname,
+            key,
+        ]
+        if any(
+            v is not None
+            for v in (
+                payload.category,
+                payload.severity,
+                payload.summary,
+                payload.error_message,
+                payload.component,
+            )
+        ):
+            digest_parts.extend(
+                [
+                    payload.category or "",
+                    payload.severity or "",
+                    payload.summary or "",
+                    payload.error_message or "",
+                    payload.component or "",
+                ]
+            )
+        digest = hashlib.sha256(":".join(digest_parts).encode()).hexdigest()
+>>>>>>> 8fb43ab (Generalize incident/alert intake for all backend server issues)
         try:
             incident_id = await run_in_threadpool(
                 record_intake, engine, str(app_row["org"]), key, digest, alert
