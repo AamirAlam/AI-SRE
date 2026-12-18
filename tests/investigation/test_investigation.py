@@ -82,6 +82,47 @@ def test_bad_citations(invalid):
         assert report.investigation["draft"] is None
 
 
+def test_prepare_and_conclude_accept_live_non_500_failures():
+    from datetime import timedelta
+
+    from ai_sre.evidence.pilot import Observation, PilotFindings
+
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    findings = PilotFindings(
+        service="checkout",
+        environment="staging",
+        alert_started_at=now,
+        collected_at=now,
+        window_start=now - timedelta(minutes=10),
+        window_end=now,
+        observations=[],
+        gaps=[],
+        evidence=[
+            Observation(
+                source="logs",
+                query="live/loki/error-logs",
+                observed_at=now - timedelta(minutes=5),
+                status="observed",
+                error_category="database",
+                summary="Loki recorded 4 database log entries in the incident window.",
+                signal_count=4,
+            ),
+            Observation(
+                source="deploy",
+                query="live/deploy/webhook-events",
+                observed_at=now - timedelta(minutes=1),
+                status="observed",
+            ),
+        ],
+    )
+    request, details = prepare("pilot", "checkout", "staging", findings)
+    assert details["failures"] == ["logs"]
+    assert details["rollout_conflicts"] == ["logs"]
+    report = conclude(summarize(findings), details, None)
+    assert report.reason == "material_conflict"
+    assert "Observed failures precede the recorded rollout" in report.summary
+
+
 @pytest.mark.integration
 def test_durable_reference_timing(db_url):
     engine = create_engine(db_url)

@@ -132,3 +132,71 @@ def test_poll_health_once_triggers_after_two_failures(
     assert failures[("default:api", "production")] == 0
     assert asyncio.run(live.poll_health_once(None, "default", failures)) == []  # type: ignore[arg-type]
     assert failures[("default:api", "production")] == 1
+
+
+def test_collect_live_classifies_non_500_backend_failures(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    started = datetime.now(UTC)
+    monkeypatch.setattr(
+        live,
+        "get_app",
+        lambda *args: {
+            "service": "orders",
+            "environment": "production",
+            "health_url": "https://orders.internal/health",
+            "prometheus_url": "http://prom:9090",
+            "loki_url": "http://loki:3100",
+        },
+    )
+    monkeypatch.setattr(live, "latest_deploy", lambda *args: None)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "orders.internal":
+            raise httpx.ReadTimeout("timed out")
+        if request.url.host == "prom":
+            return httpx.Response(200, json={"data": {"result": []}})
+        if request.url.host == "loki":
+            return httpx.Response(
+                200,
+                json={
+                    "data": {
+                        "result": [
+                            {
+                                "values": [
+                                    ["1", "ERROR postgres connection pool exhausted"],
+                                    ["2", "ERROR database deadlock detected"],
+                                ]
+                            }
+                        ]
+                    }
+                },
+            )
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(handler)
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(
+        live.httpx,
+        "AsyncClient",
+        lambda **kwargs: real_client(transport=transport, **kwargs),
+    )
+
+    findings = asyncio.run(
+        live.collect_live(
+            engine=None,  # type: ignore[arg-type]
+            service="orders",
+            environment="production",
+            alertname="DatabaseConnectionPoolExhausted",
+            alert_started_at=started,
+            org="acme",
+        )
+    )
+    by_source = {item.source: item for item in findings.evidence}
+    assert by_source["health"].status == "unavailable"
+    assert by_source["health"].error_category == "timeout"
+    assert by_source["logs"].status == "observed"
+    assert by_source["logs"].http_status is None
+    assert by_source["logs"].error_category == "database"
+    assert by_source["logs"].signal_count == 2
+    assert any("database" in obs for obs in findings.observations)

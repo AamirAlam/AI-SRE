@@ -18,6 +18,41 @@ from ai_sre.storage import (
 PROBE_TIMEOUT = 5.0
 
 
+_ERROR_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("database", ("postgres", "sql", "database", "deadlock", "connection pool", "db_")),
+    ("timeout", ("timeout", "timed out", "deadline exceeded")),
+    ("upstream_api", ("upstream", "502", "503", "504", "bad gateway", "service unavailable")),
+    ("resource_exhaustion", ("oom", "out of memory", "memory", "too many open files", "exhausted")),
+    ("exception", ("traceback", "exception", "unhandled", "panic")),
+    ("http_5xx", ("500", "internal server error")),
+)
+
+
+def _classify_log_entries(streams: list[dict]) -> tuple[int, str | None, str | None, bool]:
+    count = 0
+    has_500 = False
+    category_counts: dict[str, int] = {}
+    for stream in streams:
+        for entry in stream.get("values", []):
+            count += 1
+            line = str(entry[1] if isinstance(entry, (list, tuple)) and len(entry) > 1 else entry).lower()
+            if "500" in line:
+                has_500 = True
+            matched = False
+            for category, keywords in _ERROR_PATTERNS:
+                if any(kw in line for kw in keywords):
+                    category_counts[category] = category_counts.get(category, 0) + 1
+                    matched = True
+                    break
+            if not matched:
+                category_counts["backend_error"] = category_counts.get("backend_error", 0) + 1
+    if count == 0:
+        return 0, None, None, False
+    primary = max(category_counts, key=lambda k: category_counts[k])
+    summary = f"Loki recorded {count} {primary.replace('_', ' ')} log entries in the incident window."
+    return count, primary, summary, has_500
+
+
 async def _probe_health(
     client: httpx.AsyncClient, url: str | None, now: datetime
 ) -> tuple[Observation, str | None, str | None]:
@@ -47,9 +82,24 @@ async def _probe_health(
                 observed_at=now,
                 status="observed",
                 http_status=code,
+                error_category="health_check" if code == 500 else None,
+                summary=obs_msg,
             ),
             obs_msg,
             None,
+        )
+    except httpx.TimeoutException:
+        return (
+            Observation(
+                source="health",
+                query="live/health/http-get",
+                observed_at=now,
+                status="unavailable",
+                error_category="timeout",
+                summary="Health endpoint timed out.",
+            ),
+            None,
+            "Health endpoint timed out.",
         )
     except httpx.HTTPError:
         return (
@@ -58,6 +108,8 @@ async def _probe_health(
                 query="live/health/http-get",
                 observed_at=now,
                 status="unavailable",
+                error_category="health_check",
+                summary="Health endpoint could not be reached.",
             ),
             None,
             "Health endpoint could not be reached.",
@@ -107,6 +159,12 @@ async def _query_prometheus(
                 observed_at=window_end,
                 status="observed",
                 http_status=500 if has_5xx else 200,
+                error_category="http_5xx" if has_5xx else None,
+                summary=(
+                    "Prometheus shows HTTP 5xx errors in the incident window."
+                    if has_5xx
+                    else None
+                ),
             ),
             "Prometheus shows HTTP 5xx errors in the incident window." if has_5xx else None,
             None,
@@ -143,7 +201,10 @@ async def _query_loki(
             None,
             "No loki_url configured for this app.",
         )
-    logql = f'{{service="{service}",environment="{environment}"}} |= "500"'
+    logql = (
+        f'{{service="{service}",environment="{environment}"}} '
+        '|~ "(?i)(error|exception|timeout|timed out|failed|500|502|503|504|oom|exhausted|refused)"'
+    )
     try:
         response = await client.get(
             f"{url.rstrip('/')}/loki/api/v1/query_range",
@@ -156,25 +217,26 @@ async def _query_loki(
         )
         response.raise_for_status()
         streams = response.json().get("data", {}).get("result", [])
-        has_500_logs = any(stream.get("values") for stream in streams)
+        count, category, summary, has_500_logs = _classify_log_entries(streams)
         return (
             Observation(
                 source="logs",
-                query="live/loki/http-500-logs",
+                query="live/loki/error-logs",
                 observed_at=window_end,
                 status="observed",
                 http_status=500 if has_500_logs else None,
+                error_category=category,
+                summary=summary,
+                signal_count=count or None,
             ),
-            "Loki recorded HTTP 500 log entries in the incident window."
-            if has_500_logs
-            else None,
+            summary,
             None,
         )
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
         return (
             Observation(
                 source="logs",
-                query="live/loki/http-500-logs",
+                query="live/loki/error-logs",
                 observed_at=window_end,
                 status="unavailable",
             ),
