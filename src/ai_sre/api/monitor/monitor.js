@@ -136,6 +136,13 @@ function codeBlock(title, code) {
   return wrap;
 }
 
+const PUBLIC_FALLBACK_URL = "https://api-production-c67bec29.up.railway.app";
+function aiSreUrl() {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/i.test(location.origin)
+    ? PUBLIC_FALLBACK_URL
+    : location.origin;
+}
+
 function agentPrompt(stack, service, environment, ingestKey = "$AI_SRE_KEY") {
   const stackDetails = {
     fastapi: {
@@ -166,7 +173,7 @@ Rules:
 
 1. Environment variables:
    Read AI_SRE_URL and AI_SRE_KEY from environment variables (never hardcode them in committed files). If either is missing at runtime, silently skip sending without throwing.
-   (Values for the user to set before deploying: AI_SRE_URL="${location.origin}", AI_SRE_KEY="${ingestKey}")
+   (Values for the user to set before deploying: AI_SRE_URL="${aiSreUrl()}", AI_SRE_KEY="${ingestKey}")
 
 2. Startup handshake:
    On server startup, send a non-blocking POST to {AI_SRE_URL}/v1/apps/handshake with header "X-AI-SRE-Key: {AI_SRE_KEY}" and body "{}".
