@@ -16,8 +16,12 @@ const eventLabels = {
 const fmt = new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium", timeStyle: "medium",
 });
-const incidentId = new URLSearchParams(location.search).get("incident");
-const current = {cursor: 0};
+const params = new URLSearchParams(location.search);
+const incidentId = params.get("incident");
+const isAppsView = params.get("view") === "apps" && !incidentId;
+const current = {cursor: 0, authenticated: false, email: null};
+let pendingQuickUrl = null;
+let verifyTimer = null;
 let timer;
 let busy = false;
 
@@ -58,131 +62,242 @@ function feedback(message, isError = false) {
   target.className = isError ? "error" : "";
 }
 
-function renderReport(incident) {
-  const report = byId("report");
-  const result = incident.report;
-  report.replaceChildren();
-  if (!result) {
-    const message = incident.stage === "queued" ? "Waiting for a worker to claim this incident."
-      : activeStages.has(incident.stage) ? "The investigation is in progress."
-      : "No investigation report is recorded.";
-    report.append(element("p", message, "muted"));
-    return;
-  }
-  report.append(badge(result.classification, result.classification === "inconclusive"));
-  if (result.summary) report.append(element("p", result.summary));
-  const details = result.investigation;
-  const observations = details?.observations ?? {};
-  const references = [...new Set(
-    details?.material_claims?.flatMap((claim) => claim.evidence_references ?? [])
-    ?? result.evidence_references ?? [],
-  )];
-  if (references.length) {
-    const citations = element("div", null, "citations");
-    for (const ref of references) {
-      const index = Object.keys(observations).indexOf(ref);
-      const target = ref === "seeded-findings-v1" && incident.findings ? "evidence"
-        : index >= 0 ? `observation-${index}` : null;
-      const citation = element(target ? "a" : "span", label(ref), "citation");
-      if (target) citation.href = `#${target}`;
-      citations.append(citation);
-    }
-    report.append(citations);
-  }
-  if (result.handoff) {
-    const handoff = element("div", null, "callout");
-    handoff.append(element("h3", "Next safe check"), element("p", result.handoff));
-    report.append(handoff);
-  }
-  if (result.reason) report.append(element("p", label(result.reason), "muted"));
+function deriveService(raw) {
+  const trimmed = raw.trim();
+  const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const url = new URL(normalized);
+  const hostPart = url.hostname.split(".")[0].replace(/[^A-Za-z0-9_.-]/g, "-");
+  const service = hostPart.replace(/-production$|-staging$/i, "") || "backend";
+  const environment = /-staging/i.test(url.hostname) ? "staging" : "production";
+  return {service, environment, health_url: url.toString()};
 }
 
-function renderEvidence(incident) {
+function showIngestCallout(saved) {
+  const callout = byId("ingest-callout");
+  const statusBox = element("div", null, "verify-status");
+  const spinner = element("span", null, "spinner");
+  const statusText = element("span", "Waiting for service check & configuration…");
+  statusBox.append(spinner, statusText);
+
+  const steps = element("ol", null, "setup-steps");
+  const step1 = element("li");
+  step1.append(element("strong", "Save your service secret "), element("span", "(shown once):"));
+  const step2 = element("li");
+  step2.append(element("strong", "Test sending an alert "), element("span", "from your service or terminal:"));
+  steps.append(step1, step2);
+
+  callout.replaceChildren(
+    element("strong", `Connected ${saved.service} (${saved.environment})`),
+    steps,
+    saved.ingest_key
+      ? element("pre", `AI_SRE_KEY=${saved.ingest_key}`, "mono")
+      : element("p", "Using your existing service ingest key.", "muted"),
+    saved.ingest_key
+      ? element(
+          "pre",
+          `curl -X POST ${location.origin}/v1/alerts \\\n  -H "X-AI-SRE-Key: ${saved.ingest_key}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"alertname":"PythonHttp500"}'`,
+          "mono",
+        )
+      : "",
+    statusBox,
+  );
+  callout.hidden = false;
+
+  clearTimeout(verifyTimer);
+  let attempts = 0;
+  async function pollVerify() {
+    attempts += 1;
+    try {
+      const res = await read(`/v1/apps/${saved.id}/verify`);
+      if (res.online) {
+        spinner.remove();
+        const dot = element("span", null, "dot");
+        statusBox.prepend(dot);
+        statusText.textContent = `Service online (HTTP ${res.status_code}) — monitoring active`;
+        return;
+      }
+      if (res.alerts_received > 0) {
+        statusText.textContent = `Received ${res.alerts_received} alert(s) — waiting for health endpoint…`;
+      }
+    } catch {
+      // Keep polling briefly while user configures service
+    }
+    if (attempts < 40) {
+      verifyTimer = setTimeout(pollVerify, 3000);
+    } else {
+      spinner.remove();
+      statusText.textContent = "Service registered. Waiting for next health poll or alert.";
+    }
+  }
+  pollVerify();
+}
+
+function renderReport(report) {
+  const target = byId("report");
+  target.replaceChildren();
+  if (!report) {
+    target.append(element("p", "Investigation findings have not been recorded yet.", "muted"));
+    return;
+  }
+  const summary = element("p", report.summary);
+  const handoff = element("div", null, "callout");
+  handoff.append(element("h3", "Next safe check"), element("p", report.handoff));
+  target.append(badge(report.classification, report.classification !== "resolved"), summary);
+  if (report.evidence_references?.length) {
+    const refs = element("div", null, "citations");
+    for (const source of report.evidence_references) {
+      const link = element("a", label(source), "citation");
+      link.href = `#evidence-${source}`;
+      refs.append(link);
+    }
+    target.append(refs);
+  }
+  target.append(handoff);
+  if (report.reason) target.append(element("p", label(report.reason), "muted"));
+}
+
+function renderEvidence(findings) {
   const target = byId("evidence");
   target.replaceChildren();
-  const details = incident.report?.investigation;
-  const checkpoint = incident.findings;
-  const observations = Object.entries(details?.observations
-    ?? Object.fromEntries((checkpoint?.evidence ?? []).map((item) => [item.source, item])));
-  for (const [index, [source, item]] of observations.entries()) {
+  if (!findings) {
+    target.append(element("p", "Evidence has not been collected yet.", "muted"));
+    return;
+  }
+  for (const item of findings.evidence ?? []) {
     const row = element("article", null, "observation");
-    row.id = `observation-${index}`;
-    const heading = element("h3", label(source));
+    row.id = `evidence-${item.source}`;
+    const heading = element("h3", label(item.source));
     heading.append(badge(item.status, item.status !== "observed"));
-    row.append(heading);
-    if (item.http_status != null) row.append(element("p", `HTTP ${item.http_status}`));
-    row.append(time(item.observed_at));
-    if (item.query) row.append(element("p", item.query, "mono muted"));
+    if (item.http_status != null) heading.append(badge(`HTTP ${item.http_status}`, item.http_status >= 500));
+    row.append(heading, element("p", item.query, "mono muted"), time(item.observed_at));
     target.append(row);
   }
-  const legacyObservations = observations.length ? [] : checkpoint?.observations ?? [];
-  for (const note of legacyObservations) target.append(element("p", note));
-  if (!observations.length && !legacyObservations.length) {
-    target.append(element("p", checkpoint ? "No inline observations are available."
-      : "No evidence checkpoint is recorded.", "muted"));
-  }
-  if (details?.gaps?.length || checkpoint?.gaps?.length) {
-    const gaps = element("div", null, "callout");
-    gaps.append(element("h3", "Evidence gaps"));
-    if (details?.gaps?.length) gaps.append(element("p", details.gaps.map(label).join(", ")));
-    for (const note of checkpoint?.gaps ?? []) gaps.append(element("p", note));
-    target.append(gaps);
-  }
-  if (details?.guidance?.length) {
-    const guidance = element("details");
-    guidance.append(element("summary", "Retrieved guidance"));
-    for (const item of details.guidance) {
-      const entry = element("article");
-      entry.append(element("h3", item.heading), element("p", item.excerpt),
-        element("p", `${item.document} · ${item.revision}`, "mono muted"));
-      guidance.append(entry);
+  if (findings.observations?.length || findings.gaps?.length) {
+    const notes = element("details");
+    notes.append(element("summary", "Collection notes and gaps"));
+    const body = element("article");
+    for (const text of [...(findings.observations ?? []), ...(findings.gaps ?? [])]) {
+      body.append(element("p", text));
     }
-    target.append(guidance);
+    notes.append(body);
+    target.append(notes);
   }
 }
 
 function renderIncident(incident, accepted) {
-  byId("title").textContent = incident.alertname;
   byId("scope").textContent = `${incident.service} / ${incident.environment}`;
+  byId("title").textContent = incident.alertname;
   byId("incident-id").textContent = incident.incident_id;
   byId("metadata").replaceChildren(
-    field("Acknowledged", time(accepted?.recorded_at)),
+    field("Acknowledged", time(accepted?.occurred_at ?? incident.first_occurrence_at)),
     field("Incident", badge(incident.status, incident.status === "open")),
     field("Investigation", badge(incident.stage, incident.stage !== "completed")),
-    field("Grouped alerts", String(incident.occurrences)),
+    field("Grouped alerts", element("span", String(incident.occurrences))),
   );
-  renderReport(incident);
-  renderEvidence(incident);
+  renderReport(incident.report);
+  renderEvidence(incident.findings);
 }
 
 function appendEvents(events) {
+  const list = byId("events");
   for (const event of events) {
-    const row = element("li");
-    row.append(
+    const item = element("li");
+    item.append(
       element("strong", eventLabels[event.event_type] ?? label(event.event_type)),
       element("p", `#${event.seq} · ${label(event.actor)}`, "muted"),
-      time(event.recorded_at),
+      time(event.occurred_at),
     );
-    if (event.data?.reason) row.append(element("p", label(event.data.reason), "muted"));
-    byId("events").append(row);
+    list.append(item);
   }
 }
 
 async function read(path) {
-  const response = await fetch(path, {
-    headers: {"X-AI-SRE-Monitor": "1"},
-    cache: "no-store",
-    signal: AbortSignal.timeout(8000),
-  });
+  const response = await fetch(path, {headers: {"X-AI-SRE-Monitor": "1"}});
   if (response.ok) return response.json();
-  const messages = {
-    401: "Open the monitor from the local Docker Compose address to view incidents.",
-    403: "This incident is outside the operator scope.",
-    404: "No accessible incident was found for that ID.",
-  };
-  const error = new Error(messages[response.status] ?? `The API returned HTTP ${response.status}.`);
+  const error = new Error(`The API returned HTTP ${response.status}.`);
   error.status = response.status;
   throw error;
+}
+
+async function refreshSession() {
+  try {
+    const res = await fetch("/v1/session");
+    const data = await res.json();
+    current.authenticated = Boolean(data.authenticated);
+    current.email = data.email ?? null;
+    const pill = byId("session-pill");
+    pill.textContent = current.email ?? "Signed in";
+    pill.hidden = !current.authenticated;
+    byId("auth-toggle").textContent = current.authenticated ? "Sign out" : "Log in";
+  } catch {
+    current.authenticated = false;
+    current.email = null;
+  }
+}
+
+function openAuthModal() {
+  byId("auth-error").hidden = true;
+  byId("auth-modal").showModal();
+  byId("login-form").elements.email.focus();
+}
+
+async function registerService(payload) {
+  if (!current.authenticated) {
+    pendingQuickUrl = payload;
+    openAuthModal();
+    return false;
+  }
+  const response = await fetch("/v1/apps", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload),
+  });
+  if (response.status === 401) {
+    pendingQuickUrl = payload;
+    openAuthModal();
+    return false;
+  }
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${response.status}`);
+  }
+  const saved = await response.json();
+  showIngestCallout(saved);
+  feedback(`Added ${saved.service} / ${saved.environment}.`);
+  return true;
+}
+
+async function signIn(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const errBox = byId("auth-error");
+  errBox.hidden = true;
+  const data = new FormData(form);
+  const email = String(data.get("email") ?? "").trim();
+  try {
+    const response = await fetch("/v1/session", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email}),
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${response.status}`);
+    }
+    form.reset();
+    byId("auth-modal").close();
+    await refreshSession();
+    feedback(`Signed in as ${current.email ?? "operator"}.`);
+    if (pendingQuickUrl) {
+      const payload = pendingQuickUrl;
+      pendingQuickUrl = null;
+      await registerService(payload);
+    }
+    await update();
+  } catch (error) {
+    errBox.textContent = error.message || "Sign in failed.";
+    errBox.hidden = false;
+  }
 }
 
 async function updateIncident() {
@@ -201,8 +316,48 @@ async function updateIncident() {
   return activeStages.has(incident.stage) && moreButton.hidden;
 }
 
-async function updateList() {
-  const {incidents} = await read("/v1/incidents");
+async function updateApps() {
+  const {apps} = await read("/v1/apps");
+  const target = byId("apps-list");
+  target.replaceChildren();
+  for (const app of apps) {
+    const item = element("li");
+    item.append(element("strong", `${app.service} / ${app.environment}`));
+    const endpoints = [
+      app.health_url && `Health: ${app.health_url}`,
+      app.prometheus_url && `Prometheus: ${app.prometheus_url}`,
+      app.loki_url && `Loki: ${app.loki_url}`,
+    ].filter(Boolean).join(" · ") || "No live connectors configured";
+    item.append(element("span", endpoints, "mono muted"));
+    const details = element("details");
+    details.append(element("summary", "Deploy webhook snippet"));
+    details.append(
+      element(
+        "pre",
+        `curl -X POST ${location.origin}/v1/deploys \\\n  -H "Authorization: Bearer $OPERATOR_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"service":"${app.service}","environment":"${app.environment}","version":"'$GITHUB_SHA'"}'`,
+        "mono",
+      ),
+    );
+    item.append(details);
+    target.append(item);
+  }
+  if (!apps.length) target.append(element("li", "No services added yet. Paste a URL above to start.", "muted"));
+  return apps;
+}
+
+async function updateDashboard() {
+  const [{incidents}, {apps}] = await Promise.all([read("/v1/incidents"), read("/v1/apps")]);
+  byId("kpi-apps").textContent = String(apps.length);
+  byId("kpi-open").textContent = String(incidents.filter((i) => i.status === "open").length);
+  byId("kpi-done").textContent = String(incidents.filter((i) => i.stage === "completed").length);
+  if (apps.length === 1) {
+    byId("service-pill").textContent = `</> ${apps[0].service}`;
+  } else {
+    byId("service-pill").textContent = `</> ${apps.length ? `${apps.length} services` : "All services"}`;
+  }
+  byId("hero").hidden = apps.length > 0 && incidents.length > 0;
+  byId("dashboard").hidden = false;
+
   const target = byId("incidents");
   const snapshot = JSON.stringify(incidents);
   if (current.snapshot === snapshot) return true;
@@ -213,17 +368,21 @@ async function updateList() {
     const link = element("a", null, "incident-row");
     link.href = `?incident=${encodeURIComponent(incident.incident_id)}`;
     const title = element("span");
-    title.append(element("strong", incident.alertname),
-      element("span", `${incident.service} / ${incident.environment} · `,
-        "muted"), time(incident.created_at));
+    title.append(
+      element("strong", incident.alertname),
+      element("span", `${incident.service} / ${incident.environment} · `, "muted"),
+      time(incident.created_at),
+    );
     const states = element("span", null, "row-badges");
-    states.append(badge(incident.status, incident.status === "open"),
-      badge(incident.stage, incident.stage !== "completed"));
+    states.append(
+      badge(incident.status, incident.status === "open"),
+      badge(incident.stage, incident.stage !== "completed"),
+    );
     link.append(title, states);
     item.append(link);
     target.append(item);
   }
-  if (!incidents.length) target.append(element("li", "Waiting for the first alert.", "muted"));
+  if (!incidents.length) target.append(element("li", "No incidents yet — your registered services are being monitored.", "muted"));
   return true;
 }
 
@@ -233,22 +392,94 @@ async function update() {
   busy = true;
   listButton.disabled = refreshButton.disabled = moreButton.disabled = true;
   try {
-    const shouldPoll = await (incidentId ? updateIncident() : updateList());
-    feedback("");
-    if (shouldPoll) timer = setTimeout(update, 5000);
+    await refreshSession();
+    if (!current.authenticated && !incidentId) {
+      byId("hero").hidden = false;
+      byId("dashboard").hidden = true;
+      byId("apps-view").hidden = true;
+      return;
+    }
+    const shouldPoll = await (
+      incidentId ? updateIncident() : isAppsView ? updateApps() : updateDashboard()
+    );
+    if (shouldPoll === true) timer = setTimeout(update, 5000);
   } catch (error) {
-    feedback(error.status ? error.message : "The API could not be reached. Try again.", true);
-    if (!error.status || error.status >= 500) timer = setTimeout(update, 5000);
+    if (error.status === 401) {
+      byId("hero").hidden = false;
+      byId("dashboard").hidden = true;
+      openAuthModal();
+    } else {
+      feedback(error.status ? error.message : "The API could not be reached. Try again.", true);
+      if (!error.status || error.status >= 500) timer = setTimeout(update, 5000);
+    }
   } finally {
     busy = false;
     listButton.disabled = refreshButton.disabled = moreButton.disabled = false;
   }
 }
 
-byId("inbox").hidden = Boolean(incidentId);
+byId("auth-toggle").addEventListener("click", async () => {
+  if (current.authenticated) {
+    await fetch("/v1/session", {method: "DELETE"});
+    clearTimeout(verifyTimer);
+    byId("ingest-callout").hidden = true;
+    await refreshSession();
+    feedback("Signed out.");
+    await update();
+  } else {
+    openAuthModal();
+  }
+});
+byId("login-cancel").addEventListener("click", () => {
+  byId("auth-modal").close();
+  pendingQuickUrl = null;
+});
+byId("login-form").addEventListener("submit", signIn);
+
+byId("quick-add-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = event.currentTarget.elements.url;
+  try {
+    const payload = deriveService(input.value);
+    if (await registerService(payload)) {
+      event.currentTarget.reset();
+      await update();
+    }
+  } catch (error) {
+    feedback(error.message || "Enter a valid URL like intentchain-production.up.railway.app", true);
+  }
+});
+
+byId("apps-view").hidden = !isAppsView;
+if (isAppsView) {
+  byId("nav-incidents").removeAttribute("aria-current");
+  byId("nav-apps").setAttribute("aria-current", "page");
+  byId("app-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const payload = {
+      service: String(data.get("service") ?? "").trim(),
+      environment: String(data.get("environment") ?? "").trim(),
+      health_url: String(data.get("health_url") ?? "").trim() || null,
+      prometheus_url: String(data.get("prometheus_url") ?? "").trim() || null,
+      loki_url: String(data.get("loki_url") ?? "").trim() || null,
+    };
+    try {
+      if (await registerService(payload)) {
+        event.currentTarget.reset();
+        await updateApps();
+      }
+    } catch (error) {
+      feedback(error.message || "Could not register service.", true);
+    }
+  });
+  byId("refresh-apps").addEventListener("click", update);
+}
+
+refreshSession();
 if (incidentId && !uuid.test(incidentId)) {
-  feedback("That incident link is invalid. Open the incident list to choose a record.", true);
-  const back = element("a", "Open incident list", "back");
+  feedback("That incident link is invalid. Open the overview to choose a record.", true);
+  const back = element("a", "Open overview", "back");
   back.href = "./";
   byId("feedback").after(back);
 } else {

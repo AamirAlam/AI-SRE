@@ -1,7 +1,10 @@
-from datetime import timedelta
+import hashlib
+import secrets
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    Boolean,
     Column,
     DateTime,
     ForeignKey,
@@ -23,7 +26,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.engine import Connection, Engine
 
-from ai_sre.contracts import Alert
+from ai_sre.contracts import Alert, AppRegistration, DeployEventIn
 
 metadata = MetaData()
 incidents = Table(
@@ -296,3 +299,253 @@ def record_intake(
         )
         connection.execute(delete(intake_requests).where(request_pk.in_(expired)))
     return incident_id
+
+
+monitored_apps = Table(
+    "monitored_apps",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("org", String(63), nullable=False),
+    Column("service", String(63), nullable=False),
+    Column("environment", String(63), nullable=False),
+    Column("health_url", String(512)),
+    Column("prometheus_url", String(512)),
+    Column("loki_url", String(512)),
+    Column("ingest_key_hash", String(64)),
+    Column("enabled", Boolean, nullable=False, server_default="true"),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+Index(
+    "uq_monitored_apps_scope",
+    monitored_apps.c.org,
+    monitored_apps.c.service,
+    monitored_apps.c.environment,
+    unique=True,
+)
+Index(
+    "uq_monitored_apps_ingest_key",
+    monitored_apps.c.ingest_key_hash,
+    unique=True,
+    postgresql_where=monitored_apps.c.ingest_key_hash.is_not(None),
+)
+
+deploy_events = Table(
+    "deploy_events",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("org", String(63), nullable=False),
+    Column("service", String(63), nullable=False),
+    Column("environment", String(63), nullable=False),
+    Column("version", String(128), nullable=False),
+    Column("commit_sha", String(64)),
+    Column("deployed_at", DateTime(timezone=True), nullable=False),
+)
+Index(
+    "ix_deploy_events_scope_time",
+    deploy_events.c.org,
+    deploy_events.c.service,
+    deploy_events.c.environment,
+    deploy_events.c.deployed_at.desc(),
+)
+
+users = Table(
+    "users",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("email", String(254), nullable=False),
+    Column("org", String(63), nullable=False),
+    Column("password_hash", String(128), nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+Index("uq_users_email", users.c.email, unique=True)
+Index("uq_users_org", users.c.org, unique=True)
+
+
+def authenticate_or_register_user(
+    engine: Engine, email: str
+) -> dict[str, object]:
+    normalized = email.strip().lower()
+    with engine.begin() as connection:
+        existing = connection.execute(
+            select(users).where(users.c.email == normalized)
+        ).mappings().one_or_none()
+        if existing is not None:
+            return {
+                "id": existing["id"],
+                "email": existing["email"],
+                "org": existing["org"],
+            }
+        user_id = uuid4()
+        user_org = f"u-{user_id.hex[:12]}"
+        connection.execute(
+            insert(users).values(
+                id=user_id,
+                email=normalized,
+                org=user_org,
+                password_hash="",
+                created_at=func.clock_timestamp(),
+            )
+        )
+        return {"id": user_id, "email": normalized, "org": user_org}
+
+
+def list_all_enabled_apps(engine: Engine) -> list[dict[str, object]]:
+    with engine.connect() as connection:
+        rows = connection.execute(
+            select(
+                monitored_apps.c.id,
+                monitored_apps.c.org,
+                monitored_apps.c.service,
+                monitored_apps.c.environment,
+                monitored_apps.c.health_url,
+            ).where(monitored_apps.c.enabled.is_(True))
+        ).mappings()
+        return [dict(row) for row in rows]
+
+
+def upsert_app(engine: Engine, org: str, app: AppRegistration) -> dict[str, object]:
+    raw_key: str | None = None
+    with engine.begin() as connection:
+        existing = connection.execute(
+            select(monitored_apps).where(
+                monitored_apps.c.org == org,
+                monitored_apps.c.service == app.service,
+                monitored_apps.c.environment == app.environment,
+            )
+        ).mappings().one_or_none()
+        if existing is None:
+            app_id = uuid4()
+            raw_key = f"aisre_{secrets.token_hex(24)}"
+            key_hash = hashlib.sha256(raw_key.encode("ascii")).hexdigest()
+            connection.execute(
+                insert(monitored_apps).values(
+                    id=app_id,
+                    org=org,
+                    service=app.service,
+                    environment=app.environment,
+                    health_url=app.health_url,
+                    prometheus_url=app.prometheus_url,
+                    loki_url=app.loki_url,
+                    ingest_key_hash=key_hash,
+                    enabled=True,
+                    created_at=func.clock_timestamp(),
+                )
+            )
+        else:
+            app_id = existing["id"]
+            values: dict[str, object] = {
+                "health_url": app.health_url,
+                "prometheus_url": app.prometheus_url,
+                "loki_url": app.loki_url,
+                "enabled": True,
+            }
+            if existing["ingest_key_hash"] is None:
+                raw_key = f"aisre_{secrets.token_hex(24)}"
+                values["ingest_key_hash"] = hashlib.sha256(
+                    raw_key.encode("ascii")
+                ).hexdigest()
+            connection.execute(
+                update(monitored_apps)
+                .where(monitored_apps.c.id == app_id)
+                .values(**values)
+            )
+        row = dict(
+            connection.execute(
+                select(monitored_apps).where(monitored_apps.c.id == app_id)
+            )
+            .mappings()
+            .one()
+        )
+        row.pop("ingest_key_hash", None)
+        if raw_key is not None:
+            row["ingest_key"] = raw_key
+        return row
+
+
+def list_apps(engine: Engine, org: str) -> list[dict[str, object]]:
+    with engine.connect() as connection:
+        rows = connection.execute(
+            select(
+                monitored_apps.c.id,
+                monitored_apps.c.org,
+                monitored_apps.c.service,
+                monitored_apps.c.environment,
+                monitored_apps.c.health_url,
+                monitored_apps.c.prometheus_url,
+                monitored_apps.c.loki_url,
+                monitored_apps.c.enabled,
+                monitored_apps.c.created_at,
+            )
+            .where(monitored_apps.c.org == org, monitored_apps.c.enabled.is_(True))
+            .order_by(monitored_apps.c.service, monitored_apps.c.environment)
+        ).mappings()
+        return [dict(row) for row in rows]
+
+
+def get_app_by_key(engine: Engine, raw_key: str) -> dict[str, object] | None:
+    if not raw_key or not raw_key.isascii():
+        return None
+    key_hash = hashlib.sha256(raw_key.encode("ascii")).hexdigest()
+    with engine.connect() as connection:
+        row = connection.execute(
+            select(
+                monitored_apps.c.id,
+                monitored_apps.c.org,
+                monitored_apps.c.service,
+                monitored_apps.c.environment,
+            ).where(
+                monitored_apps.c.ingest_key_hash == key_hash,
+                monitored_apps.c.enabled.is_(True),
+            )
+        ).mappings().one_or_none()
+        return dict(row) if row is not None else None
+
+
+def get_app(
+    engine: Engine, org: str, service: str, environment: str
+) -> dict[str, object] | None:
+    with engine.connect() as connection:
+        row = connection.execute(
+            select(monitored_apps).where(
+                monitored_apps.c.org == org,
+                monitored_apps.c.service == service,
+                monitored_apps.c.environment == environment,
+                monitored_apps.c.enabled.is_(True),
+            )
+        ).mappings().one_or_none()
+        return dict(row) if row is not None else None
+
+
+def record_deploy(engine: Engine, org: str, event: DeployEventIn) -> UUID:
+    deploy_id = uuid4()
+    with engine.begin() as connection:
+        connection.execute(
+            insert(deploy_events).values(
+                id=deploy_id,
+                org=org,
+                service=event.service,
+                environment=event.environment,
+                version=event.version,
+                commit_sha=event.commit_sha,
+                deployed_at=event.deployed_at or func.clock_timestamp(),
+            )
+        )
+    return deploy_id
+
+
+def latest_deploy(
+    engine: Engine, org: str, service: str, environment: str, before: datetime
+) -> dict[str, object] | None:
+    with engine.connect() as connection:
+        row = connection.execute(
+            select(deploy_events)
+            .where(
+                deploy_events.c.org == org,
+                deploy_events.c.service == service,
+                deploy_events.c.environment == environment,
+                deploy_events.c.deployed_at <= before,
+            )
+            .order_by(deploy_events.c.deployed_at.desc())
+            .limit(1)
+        ).mappings().one_or_none()
+        return dict(row) if row is not None else None

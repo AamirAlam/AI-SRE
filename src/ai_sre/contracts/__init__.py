@@ -47,3 +47,34 @@ class SeededReport(BaseModel):
     evidence_references: list[str]
     handoff: str
     reason: str | None = None
+
+
+HttpUrl = Annotated[
+    str,
+    StringConstraints(
+        pattern=r"^https?://[^\s]{1,504}$",
+        max_length=512,
+    ),
+]
+
+
+class AppRegistration(BaseModel):
+    service: ScopeLabel
+    environment: ScopeLabel
+    health_url: HttpUrl | None = None
+    prometheus_url: HttpUrl | None = None
+    loki_url: HttpUrl | None = None
+
+
+class DeployEventIn(BaseModel):
+    service: ScopeLabel
+    environment: ScopeLabel
+    version: Annotated[str, StringConstraints(min_length=1, max_length=128)]
+    commit_sha: Annotated[str, StringConstraints(pattern=r"^[0-9a-fA-F]{7,64}$")] | None = None
+    deployed_at: AwareDatetime | None = None
+
+
+class SimpleAlertIn(BaseModel):
+    alertname: AlertName = "PythonHttp500"
+    starts_at: AwareDatetime | None = None
+    fingerprint: Fingerprint | None = None

@@ -23,6 +23,7 @@ from ai_sre.storage.work import (
     claim_next,
     record_result,
 )
+from ai_sre.telemetry.live import collect_live, poll_health_once
 from ai_sre.telemetry.seeded import CONNECTOR_TIMEOUT, collect
 
 MAX_CONCURRENCY = 3
@@ -59,8 +60,18 @@ async def _in_lease(
                 await task
 
 
-async def _collect(claim: Claim) -> SeededFindings:
+async def _collect(claim: Claim, engine: Engine | None = None) -> SeededFindings:
+    mode = os.environ.get("TELEMETRY_MODE", "seeded").lower()
     async with asyncio.timeout(CONNECTOR_TIMEOUT):
+        if mode == "live" and engine is not None:
+            return await collect_live(
+                engine,
+                claim.service,
+                claim.environment,
+                claim.alertname,
+                claim.alert_started_at,
+                claim.org,
+            )
         return await collect(
             claim.service,
             claim.environment,
@@ -81,7 +92,7 @@ async def _investigate(
     else:
         try:
             findings, heartbeat_at = await _in_lease(
-                engine, claim, _collect(claim), heartbeat_at
+                engine, claim, _collect(claim, engine), heartbeat_at
             )
         except TimeoutError:
             await asyncio.to_thread(
@@ -141,9 +152,21 @@ async def serve(
     gateway: ModelGateway = OFFLINE_GATEWAY,
 ) -> None:
     active: set[asyncio.Task] = set()
+    live_mode = os.environ.get("TELEMETRY_MODE", "seeded").lower() == "live"
+    poll_interval = float(os.environ.get("HEALTH_POLL_SECONDS", "60"))
+    health_failures: dict[tuple[str, str], int] = {}
+    next_health_poll = 0.0
     try:
         while not stopping.is_set():
             active = {task for task in active if not task.done()}
+            if live_mode and poll_interval > 0 and monotonic() >= next_health_poll:
+                next_health_poll = monotonic() + poll_interval
+                try:
+                    triggered = await poll_health_once(engine, None, health_failures)
+                    for target in triggered:
+                        log_worker("health_poll_triggered", target=target)
+                except SQLAlchemyError:
+                    log_worker("store_unavailable")
             try:
                 for _ in range(MAX_CONCURRENCY - len(active)):
                     if stopping.is_set():

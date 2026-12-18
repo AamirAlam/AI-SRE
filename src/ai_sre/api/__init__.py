@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import hmac
 import json
@@ -5,28 +6,45 @@ import os
 import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, Request
+import httpx
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import TypeAdapter
-from sqlalchemy import create_engine, select, tuple_
+from sqlalchemy import create_engine, func, select, tuple_
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
-from ai_sre.contracts import AlertmanagerWebhook, ScopeLabel
+from ai_sre.contracts import (
+    Alert,
+    AlertLabels,
+    AlertmanagerWebhook,
+    AppRegistration,
+    DeployEventIn,
+    ScopeLabel,
+    SimpleAlertIn,
+)
 from ai_sre.observability import IntakeMetrics
 from ai_sre.storage import (
     IntakeConflict,
+    authenticate_or_register_user,
+    get_app,
+    get_app_by_key,
     incident_events,
     incidents,
     intake_requests,
     jobs,
+    list_apps,
+    monitored_apps,
+    record_deploy,
     record_intake,
+    upsert_app,
 )
 from ai_sre.storage.work import request_cancellation
 
@@ -43,6 +61,8 @@ class Problem(Exception):
 
 
 def _scope(value: str) -> frozenset[tuple[str, str]]:
+    if not value.strip():
+        return frozenset()
     return frozenset(
         (scope_label.validate_python(service), scope_label.validate_python(environment))
         for service, environment in (entry.split(":") for entry in value.split(","))
@@ -77,6 +97,7 @@ def create_app() -> FastAPI:
     webhook_secret = _secret("WEBHOOK_SECRET")
     operator_token = _secret("OPERATOR_TOKEN")
     local_monitor = os.environ.get("LOCAL_MONITOR", "") == "1"
+    app_registry = os.environ.get("APP_REGISTRY", "0") == "1"
     webhook_scope = _scope(os.environ.get("PILOT_SCOPE", "checkout:staging"))
     operator_scope_value = os.environ.get("OPERATOR_SCOPE")
     operator_scope = (
@@ -178,9 +199,21 @@ def create_app() -> FastAPI:
             ) from None
 
         if (alert.labels.service, alert.labels.environment) not in webhook_scope:
-            raise Problem(
-                403, "forbidden", "Webhook scope excludes this service or environment"
+            registered = (
+                await run_in_threadpool(
+                    get_app,
+                    engine,
+                    org,
+                    alert.labels.service,
+                    alert.labels.environment,
+                )
+                if app_registry
+                else None
             )
+            if registered is None:
+                raise Problem(
+                    403, "forbidden", "Webhook scope excludes this service or environment"
+                )
         digest = hashlib.sha256(canonical.encode("ascii")).hexdigest()
         try:
             incident_id = await run_in_threadpool(
@@ -195,7 +228,50 @@ def create_app() -> FastAPI:
             "status_url": f"/v1/incidents/{incident_id}",
         }
 
+    def _sign_session(expires_at: int, session_org: str, email: str) -> str:
+        email_b64 = base64.urlsafe_b64encode(email.encode("utf-8")).decode("ascii")
+        payload = f"{expires_at}.{session_org}.{email_b64}"
+        sig = hmac.digest(operator_token, payload.encode("ascii"), "sha256").hex()
+        return f"{payload}.{sig}"
+
+    def _parse_session(cookie: str | None) -> tuple[str, str] | None:
+        if not cookie:
+            return None
+        parts = cookie.split(".")
+        if len(parts) == 2:
+            exp_raw, sig = parts
+            if not exp_raw.isdigit() or not re.fullmatch(r"[0-9a-f]{64}", sig):
+                return None
+            if int(exp_raw) < int(time()):
+                return None
+            expected = hmac.digest(
+                operator_token, exp_raw.encode("ascii"), "sha256"
+            ).hex()
+            return (org, "") if hmac.compare_digest(sig, expected) else None
+        if len(parts) != 4:
+            return None
+        exp_raw, session_org, email_b64, sig = parts
+        if not exp_raw.isdigit() or not re.fullmatch(r"[0-9a-f]{64}", sig):
+            return None
+        if int(exp_raw) < int(time()):
+            return None
+        payload = f"{exp_raw}.{session_org}.{email_b64}"
+        expected = hmac.digest(operator_token, payload.encode("ascii"), "sha256").hex()
+        if not hmac.compare_digest(sig, expected):
+            return None
+        try:
+            email = base64.urlsafe_b64decode(email_b64.encode("ascii")).decode("utf-8")
+        except ValueError:
+            return None
+        return session_org, email
+
+    def _request_org(request: Request) -> str:
+        parsed = _parse_session(request.cookies.get("ai_sre_session"))
+        return parsed[0] if parsed else org
+
     def authenticate_operator(request: Request) -> None:
+        if _parse_session(request.cookies.get("ai_sre_session")) is not None:
+            return
         scheme, _, token = request.headers.get("Authorization", "").partition(" ")
         if (
             scheme.lower() != "bearer"
@@ -223,8 +299,26 @@ def create_app() -> FastAPI:
         except ValueError:
             raise Problem(404, "incident_not_found", "Incident not found") from None
 
+    def _effective_operator_scope(target_org: str) -> frozenset[tuple[str, str]]:
+        if target_org != org:
+            return frozenset(
+                (str(app["service"]), str(app["environment"]))
+                for app in list_apps(engine, target_org)
+            )
+        if operator_scope_value or not app_registry:
+            return operator_scope
+        registered = {
+            (str(app["service"]), str(app["environment"]))
+            for app in list_apps(engine, target_org)
+        }
+        return operator_scope | registered
+
     def scoped_incident(
-        connection, incident_id: UUID, *, include_results: bool = False
+        connection,
+        incident_id: UUID,
+        *,
+        target_org: str = org,
+        include_results: bool = False,
     ):
         query = select(incidents).where(incidents.c.id == incident_id)
         if include_results:
@@ -232,10 +326,19 @@ def create_app() -> FastAPI:
         record = connection.execute(query).mappings().one_or_none()
         if record is None:
             raise Problem(404, "incident_not_found", "Incident not found")
-        if (
-            record["org"] != org
-            or (record["service"], record["environment"]) not in operator_scope
-        ):
+        if target_org != org:
+            allowed = (
+                get_app(engine, target_org, record["service"], record["environment"])
+                is not None
+            )
+        else:
+            allowed = (record["service"], record["environment"]) in operator_scope
+            if not allowed and app_registry and not operator_scope_value:
+                allowed = (
+                    get_app(engine, org, record["service"], record["environment"])
+                    is not None
+                )
+        if record["org"] != target_org or not allowed:
             raise Problem(403, "forbidden", "Operator scope excludes this incident")
         return record
 
@@ -252,9 +355,187 @@ def create_app() -> FastAPI:
             media_type="text/plain; version=0.0.4",
         )
 
+    @app.get("/v1/session")
+    def get_session(request: Request) -> dict[str, object]:
+        parsed = _parse_session(request.cookies.get("ai_sre_session"))
+        if parsed is None:
+            return {"authenticated": False, "email": None, "org": None}
+        return {"authenticated": True, "email": parsed[1] or None, "org": parsed[0]}
+
+    @app.post("/v1/session")
+    async def create_session(request: Request, response: Response) -> dict[str, object]:
+        try:
+            body = await request.json()
+            if not isinstance(body, dict):
+                body = {}
+        except ValueError:
+            body = {}
+        email = body.get("email")
+        token = body.get("token")
+        session_org = org
+        session_email = ""
+        if isinstance(email, str) and email.strip():
+            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email.strip()):
+                raise Problem(422, "invalid_email", "Enter a valid email address")
+            user = await run_in_threadpool(
+                authenticate_or_register_user, engine, email
+            )
+            session_org = str(user["org"])
+            session_email = str(user["email"])
+        elif (
+            isinstance(token, str)
+            and token.isascii()
+            and hmac.compare_digest(token.encode("ascii"), operator_token)
+        ):
+            pass
+        else:
+            raise Problem(401, "unauthorized", "Missing or invalid operator credential")
+        ttl = 86400
+        secure = (
+            request.url.scheme == "https"
+            or request.headers.get("X-Forwarded-Proto") == "https"
+        )
+        response.set_cookie(
+            key="ai_sre_session",
+            value=_sign_session(int(time()) + ttl, session_org, session_email),
+            max_age=ttl,
+            httponly=True,
+            samesite="lax",
+            secure=secure,
+            path="/",
+        )
+        return {
+            "authenticated": True,
+            "email": session_email or None,
+            "org": session_org,
+        }
+
+    @app.delete("/v1/session")
+    def delete_session(response: Response) -> dict[str, bool]:
+        response.delete_cookie(key="ai_sre_session", path="/")
+        return {"authenticated": False}
+
+    @app.post("/v1/alerts", status_code=202)
+    async def submit_simple_alert(
+        payload: SimpleAlertIn, request: Request
+    ) -> dict[str, str]:
+        raw_key = request.headers.get("X-AI-SRE-Key", "").strip()
+        if not raw_key:
+            scheme, _, token = request.headers.get("Authorization", "").partition(" ")
+            if scheme.lower() == "bearer":
+                raw_key = token.strip()
+        app_row = (
+            await run_in_threadpool(get_app_by_key, engine, raw_key)
+            if raw_key
+            else None
+        )
+        if app_row is None:
+            raise Problem(401, "unauthorized", "Missing or invalid app ingest key")
+        started_at = payload.starts_at or datetime.now(UTC)
+        alert = Alert(
+            status="firing",
+            labels=AlertLabels(
+                service=str(app_row["service"]),
+                environment=str(app_row["environment"]),
+                alertname=payload.alertname,
+            ),
+            startsAt=started_at,
+            fingerprint=payload.fingerprint,
+        )
+        key = request.headers.get("Idempotency-Key", "").strip()
+        if not REQUEST_KEY.fullmatch(key):
+            key = f"app-{uuid4()}"
+        digest = hashlib.sha256(
+            f"{app_row['org']}:{app_row['service']}:{app_row['environment']}:{payload.alertname}:{key}".encode()
+        ).hexdigest()
+        try:
+            incident_id = await run_in_threadpool(
+                record_intake, engine, str(app_row["org"]), key, digest, alert
+            )
+        except IntakeConflict:
+            raise Problem(
+                409, "idempotency_conflict", "Key already used for another payload"
+            ) from None
+        return {
+            "incident_id": str(incident_id),
+            "status_url": f"/v1/incidents/{incident_id}",
+        }
+
+    @app.get("/v1/apps")
+    def get_apps(request: Request) -> dict[str, object]:
+        authenticate_incident_read(request)
+        active_org = _request_org(request)
+        return {"apps": list_apps(engine, active_org)}
+
+    @app.post("/v1/apps", status_code=201)
+    def register_app(payload: AppRegistration, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        active_org = _request_org(request)
+        return upsert_app(engine, active_org, payload)
+
+    @app.get("/v1/apps/{app_id}/verify")
+    async def verify_app(app_id: str, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        active_org = _request_org(request)
+        identifier = parse_incident_id(app_id)
+        with engine.connect() as connection:
+            app_row = connection.execute(
+                select(monitored_apps).where(
+                    monitored_apps.c.id == identifier,
+                    monitored_apps.c.org == active_org,
+                )
+            ).mappings().one_or_none()
+            if app_row is None:
+                raise Problem(404, "app_not_found", "Service not found")
+            alerts_count = connection.execute(
+                select(func.count())
+                .select_from(incidents)
+                .where(
+                    incidents.c.org == active_org,
+                    incidents.c.service == app_row["service"],
+                    incidents.c.environment == app_row["environment"],
+                )
+            ).scalar_one()
+        online = False
+        status_code: int | None = None
+        health_url = app_row["health_url"]
+        if health_url:
+            try:
+                async with httpx.AsyncClient(
+                    timeout=5.0, follow_redirects=False
+                ) as client:
+                    res = await client.get(str(health_url))
+                    status_code = res.status_code
+                    online = res.status_code < 500
+            except httpx.HTTPError:
+                online = False
+        return {
+            "online": online,
+            "status_code": status_code,
+            "alerts_received": int(alerts_count),
+        }
+
+    @app.post("/v1/deploys", status_code=202)
+    def submit_deploy(payload: DeployEventIn, request: Request) -> dict[str, str]:
+        authenticate_operator(request)
+        active_org = _request_org(request)
+        if (
+            active_org == org
+            and (payload.service, payload.environment) in webhook_scope
+        ) or get_app(engine, active_org, payload.service, payload.environment) is not None:
+            deploy_id = record_deploy(engine, active_org, payload)
+            return {"deploy_id": str(deploy_id)}
+        raise Problem(
+            403, "forbidden", "Webhook scope excludes this service or environment"
+        )
+
     @app.get("/v1/incidents")
     def list_incidents(request: Request) -> dict[str, object]:
         authenticate_incident_read(request)
+        active_org = _request_org(request)
+        allowed_scope = sorted(_effective_operator_scope(active_org))
+        if not allowed_scope:
+            return {"incidents": []}
         query = (
             select(
                 incidents.c.id.label("incident_id"),
@@ -267,10 +548,8 @@ def create_app() -> FastAPI:
                 incidents.c.created_at,
             )
             .where(
-                incidents.c.org == org,
-                tuple_(incidents.c.service, incidents.c.environment).in_(
-                    sorted(operator_scope)
-                ),
+                incidents.c.org == active_org,
+                tuple_(incidents.c.service, incidents.c.environment).in_(allowed_scope),
             )
             .order_by(incidents.c.created_at.desc(), incidents.c.id.desc())
             .limit(50)
@@ -285,9 +564,12 @@ def create_app() -> FastAPI:
     @app.get("/v1/incidents/{incident_id}")
     def status(incident_id: str, request: Request) -> dict[str, object]:
         authenticate_incident_read(request)
+        active_org = _request_org(request)
         identifier = parse_incident_id(incident_id)
         with engine.connect() as connection:
-            record = scoped_incident(connection, identifier, include_results=True)
+            record = scoped_incident(
+                connection, identifier, target_org=active_org, include_results=True
+            )
         response = {
             "incident_id": record["id"],
             "service": record["service"],
@@ -314,9 +596,10 @@ def create_app() -> FastAPI:
     @app.get("/v1/incidents/{incident_id}/events")
     def timeline(incident_id: str, request: Request) -> dict[str, object]:
         authenticate_incident_read(request)
+        active_org = _request_org(request)
         identifier = parse_incident_id(incident_id)
         with engine.connect() as connection:
-            record = scoped_incident(connection, identifier)
+            record = scoped_incident(connection, identifier, target_org=active_org)
             cursor = request.query_params.get("cursor", "0")
             limit = request.query_params.get("limit", "50")
             if (
@@ -351,9 +634,10 @@ def create_app() -> FastAPI:
     @app.post("/v1/incidents/{incident_id}/cancel", status_code=202)
     def cancel(incident_id: str, request: Request) -> dict[str, object]:
         authenticate_operator(request)
+        active_org = _request_org(request)
         identifier = parse_incident_id(incident_id)
         with engine.connect() as connection:
-            record = scoped_incident(connection, identifier)
+            record = scoped_incident(connection, identifier, target_org=active_org)
         return request_cancellation(engine, record["id"])
 
     app.mount(

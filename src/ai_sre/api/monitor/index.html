@@ -4,31 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#163c35">
-  <title>Incident monitor · AI SRE</title>
+  <meta name="theme-color" content="#141416">
+  <title>AI SRE</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./monitor.js"></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="brand" href="./"><span aria-hidden="true">↗</span> AI SRE</a>
-    <nav aria-label="Workspace"><a href="./" aria-current="page">Incident monitor</a></nav>
-  </aside>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span> AI SRE</a>
+      <nav aria-label="Workspace">
+        <a id="nav-incidents" href="./" aria-current="page">Overview</a>
+        <a id="nav-apps" href="?view=apps">Services</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="session-pill" class="pill muted" hidden></span>
+        <button id="auth-toggle" class="btn-ghost" type="button">Log in</button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="auth-modal" class="modal">
+    <form id="login-form" class="modal-card" method="dialog">
+      <div class="list-heading">
+        <h2>Sign in or create account</h2>
+        <button id="login-cancel" class="btn-icon" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted">Enter your email to register and manage your services and alerts.</p>
+      <label>Email <input name="email" type="email" required placeholder="you@company.com" autocomplete="email"></label>
+      <p id="auth-error" class="error-text" hidden></p>
+      <button class="btn-primary btn-lg" type="submit">Continue →</button>
+    </form>
+  </dialog>
+
   <main>
-    <header class="page-heading">
-      <h1>Incident monitor</h1>
-      <p>Incoming alerts and agent investigations.</p>
-    </header>
     <p id="feedback" role="status" aria-live="polite"></p>
-    <section id="inbox" class="panel" aria-label="Recent incidents">
-      <div class="list-heading"><h2>Recent incidents</h2><button id="refresh-list" class="secondary" type="button">Refresh</button></div>
-      <ul id="incidents"></ul>
+
+    <section id="hero" class="hero" hidden>
+      <h1>Monitor your backend in seconds</h1>
+      <p class="hero-sub">Paste your Railway, Render, or Vercel URL to get an ingest key, live health checks, and AI-cited incident triage.</p>
+      <form id="quick-add-form" class="quick-add">
+        <div class="url-input-wrap">
+          <span class="url-icon" aria-hidden="true">🌐</span>
+          <input name="url" type="text" required placeholder="intentchain-production.up.railway.app" aria-label="Service URL">
+        </div>
+        <button class="btn-primary btn-lg" type="submit">Add my service →</button>
+      </form>
+      <p class="hero-hint">Auto-detects service name · No agent or Prometheus required</p>
     </section>
+
+    <div id="ingest-callout" class="callout-card" hidden></div>
+
+    <section id="dashboard" hidden>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span class="pill service-pill" id="service-pill">&lt;/&gt; All services</span>
+          <button id="refresh-list" class="btn-icon" type="button" title="Refresh" aria-label="Refresh">↻</button>
+        </div>
+        <a class="btn-ghost" href="?view=apps">+ Add service</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><span class="kpi-label">Services</span><strong id="kpi-apps">0</strong></div>
+        <div class="kpi"><span class="kpi-label">Open incidents</span><strong id="kpi-open">0</strong></div>
+        <div class="kpi"><span class="kpi-label">Completed triages</span><strong id="kpi-done">0</strong></div>
+        <div class="kpi"><span class="kpi-label">Monitor</span><strong><span class="dot"></span> Live</strong></div>
+      </div>
+
+      <section id="inbox" class="panel" aria-label="Recent incidents">
+        <div class="list-heading"><h2>Recent incidents</h2></div>
+        <ul id="incidents"></ul>
+      </section>
+    </section>
+
+    <section id="apps-view" hidden aria-label="Services" class="stack">
+      <section class="panel">
+        <div class="list-heading">
+          <h2>Monitored services</h2>
+          <button id="refresh-apps" class="btn-ghost" type="button">Refresh</button>
+        </div>
+        <ul id="apps-list"></ul>
+      </section>
+      <section class="panel">
+        <h2>Advanced service setup</h2>
+        <p class="muted">Optional: attach Prometheus or Loki endpoints for deeper metrics and log correlation.</p>
+        <form id="app-form" class="app-form">
+          <label>Service <input name="service" required placeholder="intentchain" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}"></label>
+          <label>Environment <input name="environment" required value="production" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}"></label>
+          <label>Health URL <input name="health_url" type="url" placeholder="https://intentchain-production.up.railway.app/health"></label>
+          <label>Prometheus URL <input name="prometheus_url" type="url" placeholder="Optional — http://prometheus:9090"></label>
+          <label>Loki URL <input name="loki_url" type="url" placeholder="Optional — http://loki:3100"></label>
+          <button class="btn-primary" type="submit">Save service</button>
+        </form>
+      </section>
+    </section>
+
     <section id="workspace" hidden aria-label="Incident details">
       <a id="back" class="back" href="./">← All incidents</a>
       <div class="panel incident">
         <div><p id="scope" class="muted"></p><h2 id="title"></h2><p id="incident-id" class="mono muted"></p></div>
-        <button id="refresh" class="secondary" type="button">Refresh</button>
+        <button id="refresh" class="btn-ghost" type="button">Refresh</button>
         <dl id="metadata"></dl>
       </div>
       <div class="detail-grid">
@@ -37,7 +112,7 @@
           <section class="panel"><h2>Evidence</h2><div id="evidence"></div></section>
         </div>
         <section class="panel timeline"><h2>Timeline</h2><ol id="events"></ol>
-          <button id="more" class="secondary" type="button" hidden>Load more events</button>
+          <button id="more" class="btn-ghost" type="button" hidden>Load more events</button>
         </section>
       </div>
     </section>
