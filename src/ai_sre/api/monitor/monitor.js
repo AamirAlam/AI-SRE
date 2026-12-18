@@ -173,7 +173,8 @@ Rules:
 
 1. Environment variables:
    Read AI_SRE_URL and AI_SRE_KEY from environment variables (never hardcode them in committed files). If either is missing at runtime, silently skip sending without throwing.
-   (Values for the user to set before deploying: AI_SRE_URL="${aiSreUrl()}", AI_SRE_KEY="${ingestKey}")
+   Enforce HTTPS for AI_SRE_URL in production (allow http:// only for localhost / 127.0.0.1).
+   (Set AI_SRE_URL="${aiSreUrl()}" and your AI_SRE_KEY from Step 1 in your hosting environment before deploying.)
 
 2. Startup handshake:
    On server startup, send a non-blocking POST to {AI_SRE_URL}/v1/apps/handshake with header "X-AI-SRE-Key: {AI_SRE_KEY}" and body "{}".
@@ -194,7 +195,9 @@ Rules:
        "error_message": "<raw error message or stack trace, max 2000 chars>"
      }
 
-4. Deployment packaging & verification:
+4. Security, rate limiting & deployment packaging:
+   - Redact credentials, Bearer/Basic tokens, cookies, and sensitive PII from summary and error_message; never include request bodies or auth headers.
+   - Apply bounded concurrency and rate limiting on alert delivery (e.g. max 2 in-flight requests and coalesce/drop repeated alerts within a short window).
    - Ensure the "ai-sre-monitoring/" folder is included in the production build, Dockerfile / container image, and deployment ignore rules (.gitignore / .dockerignore).
    - Never block or crash requests if AI-SRE is unreachable.
    - Remind the user at the end to set AI_SRE_URL and AI_SRE_KEY in their hosting environment, deploy the updated source code, and verify from the deployed app's startup logs that the handshake returned HTTP 200.`;
