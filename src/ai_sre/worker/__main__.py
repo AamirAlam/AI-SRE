@@ -13,7 +13,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from ai_sre.contracts import SeededFindings
 from ai_sre.evidence.pilot import PilotFindings
 from ai_sre.inference.gateway import OFFLINE_GATEWAY, ModelGateway, configured_gateway
+from ai_sre.notifications import format_notification_payload, send_webhook_notification
 from ai_sre.observability import log_worker
+from ai_sre.storage import normalize_database_url
 from ai_sre.storage.work import (
     HEARTBEAT_SECONDS,
     POLL_SECONDS,
@@ -116,6 +118,17 @@ async def _investigate(
     if report.reason == "authentication_failed":
         log_worker("model_authentication_failed")
     accepted = await asyncio.to_thread(record_result, engine, claim, report=report)
+    if accepted:
+        notify_url = os.environ.get("NOTIFY_WEBHOOK_URL", "").strip()
+        if notify_url:
+            payload = format_notification_payload(
+                incident_id=claim.incident_id,
+                service=claim.service,
+                environment=claim.environment,
+                status=report.status,
+                diagnosis=report.summary,
+            )
+            await send_webhook_notification(notify_url, payload)
     return "report_committed" if accepted else "late_result_ignored"
 
 
@@ -197,9 +210,7 @@ async def main() -> None:
     pause = float(os.environ.get("SYNTHETIC_CHECKPOINT_PAUSE_SECONDS", "0"))
     if not 0 <= pause <= 180:
         raise ValueError("SYNTHETIC_CHECKPOINT_PAUSE_SECONDS must be between 0 and 180")
-    url = make_url(os.environ["DATABASE_URL"])
-    if url.drivername != "postgresql+psycopg":
-        raise ValueError("DATABASE_URL requires postgresql+psycopg")
+    url = normalize_database_url(os.environ["DATABASE_URL"])
     engine = create_engine(
         url,
         pool_pre_ping=True,

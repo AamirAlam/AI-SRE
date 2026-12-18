@@ -24,7 +24,16 @@ from sqlalchemy import (
     update,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.engine import Connection, Engine
+from sqlalchemy.engine import URL, Connection, Engine, make_url
+
+
+def normalize_database_url(raw: str) -> URL:
+    url = make_url(raw)
+    if url.drivername in ("postgres", "postgresql"):
+        url = url.set(drivername="postgresql+psycopg")
+    if url.drivername != "postgresql+psycopg":
+        raise ValueError("DATABASE_URL requires postgresql+psycopg")
+    return url
 
 from ai_sre.contracts import Alert, AppRegistration, DeployEventIn
 
@@ -321,6 +330,7 @@ monitored_apps = Table(
     Column("prometheus_url", String(512)),
     Column("loki_url", String(512)),
     Column("ingest_key_hash", String(64)),
+    Column("sdk_verified_at", DateTime(timezone=True)),
     Column("enabled", Boolean, nullable=False, server_default="true"),
     Column("created_at", DateTime(timezone=True), nullable=False),
 )
@@ -483,6 +493,7 @@ def list_apps(engine: Engine, org: str) -> list[dict[str, object]]:
                 monitored_apps.c.prometheus_url,
                 monitored_apps.c.loki_url,
                 monitored_apps.c.enabled,
+                monitored_apps.c.sdk_verified_at,
                 monitored_apps.c.created_at,
             )
             .where(monitored_apps.c.org == org, monitored_apps.c.enabled.is_(True))
@@ -508,6 +519,45 @@ def get_app_by_key(engine: Engine, raw_key: str) -> dict[str, object] | None:
             )
         ).mappings().one_or_none()
         return dict(row) if row is not None else None
+
+
+def mark_app_sdk_verified(engine: Engine, app_id: UUID) -> datetime:
+    with engine.begin() as connection:
+        row = connection.execute(
+            update(monitored_apps)
+            .where(monitored_apps.c.id == app_id)
+            .values(sdk_verified_at=func.clock_timestamp())
+            .returning(monitored_apps.c.sdk_verified_at)
+        ).one()
+        return row[0]
+
+
+def rotate_app_ingest_key(engine: Engine, org: str, app_id: UUID) -> dict[str, object] | None:
+    raw_key = f"aisre_{secrets.token_hex(24)}"
+    key_hash = hashlib.sha256(raw_key.encode("ascii")).hexdigest()
+    with engine.begin() as connection:
+        row = connection.execute(
+            update(monitored_apps)
+            .where(monitored_apps.c.id == app_id, monitored_apps.c.org == org)
+            .values(ingest_key_hash=key_hash, sdk_verified_at=None)
+            .returning(
+                monitored_apps.c.id,
+                monitored_apps.c.org,
+                monitored_apps.c.service,
+                monitored_apps.c.environment,
+                monitored_apps.c.health_url,
+                monitored_apps.c.prometheus_url,
+                monitored_apps.c.loki_url,
+                monitored_apps.c.enabled,
+                monitored_apps.c.sdk_verified_at,
+                monitored_apps.c.created_at,
+            )
+        ).mappings().one_or_none()
+        if row is None:
+            return None
+        result = dict(row)
+        result["ingest_key"] = raw_key
+        return result
 
 
 def get_app(

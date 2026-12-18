@@ -4,21 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#141416">
-  <title>AI SRE</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./monitor.js"></script>
+  <meta name="theme-color" content="#0f1115">
+  <title>AI SRE — Incident Monitoring</title>
+  <link rel="stylesheet" href="./styles.css?v=11">
+  <script type="module" src="./monitor.js?v=11"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span> AI SRE</a>
+      <a class="brand" href="./">
+        <span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AI SRE</span>
+      </a>
       <nav aria-label="Workspace">
-        <a id="nav-incidents" href="./" aria-current="page">Overview</a>
+        <a id="nav-incidents" href="./" aria-current="page">Incidents</a>
         <a id="nav-apps" href="?view=apps">Services</a>
       </nav>
       <div class="topbar-actions">
-        <span id="session-pill" class="pill muted" hidden></span>
+        <span id="session-pill" class="pill session-pill" hidden></span>
         <button id="auth-toggle" class="btn-ghost" type="button">Log in</button>
       </div>
     </div>
@@ -26,93 +29,276 @@
 
   <dialog id="auth-modal" class="modal">
     <form id="login-form" class="modal-card" method="dialog">
-      <div class="list-heading">
-        <h2>Sign in or create account</h2>
+      <div class="row-between">
+        <div>
+          <h2>Sign in</h2>
+          <p class="muted small">Manage your services, keys, and live incidents.</p>
+        </div>
         <button id="login-cancel" class="btn-icon" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="muted">Enter your email to register and manage your services and alerts.</p>
-      <label>Email <input name="email" type="email" required placeholder="you@company.com" autocomplete="email"></label>
+      <label class="field">
+        <span>Work email</span>
+        <input name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+      </label>
       <p id="auth-error" class="error-text" hidden></p>
-      <button class="btn-primary btn-lg" type="submit">Continue →</button>
+      <button id="login-submit" class="btn-primary btn-lg" type="submit">Continue →</button>
     </form>
   </dialog>
 
   <main>
-    <p id="feedback" role="status" aria-live="polite"></p>
-
-    <section id="hero" class="hero" hidden>
-      <h1>Monitor your backend in seconds</h1>
-      <p class="hero-sub">Paste your Railway, Render, or Vercel URL to get an ingest key, live health checks, and AI-cited incident triage.</p>
-      <form id="quick-add-form" class="quick-add">
-        <div class="url-input-wrap">
-          <span class="url-icon" aria-hidden="true">🌐</span>
-          <input name="url" type="text" required placeholder="intentchain-production.up.railway.app" aria-label="Service URL">
-        </div>
-        <button class="btn-primary btn-lg" type="submit">Add my service →</button>
-      </form>
-      <p class="hero-hint">Auto-detects service name · No agent or Prometheus required</p>
-    </section>
+    <div id="feedback" class="banner" role="status" aria-live="polite" hidden>
+      <span id="feedback-text"></span>
+      <button id="feedback-close" class="btn-icon-sm" type="button" aria-label="Dismiss notification">✕</button>
+    </div>
 
     <div id="ingest-callout" class="callout-card" hidden></div>
 
-    <section id="dashboard" hidden>
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <span class="pill service-pill" id="service-pill">&lt;/&gt; All services</span>
-          <button id="refresh-list" class="btn-icon" type="button" title="Refresh" aria-label="Refresh">↻</button>
+    <!-- Landing / Signed-out Hero -->
+    <section id="hero" class="hero" hidden>
+      <span class="eyebrow"><span class="dot"></span> Live Backend Monitoring</span>
+      <h1>Your AI SRE for every production failure</h1>
+      <p class="hero-sub">
+        Drop into any Railway, Render, Vercel, or self-hosted backend in under a minute.
+        Detect database outages, silent timeouts, upstream API failures, and crashes—triaged automatically with cited evidence.
+      </p>
+      <form id="quick-add-form" class="quick-add" novalidate>
+        <div class="url-input-wrap">
+          <span class="url-prefix" aria-hidden="true">https://</span>
+          <input
+            name="url"
+            type="text"
+            required
+            placeholder="api-production.up.railway.app"
+            aria-label="Backend service URL"
+            autocomplete="off"
+            spellcheck="false"
+          >
         </div>
-        <a class="btn-ghost" href="?view=apps">+ Add service</a>
+        <button class="btn-primary btn-lg" type="submit">Connect service →</button>
+      </form>
+      <p id="quick-add-error" class="error-text" hidden></p>
+
+      <div class="hero-steps" aria-label="How it works">
+        <div class="hero-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Register URL</strong>
+            <p class="muted small">Auto-detects service name &amp; environment and creates an ingest key.</p>
+          </div>
+        </div>
+        <div class="hero-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Drop in SDK or webhook</strong>
+            <p class="muted small">3-line FastAPI middleware or HTTP POST from any language.</p>
+          </div>
+        </div>
+        <div class="hero-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Get cited diagnosis</strong>
+            <p class="muted small">Worker collects evidence, triages root cause, and notifies your webhook.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Dashboard -->
+    <section id="dashboard" hidden aria-label="Incidents dashboard">
+      <div class="page-header">
+        <div>
+          <h1>Incidents</h1>
+          <p class="muted small" id="last-updated">Loading…</p>
+        </div>
+        <div class="header-actions">
+          <button id="refresh-list" class="btn-ghost" type="button" aria-label="Refresh overview">↻ Refresh</button>
+          <a class="btn-primary" href="?view=apps">+ Add service</a>
+        </div>
       </div>
 
       <div class="kpi-strip">
-        <div class="kpi"><span class="kpi-label">Services</span><strong id="kpi-apps">0</strong></div>
-        <div class="kpi"><span class="kpi-label">Open incidents</span><strong id="kpi-open">0</strong></div>
-        <div class="kpi"><span class="kpi-label">Completed triages</span><strong id="kpi-done">0</strong></div>
-        <div class="kpi"><span class="kpi-label">Monitor</span><strong><span class="dot"></span> Live</strong></div>
-      </div>
-
-      <section id="inbox" class="panel" aria-label="Recent incidents">
-        <div class="list-heading"><h2>Recent incidents</h2></div>
-        <ul id="incidents"></ul>
-      </section>
-    </section>
-
-    <section id="apps-view" hidden aria-label="Services" class="stack">
-      <section class="panel">
-        <div class="list-heading">
-          <h2>Monitored services</h2>
-          <button id="refresh-apps" class="btn-ghost" type="button">Refresh</button>
+        <div class="kpi">
+          <span class="kpi-label">Verified services</span>
+          <strong id="kpi-apps">0</strong>
         </div>
-        <ul id="apps-list"></ul>
+        <div class="kpi">
+          <span class="kpi-label">Open incidents</span>
+          <strong id="kpi-open" class="kpi-accent">0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Investigating</span>
+          <strong id="kpi-active">0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Completed triages</span>
+          <strong id="kpi-done">0</strong>
+        </div>
+      </div>
+
+      <section id="service-status-panel" class="panel mb-4" aria-label="Live service status">
+        <div class="row-between">
+          <h2>Current service status</h2>
+          <span id="service-status-summary" class="muted small">Checking…</span>
+        </div>
+        <ul id="service-status-list" class="list mt-2"></ul>
       </section>
-      <section class="panel">
-        <h2>Advanced service setup</h2>
-        <p class="muted">Optional: attach Prometheus or Loki endpoints for deeper metrics and log correlation.</p>
-        <form id="app-form" class="app-form">
-          <label>Service <input name="service" required placeholder="intentchain" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}"></label>
-          <label>Environment <input name="environment" required value="production" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}"></label>
-          <label>Health URL <input name="health_url" type="url" placeholder="https://intentchain-production.up.railway.app/health"></label>
-          <label>Prometheus URL <input name="prometheus_url" type="url" placeholder="Optional — http://prometheus:9090"></label>
-          <label>Loki URL <input name="loki_url" type="url" placeholder="Optional — http://loki:3100"></label>
-          <button class="btn-primary" type="submit">Save service</button>
-        </form>
+
+      <section id="inbox" class="panel" aria-label="Reported incidents">
+        <div class="row-between mb-2">
+          <h2>Reported incidents</h2>
+          <span id="incidents-count" class="muted small"></span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter by status">
+            <button type="button" class="filter-pill is-active" data-status="all">All</button>
+            <button type="button" class="filter-pill" data-status="open">Open</button>
+            <button type="button" class="filter-pill" data-status="closed">Closed</button>
+          </div>
+          <div class="filter-controls">
+            <select id="service-filter" class="input-sm" aria-label="Filter by service">
+              <option value="">All services</option>
+            </select>
+            <input
+              id="search-incidents"
+              class="input-sm"
+              type="search"
+              placeholder="Search incidents…"
+              aria-label="Search incidents"
+            >
+          </div>
+        </div>
+        <ul id="incidents" class="list"></ul>
       </section>
     </section>
 
-    <section id="workspace" hidden aria-label="Incident details">
-      <a id="back" class="back" href="./">← All incidents</a>
-      <div class="panel incident">
-        <div><p id="scope" class="muted"></p><h2 id="title"></h2><p id="incident-id" class="mono muted"></p></div>
-        <button id="refresh" class="btn-ghost" type="button">Refresh</button>
-        <dl id="metadata"></dl>
+    <!-- Services View -->
+    <section id="apps-view" hidden aria-label="Services" class="stack">
+      <div class="page-header">
+        <div>
+          <h1>Services</h1>
+          <p class="muted small">Manage monitored backends, health endpoints, and integration snippets.</p>
+        </div>
+        <div class="header-actions">
+          <button id="refresh-apps" class="btn-ghost" type="button">↻ Refresh</button>
+        </div>
       </div>
+
+      <section class="panel">
+        <div class="row-between">
+          <h2>Connect a new service</h2>
+          <span class="pill subtle">Takes &lt; 60s</span>
+        </div>
+        <p class="muted small mt-1">Paste your deployed URL to auto-configure health checks and generate an ingest key.</p>
+        <form id="apps-quick-form" class="inline-form mt-3" novalidate>
+          <div class="url-input-wrap">
+            <span class="url-prefix" aria-hidden="true">https://</span>
+            <input
+              name="url"
+              type="text"
+              required
+              placeholder="orders-api-production.up.railway.app"
+              aria-label="Service URL"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button class="btn-primary" type="submit">Add service →</button>
+        </form>
+
+        <details class="advanced-details mt-3">
+          <summary>Advanced setup (custom name, environment, Prometheus, Loki)</summary>
+          <form id="app-form" class="app-form mt-3">
+            <div class="form-grid">
+              <label class="field">
+                <span>Service name</span>
+                <input name="service" required placeholder="orders-api" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}">
+              </label>
+              <label class="field">
+                <span>Environment</span>
+                <input name="environment" required value="production" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}">
+              </label>
+            </div>
+            <label class="field">
+              <span>Health URL</span>
+              <input name="health_url" type="url" placeholder="https://orders-api.up.railway.app/health">
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span>Prometheus URL <span class="muted">(optional)</span></span>
+                <input name="prometheus_url" type="url" placeholder="http://prometheus:9090">
+              </label>
+              <label class="field">
+                <span>Loki URL <span class="muted">(optional)</span></span>
+                <input name="loki_url" type="url" placeholder="http://loki:3100">
+              </label>
+            </div>
+            <div>
+              <button class="btn-primary" type="submit">Save service</button>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="row-between">
+          <h2>Connected &amp; verified services</h2>
+          <span id="apps-count" class="muted small"></span>
+        </div>
+        <p class="muted small mt-1">Only services that pass both health check and test-event verification appear here.</p>
+        <ul id="apps-list" class="list mt-2"></ul>
+      </section>
+
+      <section id="pending-apps-panel" class="panel" hidden>
+        <div class="row-between">
+          <h2>Setup incomplete</h2>
+          <span id="pending-apps-count" class="badge warn">Not verified</span>
+        </div>
+        <p class="muted small mt-1">These services have not completed both health check and test-event verification yet.</p>
+        <ul id="pending-apps-list" class="list mt-2"></ul>
+      </section>
+    </section>
+
+    <!-- Incident Detail View -->
+    <section id="workspace" hidden aria-label="Incident details">
+      <a id="back" class="back" href="./">← Back to Incidents</a>
+
+      <div class="panel incident-header">
+        <div class="incident-title-block">
+          <div class="scope-row">
+            <span id="scope" class="pill subtle mono"></span>
+            <span id="header-badges" class="row-badges"></span>
+          </div>
+          <h1 id="title"></h1>
+          <div class="id-row">
+            <span id="incident-id" class="mono muted"></span>
+            <button id="copy-incident-id" class="btn-copy" type="button">Copy ID</button>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="cancel-incident" class="btn-danger" type="button" hidden>Cancel investigation</button>
+          <button id="refresh" class="btn-ghost" type="button">↻ Refresh</button>
+        </div>
+        <dl id="metadata" class="meta-grid"></dl>
+      </div>
+
       <div class="detail-grid">
         <div class="stack">
-          <section class="panel"><h2>Investigation</h2><div id="report"></div></section>
-          <section class="panel"><h2>Evidence</h2><div id="evidence"></div></section>
+          <section class="panel">
+            <h2>Investigation</h2>
+            <div id="report"></div>
+          </section>
+          <section class="panel">
+            <h2>Evidence</h2>
+            <div id="evidence"></div>
+          </section>
         </div>
-        <section class="panel timeline"><h2>Timeline</h2><ol id="events"></ol>
-          <button id="more" class="btn-ghost" type="button" hidden>Load more events</button>
+        <section class="panel timeline">
+          <div class="row-between">
+            <h2>Timeline</h2>
+            <span id="events-count" class="muted small"></span>
+          </div>
+          <ol id="events"></ol>
+          <button id="more" class="btn-ghost full-width" type="button" hidden>Load more events</button>
         </section>
       </div>
     </section>

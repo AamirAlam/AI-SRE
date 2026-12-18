@@ -41,9 +41,12 @@ from ai_sre.storage import (
     intake_requests,
     jobs,
     list_apps,
+    mark_app_sdk_verified,
     monitored_apps,
+    normalize_database_url,
     record_deploy,
     record_intake,
+    rotate_app_ingest_key,
     upsert_app,
 )
 from ai_sre.storage.work import request_cancellation
@@ -103,9 +106,7 @@ def create_app() -> FastAPI:
     operator_scope = (
         _scope(operator_scope_value) if operator_scope_value else webhook_scope
     )
-    database_url = make_url(os.environ["DATABASE_URL"])
-    if database_url.drivername != "postgresql+psycopg":
-        raise ValueError("DATABASE_URL requires postgresql+psycopg")
+    database_url = normalize_database_url(os.environ["DATABASE_URL"])
     engine = create_engine(
         database_url,
         pool_pre_ping=True,
@@ -415,22 +416,23 @@ def create_app() -> FastAPI:
         response.delete_cookie(key="ai_sre_session", path="/")
         return {"authenticated": False}
 
-    @app.post("/v1/alerts", status_code=202)
-    async def submit_simple_alert(
-        payload: SimpleAlertIn, request: Request
-    ) -> dict[str, str]:
+    def _authenticate_ingest_key(request: Request) -> dict[str, object]:
         raw_key = request.headers.get("X-AI-SRE-Key", "").strip()
         if not raw_key:
             scheme, _, token = request.headers.get("Authorization", "").partition(" ")
             if scheme.lower() == "bearer":
                 raw_key = token.strip()
-        app_row = (
-            await run_in_threadpool(get_app_by_key, engine, raw_key)
-            if raw_key
-            else None
-        )
+        app_row = get_app_by_key(engine, raw_key) if raw_key else None
         if app_row is None:
             raise Problem(401, "unauthorized", "Missing or invalid app ingest key")
+        return app_row
+
+    @app.post("/v1/alerts", status_code=202)
+    async def submit_simple_alert(
+        payload: SimpleAlertIn, request: Request
+    ) -> dict[str, str]:
+        app_row = await run_in_threadpool(_authenticate_ingest_key, request)
+        await run_in_threadpool(mark_app_sdk_verified, engine, app_row["id"])
         started_at = payload.starts_at or datetime.now(UTC)
         annotations: dict[str, str] = {}
         if payload.summary:
@@ -482,7 +484,6 @@ def create_app() -> FastAPI:
                 ]
             )
         digest = hashlib.sha256(":".join(digest_parts).encode()).hexdigest()
->>>>>>> 8fb43ab (Generalize incident/alert intake for all backend server issues)
         try:
             incident_id = await run_in_threadpool(
                 record_intake, engine, str(app_row["org"]), key, digest, alert
@@ -507,6 +508,27 @@ def create_app() -> FastAPI:
         authenticate_operator(request)
         active_org = _request_org(request)
         return upsert_app(engine, active_org, payload)
+
+    @app.post("/v1/apps/handshake")
+    async def app_handshake(request: Request) -> dict[str, object]:
+        app_row = await run_in_threadpool(_authenticate_ingest_key, request)
+        verified_at = await run_in_threadpool(mark_app_sdk_verified, engine, app_row["id"])
+        return {
+            "verified": True,
+            "service": str(app_row["service"]),
+            "environment": str(app_row["environment"]),
+            "sdk_verified_at": verified_at.isoformat(),
+        }
+
+    @app.post("/v1/apps/{app_id}/rotate-key")
+    def rotate_app_key(app_id: str, request: Request) -> dict[str, object]:
+        authenticate_operator(request)
+        active_org = _request_org(request)
+        identifier = parse_incident_id(app_id)
+        updated = rotate_app_ingest_key(engine, active_org, identifier)
+        if updated is None:
+            raise Problem(404, "app_not_found", "Service not found")
+        return updated
 
     @app.get("/v1/apps/{app_id}/verify")
     async def verify_app(app_id: str, request: Request) -> dict[str, object]:
@@ -547,6 +569,12 @@ def create_app() -> FastAPI:
         return {
             "online": online,
             "status_code": status_code,
+            "sdk_verified": app_row["sdk_verified_at"] is not None,
+            "sdk_verified_at": (
+                app_row["sdk_verified_at"].isoformat()
+                if app_row["sdk_verified_at"] is not None
+                else None
+            ),
             "alerts_received": int(alerts_count),
         }
 

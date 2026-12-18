@@ -9,4 +9,4 @@ RUN uv sync --locked --no-dev
 COPY alembic.ini ./
 COPY migrations/ migrations/
 ENV PATH="/app/.venv/bin:$PATH"
-CMD ["uvicorn", "ai_sre.api:create_app", "--factory", "--host", "0.0.0.0"]
+CMD ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn ai_sre.api:create_app --factory --host 0.0.0.0 --port ${PORT:-8000}"]
