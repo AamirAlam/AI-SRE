@@ -3,9 +3,9 @@ import os
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from ai_sre.storage import metadata
+from ai_sre.storage import metadata, normalize_database_url
 
-database_url = os.environ["DATABASE_URL"]
+database_url = normalize_database_url(os.environ["DATABASE_URL"])
 
 if context.is_offline_mode():
     context.configure(url=database_url, target_metadata=metadata, literal_binds=True)

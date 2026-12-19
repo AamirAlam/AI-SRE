@@ -76,3 +76,23 @@ def test_private_artifact_over_inline_limit_expires(tmp_path, monkeypatch):
     assert path.exists()
     purge_artifacts(now + ARTIFACT_TTL + timedelta(seconds=1))
     assert not path.exists()
+
+
+def test_capture_preserves_generalized_diagnostic_fields():
+    observation = capture(
+        "logs",
+        WHEN,
+        {
+            "query": "live/loki/error-logs",
+            "error_category": "database",
+            "summary": "Loki recorded 3 database log entries in the incident window.",
+            "signal_count": 3,
+            "raw_secret": "do-not-keep",
+        },
+    )
+    assert observation.query == "live/loki/error-logs"
+    assert observation.error_category == "database"
+    assert observation.summary == "Loki recorded 3 database log entries in the incident window."
+    assert observation.signal_count == 3
+    assert observation.http_status is None
+    assert "do-not-keep" not in observation.model_dump_json()

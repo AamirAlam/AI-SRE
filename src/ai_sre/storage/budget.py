@@ -17,6 +17,7 @@ from ai_sre.storage import _lock, incidents, model_attempts
 from ai_sre.storage.work import Claim, _locked_job, _valid
 
 INCIDENT_MICRODOLLARS = 1_000_000
+SERVICE_MONTHLY_MICRODOLLARS = Decimal(1_000_000)
 INCIDENT_TOKENS = 150_000
 MAX_MODEL_ATTEMPTS = 2
 
@@ -40,13 +41,18 @@ def reserve(
     provider: Provider,
     monthly_cap: Decimal,
     prompt_version: str = PROMPT_VERSION,
+    service_cap: Decimal = SERVICE_MONTHLY_MICRODOLLARS,
 ) -> Reservation | Stop:
     attempts = model_attempts.c
     with engine.begin() as connection:
         job = _locked_job(connection, claim.incident_id)
-        org = connection.scalar(
-            select(incidents.c.org).where(incidents.c.id == job.incident_id)
-        )
+        org, service, environment = connection.execute(
+            select(
+                incidents.c.org,
+                incidents.c.service,
+                incidents.c.environment,
+            ).where(incidents.c.id == job.incident_id)
+        ).one()
         _lock(connection, "model-budget", org)
         now = connection.scalar(select(func.clock_timestamp()))
         if not _valid(job, claim, now):
@@ -89,7 +95,12 @@ def reserve(
             + attempts.cache_creation_tokens,
             attempts.reserved_tokens,
         )
-        incident_cost, incident_tokens, month_cost = connection.execute(
+        service_incident_ids = select(incidents.c.id).where(
+            incidents.c.org == org,
+            incidents.c.service == service,
+            incidents.c.environment == environment,
+        )
+        incident_cost, incident_tokens, month_cost, service_month_cost = connection.execute(
             select(
                 func.coalesce(
                     func.sum(cost).filter(attempts.incident_id == job.incident_id), 0
@@ -106,6 +117,16 @@ def reserve(
                     ),
                     0,
                 ),
+                func.coalesce(
+                    func.sum(cost).filter(
+                        attempts.incident_id.in_(service_incident_ids),
+                        or_(
+                            attempts.started_at >= month_start,
+                            attempts.actual_microdollars.is_(None),
+                        ),
+                    ),
+                    0,
+                ),
             ).where(attempts.org == org)
         ).one()
 
@@ -114,6 +135,7 @@ def reserve(
             incident_cost + estimate > INCIDENT_MICRODOLLARS
             or incident_tokens + RESERVED_TOKENS > INCIDENT_TOKENS
             or month_cost + estimate > monthly_cap
+            or service_month_cost + estimate > service_cap
         ):
             return Stop("budget_exhausted", provider.adapter)
 

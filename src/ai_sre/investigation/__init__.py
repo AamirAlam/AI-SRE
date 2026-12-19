@@ -27,16 +27,24 @@ def prepare(
     ):
         for item in findings.evidence:
             if not (
-                item.query == f"synthetic/http-500-v1/{item.source}"
+                item.query.startswith(("synthetic/", "live/"))
                 and findings.window_start <= item.observed_at <= findings.window_end
             ):
                 continue
             value = item.model_dump(mode="json")
             if item.status != "observed":
                 value["http_status"] = None
+                value["error_category"] = None
+                value["summary"] = None
+                value["signal_count"] = None
             observations.setdefault(item.source, value)
     guidance = (
-        search(org, service, environment, "HTTP 500 rollout traces")
+        search(
+            org,
+            service,
+            environment,
+            "backend error failure timeout database upstream rollout traces",
+        )
         if (
             observations
             and not any(item["status"] == "denied" for item in observations.values())
@@ -45,8 +53,9 @@ def prepare(
     )
     failures = [
         source
-        for source in ("logs", "metrics")
+        for source in ("logs", "metrics", "health", "traces")
         if observations.get(source, {}).get("http_status") == 500
+        or observations.get(source, {}).get("error_category") is not None
     ]
     deploy = observations.get("deploy", {})
     earlier = [
@@ -150,7 +159,7 @@ def conclude(
             }
         ]
         summary = (
-            "Observed HTTP 500s precede the recorded rollout. The cause is unknown."
+            "Observed failures precede the recorded rollout. The cause is unknown."
         )
     reason = report.reason or (
         "scope_denied"

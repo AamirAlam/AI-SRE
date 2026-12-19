@@ -1,0 +1,85 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      AI_SRE_DOMAIN: ${AI_SRE_DOMAIN:?Set AI_SRE_DOMAIN in .env}
+      MONITOR_BASIC_USER: ${MONITOR_BASIC_USER:?Set MONITOR_BASIC_USER in .env}
+      MONITOR_BASIC_HASH: ${MONITOR_BASIC_HASH:?Set MONITOR_BASIC_HASH in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ai_sre
+      POSTGRES_USER: ai_sre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - intake-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_sre -d ai_sre"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Set WEBHOOK_SECRET in .env}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?Set OPERATOR_TOKEN in .env}
+      PILOT_ORG: ${PILOT_ORG:-default}
+      PILOT_SCOPE: ${PILOT_SCOPE:-}
+      OPERATOR_SCOPE: ${OPERATOR_SCOPE:-}
+      LOCAL_MONITOR: "0"
+      APP_REGISTRY: "1"
+    command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn ai_sre.api:create_app --factory --host 0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+  worker:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
+      PILOT_ORG: ${PILOT_ORG:-default}
+      TELEMETRY_MODE: ${TELEMETRY_MODE:-live}
+      MODEL_PROVIDER: ${MODEL_PROVIDER:?Set MODEL_PROVIDER (openai or claude)}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      CLAUDE_PRICE_VERSION: ${CLAUDE_PRICE_VERSION:-}
+      CLAUDE_INPUT_USD_PER_MTOK: ${CLAUDE_INPUT_USD_PER_MTOK:-}
+      CLAUDE_OUTPUT_USD_PER_MTOK: ${CLAUDE_OUTPUT_USD_PER_MTOK:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_PRICE_VERSION: ${OPENAI_PRICE_VERSION:-}
+      OPENAI_INPUT_USD_PER_MTOK: ${OPENAI_INPUT_USD_PER_MTOK:-}
+      OPENAI_OUTPUT_USD_PER_MTOK: ${OPENAI_OUTPUT_USD_PER_MTOK:-}
+      MODEL_MONTHLY_ORG_CAP_USD: ${MODEL_MONTHLY_ORG_CAP_USD:?Set MODEL_MONTHLY_ORG_CAP_USD}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+    command: ["python", "-m", "ai_sre.worker"]
+
+volumes:
+  intake-db:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,12 @@
+{$AI_SRE_DOMAIN} {
+	encode gzip
+
+	handle /monitor* {
+		basic_auth {
+			{$MONITOR_BASIC_USER} {$MONITOR_BASIC_HASH}
+		}
+		reverse_proxy api:8000
+	}
+
+	reverse_proxy api:8000
+}

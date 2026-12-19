@@ -23,7 +23,7 @@ from ai_sre.inference.model import (
 )
 from ai_sre.inference.openai import OpenAI
 from ai_sre.investigation import conclude, prepare, valid_citations
-from ai_sre.storage.budget import Stop, reserve, settle
+from ai_sre.storage.budget import SERVICE_MONTHLY_MICRODOLLARS, Stop, reserve, settle
 from ai_sre.storage.work import Claim, check_lease
 
 MODEL_TIMEOUT_SECONDS = 30
@@ -33,6 +33,7 @@ MODEL_TIMEOUT_SECONDS = 30
 class ModelGateway:
     provider: Provider
     monthly_cap: Decimal
+    service_cap: Decimal = SERVICE_MONTHLY_MICRODOLLARS
     timeout: float = MODEL_TIMEOUT_SECONDS
 
     async def summarize(
@@ -62,6 +63,7 @@ class ModelGateway:
                 self.provider,
                 self.monthly_cap,
                 request.prompt_version,
+                self.service_cap,
             )
             if isinstance(decision, Stop):
                 if decision.outcome == "lease_stopped":
@@ -160,6 +162,10 @@ async def configured_gateway(resources: AsyncExitStack) -> ModelGateway:
         _number(f"{prefix}_OUTPUT_USD_PER_MTOK"),
     )
     monthly_cap = _number("MODEL_MONTHLY_ORG_CAP_USD") * 1_000_000
+    service_cap_raw = os.environ.get("MODEL_MONTHLY_SERVICE_CAP_USD", "1").strip()
+    service_cap = Decimal(service_cap_raw) * 1_000_000
+    if service_cap <= 0:
+        raise ValueError("MODEL_MONTHLY_SERVICE_CAP_USD must be positive")
     if adapter == "claude":
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
         provider = Claude
@@ -171,4 +177,4 @@ async def configured_gateway(resources: AsyncExitStack) -> ModelGateway:
             headers=headers, trust_env=False, timeout=MODEL_TIMEOUT_SECONDS
         )
     )
-    return ModelGateway(provider(client, model, price), monthly_cap)
+    return ModelGateway(provider(client, model, price), monthly_cap, service_cap)

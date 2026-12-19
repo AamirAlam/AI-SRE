@@ -4,40 +4,304 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#163c35">
-  <title>Incident monitor · AI SRE</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./monitor.js"></script>
+  <meta name="theme-color" content="#f8fafc">
+  <title>AI SRE — Incident Monitoring</title>
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <script type="module" src="./monitor.js?v=16"></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="brand" href="./"><span aria-hidden="true">↗</span> AI SRE</a>
-    <nav aria-label="Workspace"><a href="./" aria-current="page">Incident monitor</a></nav>
-  </aside>
-  <main>
-    <header class="page-heading">
-      <h1>Incident monitor</h1>
-      <p>Incoming alerts and agent investigations.</p>
-    </header>
-    <p id="feedback" role="status" aria-live="polite"></p>
-    <section id="inbox" class="panel" aria-label="Recent incidents">
-      <div class="list-heading"><h2>Recent incidents</h2><button id="refresh-list" class="secondary" type="button">Refresh</button></div>
-      <ul id="incidents"></ul>
-    </section>
-    <section id="workspace" hidden aria-label="Incident details">
-      <a id="back" class="back" href="./">← All incidents</a>
-      <div class="panel incident">
-        <div><p id="scope" class="muted"></p><h2 id="title"></h2><p id="incident-id" class="mono muted"></p></div>
-        <button id="refresh" class="secondary" type="button">Refresh</button>
-        <dl id="metadata"></dl>
+  <header class="aui-topbar">
+    <div class="aui-topbar-inner">
+      <a class="aui-brand" href="./">
+        <span class="aui-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AI SRE</span>
+      </a>
+      <nav class="aui-nav" aria-label="Workspace">
+        <a id="nav-incidents" href="./" aria-current="page">Incidents</a>
+        <a id="nav-apps" href="?view=apps">Services</a>
+      </nav>
+      <div class="aui-topbar-actions">
+        <button id="theme-toggle" class="aui-btn-icon" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <span id="session-pill" class="aui-pill" hidden></span>
+        <button id="auth-toggle" class="aui-btn" type="button">Log in</button>
       </div>
-      <div class="detail-grid">
-        <div class="stack">
-          <section class="panel"><h2>Investigation</h2><div id="report"></div></section>
-          <section class="panel"><h2>Evidence</h2><div id="evidence"></div></section>
+    </div>
+  </header>
+
+  <dialog id="auth-modal" class="aui-modal">
+    <form id="login-form" class="aui-modal-card" method="dialog">
+      <div class="aui-row">
+        <div>
+          <h2>Sign in</h2>
+          <p class="aui-muted aui-small">Manage your services, keys, and live incidents.</p>
         </div>
-        <section class="panel timeline"><h2>Timeline</h2><ol id="events"></ol>
-          <button id="more" class="secondary" type="button" hidden>Load more events</button>
+        <button id="login-cancel" class="aui-btn-icon" type="button" aria-label="Close">✕</button>
+      </div>
+      <label class="aui-field">
+        <span>Work email</span>
+        <input name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+      </label>
+      <p id="auth-error" class="aui-error-text" hidden></p>
+      <button id="login-submit" class="aui-btn aui-btn-primary aui-btn-lg" type="submit">Continue →</button>
+    </form>
+  </dialog>
+
+  <main>
+    <div id="feedback" class="aui-banner" role="status" aria-live="polite" hidden>
+      <span id="feedback-text"></span>
+      <button id="feedback-close" class="aui-btn-icon" type="button" aria-label="Dismiss notification">✕</button>
+    </div>
+
+    <div id="ingest-callout" class="aui-wizard" hidden></div>
+
+    <!-- Landing / Signed-out Hero -->
+    <section id="hero" class="aui-hero" hidden>
+      <span class="aui-eyebrow"><span class="aui-dot"></span> Autonomous Incident Triage</span>
+      <h1>Your AI SRE for every production failure</h1>
+      <p class="aui-hero-sub">
+        Drop into any Railway, Render, Vercel, or self-hosted backend in under a minute.
+        Detect database outages, silent timeouts, upstream API failures, and crashes—triaged automatically with cited evidence.
+      </p>
+      <form id="quick-add-form" class="aui-quick-add" novalidate>
+        <div class="aui-url-wrap">
+          <span class="aui-url-prefix" aria-hidden="true">https://</span>
+          <input
+            name="url"
+            type="text"
+            required
+            placeholder="api-production.up.railway.app"
+            aria-label="Backend service URL"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+        <button class="aui-btn aui-btn-primary aui-btn-lg" type="submit">Connect service →</button>
+      </form>
+      <p id="quick-add-error" class="aui-error-text aui-mt-2" hidden></p>
+
+      <div class="aui-steps-grid" aria-label="How it works">
+        <div class="aui-step">
+          <div class="aui-step-head">
+            <span class="aui-step-num">1</span>
+            <strong>Register URL</strong>
+          </div>
+          <p class="aui-muted aui-small">Auto-detects service name &amp; environment and provisions a revocable ingest key.</p>
+        </div>
+        <div class="aui-step">
+          <div class="aui-step-head">
+            <span class="aui-step-num">2</span>
+            <strong>Agent-ready setup</strong>
+          </div>
+          <p class="aui-muted aui-small">Copy a stack-tailored prompt for FastAPI, Express, Node.js, or Next.js.</p>
+        </div>
+        <div class="aui-step">
+          <div class="aui-step-head">
+            <span class="aui-step-num">3</span>
+            <strong>Cited diagnosis</strong>
+          </div>
+          <p class="aui-muted aui-small">Worker collects tool evidence, triages root cause, and notifies your webhook.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incidents Dashboard -->
+    <section id="dashboard" hidden aria-label="Incidents dashboard">
+      <div class="aui-page-header">
+        <div>
+          <h1>Incidents</h1>
+          <p class="aui-muted aui-small" id="last-updated">Loading…</p>
+        </div>
+        <div class="aui-row aui-gap-sm">
+          <button id="refresh-list" class="aui-btn" type="button" aria-label="Refresh incidents">↻ Refresh</button>
+          <a class="aui-btn aui-btn-primary" href="?view=apps">+ Add service</a>
+        </div>
+      </div>
+
+      <div class="aui-kpi-strip">
+        <div class="aui-kpi">
+          <span>Verified services</span>
+          <strong id="kpi-apps">0</strong>
+        </div>
+        <div class="aui-kpi">
+          <span>Open incidents</span>
+          <strong id="kpi-open" class="accent">0</strong>
+        </div>
+        <div class="aui-kpi">
+          <span>Investigating</span>
+          <strong id="kpi-active">0</strong>
+        </div>
+        <div class="aui-kpi">
+          <span>Completed triages</span>
+          <strong id="kpi-done">0</strong>
+        </div>
+      </div>
+
+      <section id="service-status-panel" class="aui-card aui-mb-4" aria-label="Live service status">
+        <div class="aui-row">
+          <h2>Current service status</h2>
+          <span id="service-status-summary" class="aui-muted aui-small">Checking…</span>
+        </div>
+        <ul id="service-status-list" class="aui-list aui-mt-2"></ul>
+      </section>
+
+      <section id="inbox" class="aui-card" aria-label="Reported incidents">
+        <div class="aui-row aui-mb-3">
+          <h2>Reported incidents</h2>
+          <span id="incidents-count" class="aui-muted aui-small"></span>
+        </div>
+        <div class="aui-filter-bar">
+          <div class="aui-tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="aui-tab is-active" data-status="all">All</button>
+            <button type="button" class="aui-tab" data-status="open">Open</button>
+            <button type="button" class="aui-tab" data-status="closed">Closed</button>
+          </div>
+          <div class="aui-row aui-gap-sm">
+            <select id="service-filter" class="aui-input-sm" aria-label="Filter by service">
+              <option value="">All services</option>
+            </select>
+            <input
+              id="search-incidents"
+              class="aui-input-sm"
+              type="search"
+              placeholder="Search incidents…"
+              aria-label="Search incidents"
+            >
+          </div>
+        </div>
+        <ul id="incidents" class="aui-list"></ul>
+      </section>
+    </section>
+
+    <!-- Services View -->
+    <section id="apps-view" hidden aria-label="Services" class="aui-stack">
+      <div class="aui-page-header">
+        <div>
+          <h1>Services</h1>
+          <p class="aui-muted aui-small">Manage monitored backends, health endpoints, and agent integration prompts.</p>
+        </div>
+        <div class="aui-row aui-gap-sm">
+          <button id="refresh-apps" class="aui-btn" type="button">↻ Refresh</button>
+        </div>
+      </div>
+
+      <section class="aui-card">
+        <div class="aui-row">
+          <h2>Connect a new service</h2>
+          <span class="aui-badge info">Takes &lt; 60s</span>
+        </div>
+        <p class="aui-muted aui-small aui-mt-1">Paste your deployed URL to auto-configure health checks and generate an ingest key.</p>
+        <form id="apps-quick-form" class="aui-row aui-gap-sm aui-mt-3" novalidate>
+          <div class="aui-url-wrap">
+            <span class="aui-url-prefix" aria-hidden="true">https://</span>
+            <input
+              name="url"
+              type="text"
+              required
+              placeholder="orders-api-production.up.railway.app"
+              aria-label="Service URL"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button class="aui-btn aui-btn-primary" type="submit">Add service →</button>
+        </form>
+
+        <details class="aui-mt-3">
+          <summary>Advanced setup (custom name, environment, Prometheus, Loki)</summary>
+          <form id="app-form" class="aui-form aui-mt-3">
+            <div class="aui-form-grid">
+              <label class="aui-field">
+                <span>Service name</span>
+                <input name="service" required placeholder="orders-api" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}">
+              </label>
+              <label class="aui-field">
+                <span>Environment</span>
+                <input name="environment" required value="production" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,62}">
+              </label>
+            </div>
+            <label class="aui-field">
+              <span>Health URL</span>
+              <input name="health_url" type="url" placeholder="https://orders-api.up.railway.app/health">
+            </label>
+            <div class="aui-form-grid">
+              <label class="aui-field">
+                <span>Prometheus URL <span class="aui-muted">(optional)</span></span>
+                <input name="prometheus_url" type="url" placeholder="http://prometheus:9090">
+              </label>
+              <label class="aui-field">
+                <span>Loki URL <span class="aui-muted">(optional)</span></span>
+                <input name="loki_url" type="url" placeholder="http://loki:3100">
+              </label>
+            </div>
+            <div>
+              <button class="aui-btn aui-btn-primary" type="submit">Save service</button>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="aui-card">
+        <div class="aui-row">
+          <h2>Connected &amp; verified services</h2>
+          <span id="apps-count" class="aui-muted aui-small"></span>
+        </div>
+        <p class="aui-muted aui-small aui-mt-1">Only services that pass both health check and server handshake verification appear here.</p>
+        <ul id="apps-list" class="aui-list aui-mt-2"></ul>
+      </section>
+
+      <section id="pending-apps-panel" class="aui-card" hidden>
+        <div class="aui-row">
+          <h2>Setup incomplete</h2>
+          <span id="pending-apps-count" class="aui-badge warn">Not verified</span>
+        </div>
+        <p class="aui-muted aui-small aui-mt-1">These services have not completed both health check and server handshake verification yet.</p>
+        <ul id="pending-apps-list" class="aui-list aui-mt-2"></ul>
+      </section>
+    </section>
+
+    <!-- Incident Detail View -->
+    <section id="workspace" hidden aria-label="Incident details">
+      <a id="back" class="aui-back" href="./">← Back to Incidents</a>
+
+      <div class="aui-card aui-mb-4">
+        <div class="aui-row">
+          <div class="aui-stack" style="gap:6px">
+            <div class="aui-row aui-gap-sm" style="justify-content:flex-start">
+              <span id="scope" class="aui-pill aui-mono"></span>
+              <span id="header-badges" class="aui-row aui-gap-sm"></span>
+            </div>
+            <h1 id="title" style="font-size:22px;letter-spacing:-0.025em"></h1>
+            <div class="aui-row aui-gap-sm" style="justify-content:flex-start">
+              <span id="incident-id" class="aui-mono aui-muted"></span>
+              <button id="copy-incident-id" class="aui-btn aui-btn-sm" type="button">Copy ID</button>
+            </div>
+          </div>
+          <div class="aui-row aui-gap-sm">
+            <button id="cancel-incident" class="aui-btn aui-btn-danger" type="button" hidden>Cancel investigation</button>
+            <button id="refresh" class="aui-btn" type="button">↻ Refresh</button>
+          </div>
+        </div>
+        <dl id="metadata" class="aui-meta-grid"></dl>
+      </div>
+
+      <div class="aui-detail-grid">
+        <div class="aui-stack">
+          <section class="aui-card">
+            <h2>Investigation</h2>
+            <div id="report" class="aui-mt-3 aui-stack" style="gap:12px"></div>
+          </section>
+          <section class="aui-card">
+            <h2>Evidence</h2>
+            <div id="evidence" class="aui-mt-3 aui-stack" style="gap:10px"></div>
+          </section>
+        </div>
+        <section class="aui-card">
+          <div class="aui-row">
+            <h2>Trace Timeline</h2>
+            <span id="events-count" class="aui-muted aui-small"></span>
+          </div>
+          <ol id="events" class="aui-trace"></ol>
+          <button id="more" class="aui-btn aui-full aui-mt-3" type="button" hidden>Load more events</button>
         </section>
       </div>
     </section>

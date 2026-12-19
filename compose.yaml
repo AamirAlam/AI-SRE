@@ -27,6 +27,7 @@ services:
       PILOT_SCOPE: ${PILOT_SCOPE:-checkout:staging}
       OPERATOR_SCOPE: ${OPERATOR_SCOPE:-}
       LOCAL_MONITOR: ${LOCAL_MONITOR:-1}
+      APP_REGISTRY: ${APP_REGISTRY:-1}
     ports:
       - "127.0.0.1:8000:8000"
     command: ["/bin/sh", "-ec", "alembic upgrade head && exec uvicorn ai_sre.api:create_app --factory --host 0.0.0.0"]
@@ -42,6 +43,9 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql+psycopg://ai_sre:${POSTGRES_PASSWORD}@postgres:5432/ai_sre
+      PILOT_ORG: ${PILOT_ORG:-pilot}
+      TELEMETRY_MODE: ${TELEMETRY_MODE:-seeded}
+      HEALTH_POLL_SECONDS: ${HEALTH_POLL_SECONDS:-60}
       SYNTHETIC_CHECKPOINT_PAUSE_SECONDS: ${SYNTHETIC_CHECKPOINT_PAUSE_SECONDS:-0}
       MODEL_PROVIDER: ${MODEL_PROVIDER:-scripted}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
