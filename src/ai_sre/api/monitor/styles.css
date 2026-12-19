@@ -1,46 +1,23 @@
-/* affectUI Design Tokens (--aui-*) — Zero external CSS dependencies */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --aui-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --aui-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --aui-bg: #0b0d11;
-  --aui-surface: #12151c;
-  --aui-surface-2: #181c26;
-  --aui-surface-3: #202532;
-  --aui-ink: #f3f4f6;
-  --aui-muted: #8b94a5;
-  --aui-border: rgba(255, 255, 255, 0.08);
-  --aui-border-strong: rgba(255, 255, 255, 0.16);
-  --aui-primary: #ef6f4f;
-  --aui-primary-hover: #f58164;
-  --aui-primary-soft: rgba(239, 111, 79, 0.14);
-  --aui-ok: #34d399;
-  --aui-ok-soft: rgba(52, 211, 153, 0.12);
-  --aui-warn: #f59e0b;
-  --aui-warn-soft: rgba(245, 158, 11, 0.12);
-  --aui-error: #f87171;
-  --aui-error-soft: rgba(248, 113, 113, 0.12);
-  --aui-info: #60a5fa;
-  --aui-info-soft: rgba(96, 165, 250, 0.12);
-  --aui-radius: 12px;
-  --aui-radius-sm: 8px;
-  --aui-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-}
-
-[data-theme="light"] {
+/* affectUI Design System (--aui-*) — Light-mode default + .dark / [data-theme="dark"] */
+:root {
   color-scheme: light;
+  --aui-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --aui-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --aui-bg: #f8fafc;
   --aui-surface: #ffffff;
   --aui-surface-2: #f1f5f9;
   --aui-surface-3: #e2e8f0;
+  --aui-subtle: #f1f5f9;
   --aui-ink: #0f172a;
   --aui-muted: #64748b;
+  --aui-placeholder: #94a3b8;
   --aui-border: rgba(15, 23, 42, 0.09);
-  --aui-border-strong: rgba(15, 23, 42, 0.18);
-  --aui-primary: #e05a38;
-  --aui-primary-hover: #c94b2b;
-  --aui-primary-soft: rgba(224, 90, 56, 0.1);
+  --aui-border-strong: rgba(15, 23, 42, 0.16);
+  --aui-primary: #4f46e5;
+  --aui-primary-hover: #4338ca;
+  --aui-on-primary: #ffffff;
+  --aui-primary-soft: rgba(79, 70, 229, 0.1);
+  --aui-focus: rgba(79, 70, 229, 0.45);
   --aui-ok: #059669;
   --aui-ok-soft: rgba(5, 150, 105, 0.1);
   --aui-warn: #d97706;
@@ -49,7 +26,38 @@
   --aui-error-soft: rgba(220, 38, 38, 0.1);
   --aui-info: #2563eb;
   --aui-info-soft: rgba(37, 99, 235, 0.1);
-  --aui-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --aui-radius: 10px;
+  --aui-radius-sm: 7px;
+  --aui-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --aui-bg: #09090b;
+  --aui-surface: #111114;
+  --aui-surface-2: #18181b;
+  --aui-surface-3: #27272a;
+  --aui-subtle: #18181b;
+  --aui-ink: #fafafa;
+  --aui-muted: #a1a1aa;
+  --aui-placeholder: #71717a;
+  --aui-border: rgba(255, 255, 255, 0.09);
+  --aui-border-strong: rgba(255, 255, 255, 0.18);
+  --aui-primary: #a5b4fc;
+  --aui-primary-hover: #818cf8;
+  --aui-on-primary: #1e1b4b;
+  --aui-primary-soft: rgba(165, 180, 252, 0.14);
+  --aui-focus: rgba(165, 180, 252, 0.5);
+  --aui-ok: #34d399;
+  --aui-ok-soft: rgba(52, 211, 153, 0.12);
+  --aui-warn: #fbbf24;
+  --aui-warn-soft: rgba(251, 191, 36, 0.12);
+  --aui-error: #f87171;
+  --aui-error-soft: rgba(248, 113, 113, 0.12);
+  --aui-info: #60a5fa;
+  --aui-info-soft: rgba(96, 165, 250, 0.12);
+  --aui-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -154,7 +162,7 @@ button, .aui-btn {
 .aui-btn-primary {
   background: var(--aui-primary);
   border-color: var(--aui-primary);
-  color: #fff;
+  color: var(--aui-on-primary);
 }
 .aui-btn-primary:hover { background: var(--aui-primary-hover); border-color: var(--aui-primary-hover); }
 .aui-btn-danger {
@@ -486,19 +494,32 @@ button:disabled, .aui-btn:disabled { opacity: .5; cursor: not-allowed; }
   color: var(--aui-muted);
 }
 
-/* affectUI Tool Call Cards (Evidence) */
+/* affectUI Collapsible ToolCallCard */
 .aui-tool-card {
   border: 1px solid var(--aui-border);
-  background: var(--aui-bg);
+  background: var(--aui-surface);
   border-radius: var(--aui-radius-sm);
-  padding: 11px 14px;
-  display: grid;
-  gap: 6px;
   scroll-margin-top: 84px;
+  overflow: hidden;
 }
-.aui-tool-card.highlight { border-color: var(--aui-info); box-shadow: 0 0 0 2px var(--aui-info-soft); }
-.aui-tool-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.aui-tool-title { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.aui-tool-card.highlight { border-color: var(--aui-primary); box-shadow: 0 0 0 2px var(--aui-focus); }
+.aui-tool-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--aui-ink);
+}
+.aui-tool-card > summary::-webkit-details-marker { display: none; }
+.aui-tool-card > summary:hover { background: var(--aui-subtle); }
+.aui-tool-card[open] > summary { border-bottom: 1px solid var(--aui-border); background: var(--aui-subtle); }
+.aui-tool-body { padding: 12px 14px; display: grid; gap: 8px; background: var(--aui-bg); }
+.aui-tool-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
 
 /* affectUI Handoff Callout */
 .aui-handoff {

@@ -395,7 +395,7 @@ function renderReport(report, stage) {
     return;
   }
   const handoff = el("div", null, "aui-handoff");
-  handoff.append(el("h3", "Next safe check"), el("p", report.handoff));
+  handoff.append(el("h3", "Handoff · AI SRE → On-Call Engineer"), el("p", report.handoff));
   target.append(
     el("div", null, "aui-row")?.appendChild(auiBadge(report.classification, report.classification === "resolved" ? "ok" : "warn"))?.parentNode || auiBadge(report.classification),
     el("p", report.summary),
@@ -433,16 +433,29 @@ function renderEvidence(findings) {
     target.append(el("p", "No evidence sources returned data.", "aui-muted"));
   }
   for (const item of items) {
-    const card = el("article", null, "aui-tool-card");
+    const card = el("details", null, "aui-tool-card");
     card.id = `evidence-${item.source}`;
-    const head = el("div", null, "aui-tool-head");
+    const summary = el("summary");
     const title = el("div", null, "aui-tool-title");
-    title.append(el("span", label(item.source)), auiBadge(item.status, item.status === "observed" ? "ok" : "warn"));
+    title.append(
+      el("span", "▸", "aui-muted"),
+      el("span", label(item.source)),
+      auiBadge(item.status, item.status === "observed" ? "ok" : "warn"),
+    );
     if (item.http_status != null) {
       title.append(auiBadge(`HTTP ${item.http_status}`, item.http_status >= 500 ? "error" : "ok"));
     }
-    head.append(title, timeEl(item.observed_at));
-    card.append(head, el("p", item.query, "aui-mono aui-muted"));
+    summary.append(title, timeEl(item.observed_at));
+
+    const body = el("div", null, "aui-tool-body");
+    const queryRow = el("div", null, "aui-row");
+    const copyBtn = el("button", "Copy query", "aui-btn aui-btn-sm");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", () => copyText(item.query, copyBtn));
+    queryRow.append(el("span", "Query", "aui-small aui-muted"), copyBtn);
+    body.append(queryRow, el("pre", item.query, "aui-mono"));
+
+    card.append(summary, body);
     target.append(card);
   }
   if (findings.observations?.length || findings.gaps?.length) {
@@ -853,12 +866,14 @@ async function update() {
   }
 }
 
-/* Theme switcher (affectUI data-theme) */
-const savedTheme = localStorage.getItem("aui-theme") || "dark";
+/* Theme switcher (affectUI light default + .dark / data-theme) */
+const savedTheme = localStorage.getItem("aui-theme") || "light";
 document.documentElement.setAttribute("data-theme", savedTheme);
+document.documentElement.classList.toggle("dark", savedTheme === "dark");
 byId("theme-toggle").addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
+  document.documentElement.classList.toggle("dark", next === "dark");
   localStorage.setItem("aui-theme", next);
 });
 
