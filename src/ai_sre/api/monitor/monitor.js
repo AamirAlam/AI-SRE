@@ -1,6 +1,7 @@
 const byId = (id) => document.getElementById(id);
 const activeStages = new Set(["queued", "collecting", "reporting", "cancelling"]);
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const PUBLIC_FALLBACK_URL = "https://api-production-c67bec29.up.railway.app";
 const eventLabels = {
   incident_accepted: "Alert acknowledged",
   alert_repeated: "Repeat alert grouped",
@@ -35,7 +36,7 @@ let pollTimer = null;
 let feedbackTimer = null;
 let busy = false;
 
-function element(tag, text, className) {
+function el(tag, text, className) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
   if (className) node.className = className;
@@ -60,30 +61,29 @@ function relativeTime(value) {
 }
 
 function timeEl(value, useRelative = false) {
-  if (!value || Number.isNaN(Date.parse(value))) return element("span", "—", "muted");
-  const node = element("time", useRelative ? relativeTime(value) : fmt.format(new Date(value)));
+  if (!value || Number.isNaN(Date.parse(value))) return el("span", "—", "aui-muted");
+  const node = el("time", useRelative ? relativeTime(value) : fmt.format(new Date(value)));
   node.dateTime = value;
   node.title = fmt.format(new Date(value));
   return node;
 }
 
-function badge(value, variant = "ok") {
-  const cls = variant === "ok" ? "badge" : `badge ${variant}`;
-  return element("span", label(value), cls);
+function auiBadge(value, variant = "ok") {
+  return el("span", label(value), variant === "ok" ? "aui-badge" : `aui-badge ${variant}`);
 }
 
 function stageVariant(stage) {
   if (stage === "completed") return "ok";
-  if (stage === "failed" || stage === "cancelled") return "attention";
+  if (stage === "failed" || stage === "cancelled") return "error";
   if (activeStages.has(stage)) return "info";
   return "neutral";
 }
 
 function field(name, value) {
-  const group = element("div");
-  const data = element("dd");
+  const group = el("div");
+  const data = el("dd");
   data.append(value);
-  group.append(element("dt", name), data);
+  group.append(el("dt", name), data);
   return group;
 }
 
@@ -91,16 +91,11 @@ function feedback(message, isError = false) {
   clearTimeout(feedbackTimer);
   const banner = byId("feedback");
   byId("feedback-text").textContent = message;
-  banner.className = isError ? "banner error" : "banner";
+  banner.className = isError ? "aui-banner error" : "aui-banner";
   banner.hidden = false;
   if (!isError) {
     feedbackTimer = setTimeout(() => { banner.hidden = true; }, 5000);
   }
-}
-
-function hideFeedback() {
-  clearTimeout(feedbackTimer);
-  byId("feedback").hidden = true;
 }
 
 async function copyText(text, button) {
@@ -118,32 +113,31 @@ async function copyText(text, button) {
     area.remove();
   }
   button.textContent = "Copied!";
-  button.classList.add("copied");
+  button.classList.add("is-copied");
   setTimeout(() => {
     button.textContent = original;
-    button.classList.remove("copied");
+    button.classList.remove("is-copied");
   }, 1600);
 }
 
-function codeBlock(title, code) {
-  const wrap = element("div", null, "code-block");
-  const header = element("div", null, "code-block-header");
-  const copyBtn = element("button", "Copy", "btn-copy");
+function auiCodeCard(title, code) {
+  const wrap = el("div", null, "aui-code-card");
+  const header = el("div", null, "aui-code-head");
+  const copyBtn = el("button", "Copy", "aui-btn aui-btn-sm");
   copyBtn.type = "button";
   copyBtn.addEventListener("click", () => copyText(code, copyBtn));
-  header.append(element("span", title), copyBtn);
-  wrap.append(header, element("pre", code, "mono"));
+  header.append(el("span", title), copyBtn);
+  wrap.append(header, el("pre", code, "aui-mono"));
   return wrap;
 }
 
-const PUBLIC_FALLBACK_URL = "https://api-production-c67bec29.up.railway.app";
 function aiSreUrl() {
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/i.test(location.origin)
     ? PUBLIC_FALLBACK_URL
     : location.origin;
 }
 
-function agentPrompt(stack, service, environment, ingestKey = "$AI_SRE_KEY") {
+function agentPrompt(stack, service, environment) {
   const stackDetails = {
     fastapi: {
       framework: "FastAPI / Python",
@@ -203,10 +197,6 @@ Rules:
    - Remind the user at the end to set AI_SRE_URL and AI_SRE_KEY in their hosting environment, deploy the updated source code, and verify from the deployed app's startup logs that the handshake returned HTTP 200.`;
 }
 
-function deploySnippet(service, environment) {
-  return `curl -X POST ${location.origin}/v1/deploys \\\n  -H "Authorization: Bearer $OPERATOR_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"service":"${service}","environment":"${environment}","version":"'$GITHUB_SHA'"}'`;
-}
-
 function deriveService(raw) {
   const trimmed = raw.trim();
   if (!trimmed) throw new Error("Enter your backend URL to continue.");
@@ -223,11 +213,19 @@ function deriveService(raw) {
   return {service, environment, health_url: url.toString()};
 }
 
+function auiStep(num, titleText) {
+  const step = el("div", null, "aui-step");
+  const head = el("div", null, "aui-step-head");
+  head.append(el("span", String(num), "aui-step-num"), el("strong", titleText));
+  step.append(head);
+  return step;
+}
+
 function showIngestCallout(saved) {
   clearTimeout(verifyTimer);
   const callout = byId("ingest-callout");
 
-  const closeBtn = element("button", "✕", "btn-icon");
+  const closeBtn = el("button", "✕", "aui-btn-icon");
   closeBtn.type = "button";
   closeBtn.setAttribute("aria-label", "Dismiss setup wizard");
   closeBtn.addEventListener("click", () => {
@@ -235,37 +233,32 @@ function showIngestCallout(saved) {
     callout.hidden = true;
   });
 
-  const head = element("div", null, "callout-head");
-  const headText = element("div");
-  const title = element("h2");
-  title.append(element("span", null, "dot amber"), `Setup ${saved.service} / ${saved.environment}`);
+  const head = el("div", null, "aui-wizard-head");
+  const headText = el("div");
+  const title = el("h2");
+  title.append(el("span", null, "aui-dot warn"), `Setup ${saved.service} / ${saved.environment}`);
   headText.append(
     title,
-    element(
+    el(
       "p",
-      "Complete the 3 steps below. This service will only appear under Connected & verified services once both checks pass.",
-      "muted small mt-1",
+      "Complete the 3 steps below. This service appears under Connected & verified services once both checks pass.",
+      "aui-muted aui-small aui-mt-1",
     ),
   );
   head.append(headText, closeBtn);
 
-  const keyValue = saved.ingest_key || "$AI_SRE_KEY";
-
   // Step 1: Secret key
-  const step1 = element("div", null, "wizard-step");
-  const s1Head = element("div", null, "wizard-step-head");
-  s1Head.append(element("span", "1", "step-num"), element("strong", "Save your service ingest key"));
-  step1.append(s1Head);
+  const step1 = auiStep(1, "Save your service ingest key");
   if (saved.ingest_key) {
-    const keyRow = element("div", null, "key-box");
-    const keyCopy = element("button", "Copy key", "btn-copy");
+    const keyRow = el("div", null, "aui-key-box");
+    const keyCopy = el("button", "Copy key", "aui-btn aui-btn-sm");
     keyCopy.type = "button";
     keyCopy.addEventListener("click", () => copyText(saved.ingest_key, keyCopy));
-    keyRow.append(element("code", `AI_SRE_KEY=${saved.ingest_key}`, "mono"), keyCopy);
-    step1.append(element("p", "Shown once — copy it into your backend environment variables.", "muted small"), keyRow);
+    keyRow.append(el("code", `AI_SRE_KEY=${saved.ingest_key}`, "aui-mono"), keyCopy);
+    step1.append(el("p", "Shown once — copy it into your hosting environment variables.", "aui-muted aui-small"), keyRow);
   } else {
-    const rotateRow = element("div", null, "row-between");
-    const rotateBtn = element("button", "Generate new key", "btn-ghost");
+    const rotateRow = el("div", null, "aui-row");
+    const rotateBtn = el("button", "Generate new key", "aui-btn");
     rotateBtn.type = "button";
     rotateBtn.addEventListener("click", async () => {
       rotateBtn.disabled = true;
@@ -280,22 +273,13 @@ function showIngestCallout(saved) {
         rotateBtn.disabled = false;
       }
     });
-    rotateRow.append(
-      element("p", "Key was shown when created. Rotate if you need a new one.", "muted small"),
-      rotateBtn,
-    );
+    rotateRow.append(el("p", "Key was shown when created. Rotate if you need a new one.", "aui-muted aui-small"), rotateBtn);
     step1.append(rotateRow);
   }
 
-  // Step 2: Copy coding-agent prompt for your backend stack
-  const step2 = element("div", null, "wizard-step");
-  const s2Head = element("div", null, "wizard-step-head");
-  s2Head.append(element("span", "2", "step-num"), element("strong", "Give this prompt to your coding agent"));
-  const s2Desc = element(
-    "p",
-    "Select your backend framework, copy the prompt into Cursor / Claude Code / Codex, and deploy your server.",
-    "muted small",
-  );
+  // Step 2: Coding-agent prompt
+  const step2 = auiStep(2, "Give this prompt to your coding agent");
+  step2.append(el("p", "Select your backend framework, copy the prompt into Cursor / Claude Code / Codex, and deploy.", "aui-muted aui-small"));
 
   const stackTabs = [
     {id: "fastapi", label: "FastAPI (Python)"},
@@ -303,17 +287,17 @@ function showIngestCallout(saved) {
     {id: "nodejs", label: "Node.js (HTTP / Fastify)"},
     {id: "nextjs", label: "Next.js"},
   ];
-  const tabsBar = element("div", null, "tabs");
-  const promptSlot = element("div");
+  const tabsBar = el("div", null, "aui-tabs");
+  const promptSlot = el("div");
   const tabButtons = [];
   function selectStack(stack) {
     for (const b of tabButtons) b.classList.toggle("is-active", b.dataset.stack === stack.id);
     promptSlot.replaceChildren(
-      codeBlock(`Coding Agent Prompt — ${stack.label}`, agentPrompt(stack.id, saved.service, saved.environment, keyValue)),
+      auiCodeCard(`Coding Agent Prompt — ${stack.label}`, agentPrompt(stack.id, saved.service, saved.environment)),
     );
   }
   for (const stack of stackTabs) {
-    const btn = element("button", stack.label, "tab-btn");
+    const btn = el("button", stack.label, "aui-tab");
     btn.type = "button";
     btn.dataset.stack = stack.id;
     btn.addEventListener("click", () => selectStack(stack));
@@ -321,45 +305,37 @@ function showIngestCallout(saved) {
     tabsBar.append(btn);
   }
   selectStack(stackTabs[0]);
-  step2.append(s2Head, s2Desc, tabsBar, promptSlot);
+  step2.append(tabsBar, promptSlot);
 
-  // Step 3: Verification checklist after deploy
-  const step3 = element("div", null, "wizard-step");
-  const s3Head = element("div", null, "wizard-step-head");
-  s3Head.append(element("span", "3", "step-num"), element("strong", "Verify after deploying your server"));
-  const s3Desc = element(
-    "p",
-    "Once your coding agent finishes the setup and your server is deployed, click Verify connection below.",
-    "muted small",
-  );
+  // Step 3: Verification gates
+  const step3 = auiStep(3, "Verify after deploying your server");
+  step3.append(el("p", "Once your coding agent finishes and your server is deployed, click Verify connection below.", "aui-muted aui-small"));
 
-  const healthRow = element("div", null, "verify-item");
-  const healthLabel = element("span", `1. Service URL reachable (${saved.health_url || "not configured"})`);
-  const healthState = element("span", "Checking…", "badge neutral");
-  healthRow.append(healthLabel, healthState);
+  const healthRow = el("div", null, "aui-check-item");
+  const healthState = el("span", "Checking…", "aui-badge neutral");
+  healthRow.append(el("span", `1. Service URL reachable (${saved.health_url || "not configured"})`), healthState);
 
-  const eventRow = element("div", null, "verify-item");
-  const eventLabel = element("span", "2. Server handshake received (from deployed app)");
-  const eventState = element("span", "Waiting for deploy…", "badge neutral");
-  eventRow.append(eventLabel, eventState);
+  const eventRow = el("div", null, "aui-check-item");
+  const eventState = el("span", "Waiting for deploy…", "aui-badge neutral");
+  eventRow.append(el("span", "2. Server handshake received (from deployed app)"), eventState);
 
-  const checklist = element("div", null, "verify-checklist");
+  const checklist = el("div", null, "aui-stack");
+  checklist.style.gap = "8px";
   checklist.append(healthRow, eventRow);
 
-  const actionsRow = element("div", null, "row-between");
-  const recheckBtn = element("button", "Verify connection", "btn-primary");
+  const actionsRow = el("div", null, "aui-row");
+  const recheckBtn = el("button", "Verify connection", "aui-btn aui-btn-primary");
   recheckBtn.type = "button";
-  const doneLink = element("a", "Service verified — View Incidents →", "btn-primary");
+  const doneLink = el("a", "Service verified — View Incidents →", "aui-btn aui-btn-primary");
   doneLink.href = "./";
   doneLink.hidden = true;
   actionsRow.append(recheckBtn, doneLink);
+  step3.append(checklist, actionsRow);
 
-  step3.append(s3Head, s3Desc, checklist, actionsRow);
+  const stepsWrap = el("div", null, "aui-stack");
+  stepsWrap.append(step1, step2, step3);
 
-  const wizard = element("div", null, "wizard-steps");
-  wizard.append(step1, step2, step3);
-
-  callout.replaceChildren(head, wizard);
+  callout.replaceChildren(head, stepsWrap);
   callout.hidden = false;
   callout.scrollIntoView({behavior: "smooth", block: "start"});
 
@@ -373,28 +349,26 @@ function showIngestCallout(saved) {
       const healthOk = Boolean(res.online);
       const sdkOk = Boolean(res.sdk_verified);
 
-      healthRow.className = `verify-item ${healthOk ? "pass" : "fail"}`;
-      healthState.className = `badge ${healthOk ? "" : "attention"}`;
+      healthRow.className = `aui-check-item ${healthOk ? "pass" : "fail"}`;
+      healthState.className = `aui-badge ${healthOk ? "" : "error"}`;
       healthState.textContent = healthOk
         ? `Online · HTTP ${res.status_code}`
         : (res.status_code ? `HTTP ${res.status_code}` : "Unreachable");
 
-      eventRow.className = `verify-item ${sdkOk ? "pass" : ""}`;
-      eventState.className = `badge ${sdkOk ? "" : "warn"}`;
-      eventState.textContent = sdkOk
-        ? "Key & handshake verified"
-        : "Waiting for handshake";
+      eventRow.className = `aui-check-item ${sdkOk ? "pass" : ""}`;
+      eventState.className = `aui-badge ${sdkOk ? "" : "warn"}`;
+      eventState.textContent = sdkOk ? "Key & handshake verified" : "Waiting for handshake";
 
       if (healthOk && sdkOk) {
-        title.replaceChildren(element("span", null, "dot"), `${saved.service} / ${saved.environment} is verified & live`);
+        title.replaceChildren(el("span", null, "aui-dot"), `${saved.service} / ${saved.environment} is verified & live`);
         doneLink.hidden = false;
         recheckBtn.disabled = false;
         if (isAppsView) updateApps();
         return;
       }
     } catch {
-      healthRow.className = "verify-item fail";
-      healthState.className = "badge attention";
+      healthRow.className = "aui-check-item fail";
+      healthState.className = "aui-badge error";
       healthState.textContent = "Check failed";
     } finally {
       recheckBtn.disabled = false;
@@ -417,23 +391,26 @@ function renderReport(report, stage) {
     const msg = activeStages.has(stage)
       ? "Worker is actively collecting evidence and preparing a cited diagnosis…"
       : "No investigation report has been recorded yet.";
-    target.append(element("p", msg, "muted"));
+    target.append(el("p", msg, "aui-muted"));
     return;
   }
-  const summary = element("p", report.summary, "report-summary");
-  const handoff = element("div", null, "callout");
-  handoff.append(element("h3", "Next safe check"), element("p", report.handoff));
-  target.append(badge(report.classification, report.classification === "resolved" ? "ok" : "warn"), summary);
+  const handoff = el("div", null, "aui-handoff");
+  handoff.append(el("h3", "Next safe check"), el("p", report.handoff));
+  target.append(
+    el("div", null, "aui-row")?.appendChild(auiBadge(report.classification, report.classification === "resolved" ? "ok" : "warn"))?.parentNode || auiBadge(report.classification),
+    el("p", report.summary),
+  );
   if (report.evidence_references?.length) {
-    const refs = element("div", null, "citations");
+    const refs = el("div", null, "aui-row aui-gap-sm");
+    refs.style.justifyContent = "flex-start";
     for (const source of report.evidence_references) {
-      const link = element("a", `↗ ${label(source)}`, "citation");
+      const link = el("a", `↗ ${label(source)}`, "aui-badge info");
       link.href = `#evidence-${source}`;
       link.addEventListener("click", () => {
-        const el = byId(`evidence-${source}`);
-        if (el) {
-          el.classList.add("highlight");
-          setTimeout(() => el.classList.remove("highlight"), 1800);
+        const node = byId(`evidence-${source}`);
+        if (node) {
+          node.classList.add("highlight");
+          setTimeout(() => node.classList.remove("highlight"), 1800);
         }
       });
       refs.append(link);
@@ -441,37 +418,40 @@ function renderReport(report, stage) {
     target.append(refs);
   }
   target.append(handoff);
-  if (report.reason) target.append(element("p", `Note: ${label(report.reason)}`, "muted small"));
+  if (report.reason) target.append(el("p", `Note: ${label(report.reason)}`, "aui-muted aui-small"));
 }
 
 function renderEvidence(findings) {
   const target = byId("evidence");
   target.replaceChildren();
   if (!findings) {
-    target.append(element("p", "Evidence has not been collected yet.", "muted"));
+    target.append(el("p", "Evidence has not been collected yet.", "aui-muted"));
     return;
   }
   const items = findings.evidence ?? [];
   if (!items.length) {
-    target.append(element("p", "No evidence sources returned data.", "muted"));
+    target.append(el("p", "No evidence sources returned data.", "aui-muted"));
   }
   for (const item of items) {
-    const row = element("article", null, "observation");
-    row.id = `evidence-${item.source}`;
-    const heading = element("h3", label(item.source));
-    heading.append(badge(item.status, item.status === "observed" ? "ok" : "warn"));
+    const card = el("article", null, "aui-tool-card");
+    card.id = `evidence-${item.source}`;
+    const head = el("div", null, "aui-tool-head");
+    const title = el("div", null, "aui-tool-title");
+    title.append(el("span", label(item.source)), auiBadge(item.status, item.status === "observed" ? "ok" : "warn"));
     if (item.http_status != null) {
-      heading.append(badge(`HTTP ${item.http_status}`, item.http_status >= 500 ? "attention" : "ok"));
+      title.append(auiBadge(`HTTP ${item.http_status}`, item.http_status >= 500 ? "error" : "ok"));
     }
-    row.append(heading, element("p", item.query, "mono muted"), timeEl(item.observed_at));
-    target.append(row);
+    head.append(title, timeEl(item.observed_at));
+    card.append(head, el("p", item.query, "aui-mono aui-muted"));
+    target.append(card);
   }
   if (findings.observations?.length || findings.gaps?.length) {
-    const notes = element("details", null, "advanced-details");
-    notes.append(element("summary", `Collection notes & gaps (${(findings.observations?.length ?? 0) + (findings.gaps?.length ?? 0)})`));
-    const body = element("div", null, "stack mt-1");
+    const notes = el("details");
+    notes.append(el("summary", `Collection notes & gaps (${(findings.observations?.length ?? 0) + (findings.gaps?.length ?? 0)})`));
+    const body = el("div", null, "aui-stack aui-mt-2");
+    body.style.gap = "6px";
     for (const text of [...(findings.observations ?? []), ...(findings.gaps ?? [])]) {
-      body.append(element("p", text, "small muted"));
+      body.append(el("p", text, "aui-small aui-muted"));
     }
     notes.append(body);
     target.append(notes);
@@ -483,8 +463,8 @@ function renderIncident(incident, accepted) {
   byId("title").textContent = incident.alertname;
   byId("incident-id").textContent = incident.incident_id;
   byId("header-badges").replaceChildren(
-    badge(incident.status, incident.status === "open" ? "attention" : "ok"),
-    badge(incident.stage, stageVariant(incident.stage)),
+    auiBadge(incident.status, incident.status === "open" ? "error" : "ok"),
+    auiBadge(incident.stage, stageVariant(incident.stage)),
   );
   const cancelBtn = byId("cancel-incident");
   cancelBtn.hidden = !activeStages.has(incident.stage) || incident.stage === "cancelling";
@@ -492,9 +472,9 @@ function renderIncident(incident, accepted) {
 
   byId("metadata").replaceChildren(
     field("Acknowledged", timeEl(accepted?.occurred_at ?? incident.first_occurrence_at)),
-    field("Status", badge(incident.status, incident.status === "open" ? "attention" : "ok")),
-    field("Investigation", badge(incident.stage, stageVariant(incident.stage))),
-    field("Grouped alerts", element("span", String(incident.occurrences))),
+    field("Status", auiBadge(incident.status, incident.status === "open" ? "error" : "ok")),
+    field("Investigation", auiBadge(incident.stage, stageVariant(incident.stage))),
+    field("Grouped alerts", el("span", String(incident.occurrences), "aui-num")),
   );
   renderReport(incident.report, incident.stage);
   renderEvidence(incident.findings);
@@ -504,10 +484,10 @@ function appendEvents(events) {
   const list = byId("events");
   for (const event of events) {
     state.eventCount += 1;
-    const item = element("li");
+    const item = el("li");
     item.append(
-      element("strong", eventLabels[event.event_type] ?? label(event.event_type)),
-      element("p", `#${event.seq} · ${label(event.actor)}`),
+      el("strong", eventLabels[event.event_type] ?? label(event.event_type)),
+      el("p", `#${event.seq} · ${label(event.actor)}`),
       timeEl(event.occurred_at),
     );
     list.append(item);
@@ -587,19 +567,19 @@ function renderFilteredIncidents() {
 
   target.replaceChildren();
   if (!state.incidents.length) {
-    const empty = element("li", null, "empty-state");
+    const empty = el("li", null, "aui-empty");
     empty.append(
-      element("strong", state.apps.length ? "All systems quiet" : "No services connected yet"),
-      element(
+      el("strong", state.apps.length ? "All systems quiet" : "No services connected yet"),
+      el(
         "p",
         state.apps.length
           ? "Your registered services are being monitored. Incidents will appear here automatically."
           : "Add your backend URL to start catching database, API, timeout, and 5xx issues.",
-        "small",
+        "aui-small",
       ),
     );
     if (!state.apps.length) {
-      const cta = element("a", "+ Add your first service", "btn-primary");
+      const cta = el("a", "+ Add your first service", "aui-btn aui-btn-primary");
       cta.href = "?view=apps";
       empty.append(cta);
     }
@@ -608,55 +588,47 @@ function renderFilteredIncidents() {
   }
 
   if (!filtered.length) {
-    const empty = element("li", null, "empty-state");
-    empty.append(
-      element("strong", "No matching incidents"),
-      element("p", "Try clearing your search or status filter.", "small"),
-    );
+    const empty = el("li", null, "aui-empty");
+    empty.append(el("strong", "No matching incidents"), el("p", "Try clearing your search or status filter.", "aui-small"));
     target.append(empty);
     return;
   }
 
   for (const incident of filtered) {
-    const item = element("li");
-    const link = element("a", null, "incident-row");
+    const item = el("li");
+    const link = el("a", null, "aui-list-row");
     link.href = `?incident=${encodeURIComponent(incident.incident_id)}`;
 
-    const main = element("div", null, "incident-main");
-    const dotClass = incident.status === "open" ? "dot red" : "dot";
-    const info = element("div");
-    const sub = element("div", null, "incident-sub");
-    sub.append(
-      element("span", `${incident.service} / ${incident.environment}`),
-      element("span", "·"),
-      timeEl(incident.created_at, true),
-    );
-    info.append(element("strong", incident.alertname), sub);
-    main.append(element("span", null, dotClass), info);
+    const left = el("div", null, "aui-row aui-gap-sm");
+    left.style.flexWrap = "nowrap";
+    const info = el("div");
+    const sub = el("div", null, "aui-muted aui-small");
+    sub.append(el("span", `${incident.service} / ${incident.environment} · `), timeEl(incident.created_at, true));
+    info.append(el("strong", incident.alertname), sub);
+    left.append(el("span", null, incident.status === "open" ? "aui-dot error" : "aui-dot"), info);
 
-    const badges = element("div", null, "row-badges");
+    const badges = el("div", null, "aui-row aui-gap-sm");
     badges.append(
-      badge(incident.status, incident.status === "open" ? "attention" : "ok"),
-      badge(incident.stage, stageVariant(incident.stage)),
+      auiBadge(incident.status, incident.status === "open" ? "error" : "ok"),
+      auiBadge(incident.stage, stageVariant(incident.stage)),
     );
-    link.append(main, badges);
+    link.append(left, badges);
     item.append(link);
     target.append(item);
   }
 }
 
 async function verifyAllApps(apps) {
-  const results = await Promise.all(
+  return Promise.all(
     apps.map(async (app) => {
       try {
         const verify = await read(`/v1/apps/${app.id}/verify`);
         return {app, verify};
       } catch {
-        return {app, verify: {online: false, status_code: null, alerts_received: 0}};
+        return {app, verify: {online: false, status_code: null, sdk_verified: false, alerts_received: 0}};
       }
     }),
   );
-  return results;
 }
 
 function renderServiceStatusList(verifiedApps, incidents) {
@@ -665,12 +637,12 @@ function renderServiceStatusList(verifiedApps, incidents) {
   list.replaceChildren();
   if (!verifiedApps.length) {
     summary.textContent = "No services connected";
-    const empty = element("li", null, "empty-state");
+    const empty = el("li", null, "aui-empty");
     empty.append(
-      element("strong", "No verified services yet"),
-      element("p", "Connect and verify a backend service to see its live status here.", "small"),
+      el("strong", "No services connected yet"),
+      el("p", "Connect and verify a backend service to see its live status here.", "aui-small"),
     );
-    const cta = element("a", "+ Connect service", "btn-primary");
+    const cta = el("a", "+ Connect service", "aui-btn aui-btn-primary");
     cta.href = "?view=apps";
     empty.append(cta);
     list.append(empty);
@@ -686,32 +658,32 @@ function renderServiceStatusList(verifiedApps, incidents) {
       (i) => i.service === app.service && i.environment === app.environment && i.status === "open",
     ).length;
 
-    const row = element("li", null, "status-row");
-    const main = element("div", null, "status-row-main");
-    const dotClass = verify.online ? "dot" : (verify.status_code ? "dot amber" : "dot red");
-    const info = element("div");
+    const row = el("li", null, "aui-list-row");
+    const left = el("div", null, "aui-row aui-gap-sm");
+    const dotClass = verify.online ? "aui-dot" : (verify.status_code ? "aui-dot warn" : "aui-dot error");
+    const info = el("div");
     info.append(
-      element("strong", `${app.service} / ${app.environment}`),
-      element("div", app.health_url || "No health URL configured", "mono muted"),
+      el("strong", `${app.service} / ${app.environment}`),
+      el("div", app.health_url || "No health URL configured", "aui-mono aui-muted"),
     );
-    main.append(element("span", null, dotClass), info);
+    left.append(el("span", null, dotClass), info);
 
-    const meta = element("div", null, "status-row-meta");
+    const meta = el("div", null, "aui-row aui-gap-sm");
     meta.append(
-      badge(
+      auiBadge(
         verify.online ? `Online · HTTP ${verify.status_code}` : (verify.status_code ? `HTTP ${verify.status_code}` : "Unreachable"),
-        verify.online ? "ok" : "attention",
+        verify.online ? "ok" : "error",
       ),
-      badge(isVerified ? "Verified" : "Setup incomplete", isVerified ? "ok" : "warn"),
-      badge(`${openForApp} open`, openForApp > 0 ? "attention" : "neutral"),
+      auiBadge(isVerified ? "Verified" : "Setup incomplete", isVerified ? "ok" : "warn"),
+      auiBadge(`${openForApp} open`, openForApp > 0 ? "error" : "neutral"),
     );
     if (!isVerified) {
-      const setupBtn = element("button", "Complete setup", "btn-ghost");
+      const setupBtn = el("button", "Complete setup", "aui-btn");
       setupBtn.type = "button";
       setupBtn.addEventListener("click", () => showIngestCallout(app));
       meta.append(setupBtn);
     }
-    row.append(main, meta);
+    row.append(left, meta);
     list.append(row);
   }
 }
@@ -739,10 +711,10 @@ async function updateDashboard() {
   const serviceSelect = byId("service-filter");
   const prev = state.serviceFilter;
   const services = [...new Set(apps.map((a) => a.service))].sort();
-  serviceSelect.replaceChildren(element("option", "All services"));
+  serviceSelect.replaceChildren(el("option", "All services"));
   serviceSelect.firstChild.value = "";
   for (const name of services) {
-    const opt = element("option", name);
+    const opt = el("option", name);
     opt.value = name;
     serviceSelect.append(opt);
   }
@@ -759,30 +731,34 @@ async function updateDashboard() {
 }
 
 function buildAppCard({app, verify}, isVerified) {
-  const item = element("li", null, "app-card");
-  const head = element("div", null, "app-card-head");
-  const title = element("div", null, "app-card-title");
-  const dot = element("span", null, verify.online ? "dot" : (verify.status_code ? "dot amber" : "dot red"));
-  title.append(dot, element("strong", app.service), element("span", app.environment, "pill subtle mono"));
+  const item = el("li", null, "aui-stack");
+  item.style.padding = "14px 0";
+  item.style.gap = "10px";
 
-  const statusBadge = badge(
+  const head = el("div", null, "aui-row");
+  const title = el("div", null, "aui-row aui-gap-sm");
+  const dot = el("span", null, verify.online ? "aui-dot" : (verify.status_code ? "aui-dot warn" : "aui-dot error"));
+  title.append(dot, el("strong", app.service), el("span", app.environment, "aui-pill aui-mono"));
+
+  const statusBadge = auiBadge(
     verify.online ? `Online · HTTP ${verify.status_code}` : (verify.status_code ? `HTTP ${verify.status_code}` : "Unreachable"),
-    verify.online ? "ok" : "attention",
+    verify.online ? "ok" : "error",
   );
-  const setupBadge = badge(isVerified ? "Verified" : "Unverified", isVerified ? "ok" : "warn");
-  const setupBtn = element("button", isVerified ? "View snippets" : "Continue setup", isVerified ? "btn-ghost" : "btn-primary");
+  const setupBadge = auiBadge(isVerified ? "Verified" : "Unverified", isVerified ? "ok" : "warn");
+  const setupBtn = el("button", isVerified ? "View prompt" : "Continue setup", isVerified ? "aui-btn" : "aui-btn aui-btn-primary");
   setupBtn.type = "button";
   setupBtn.addEventListener("click", () => showIngestCallout(app));
 
-  const actions = element("div", null, "header-actions");
+  const actions = el("div", null, "aui-row aui-gap-sm");
   actions.append(statusBadge, setupBadge, setupBtn);
   head.append(title, actions);
 
-  const endpoints = element("div", null, "app-endpoints");
-  if (app.health_url) endpoints.append(element("span", `Health: ${app.health_url}`, "endpoint-tag mono"));
-  if (app.prometheus_url) endpoints.append(element("span", `Prometheus: ${app.prometheus_url}`, "endpoint-tag mono"));
-  if (app.loki_url) endpoints.append(element("span", `Loki: ${app.loki_url}`, "endpoint-tag mono"));
-  endpoints.append(element("span", `Events received: ${verify.alerts_received ?? 0}`, "endpoint-tag"));
+  const endpoints = el("div", null, "aui-row aui-gap-sm");
+  endpoints.style.justifyContent = "flex-start";
+  if (app.health_url) endpoints.append(el("span", `Health: ${app.health_url}`, "aui-badge neutral aui-mono"));
+  if (app.prometheus_url) endpoints.append(el("span", `Prometheus: ${app.prometheus_url}`, "aui-badge neutral aui-mono"));
+  if (app.loki_url) endpoints.append(el("span", `Loki: ${app.loki_url}`, "aui-badge neutral aui-mono"));
+  endpoints.append(el("span", `Events: ${verify.alerts_received ?? 0}`, "aui-badge neutral"));
 
   item.append(head, endpoints);
   return item;
@@ -799,25 +775,21 @@ async function updateApps() {
   const target = byId("apps-list");
   target.replaceChildren();
   if (!connected.length) {
-    const empty = element("li", null, "empty-state");
+    const empty = el("li", null, "aui-empty");
     empty.append(
-      element("strong", "No verified services yet"),
-      element("p", "A service appears here only after its health check passes and at least one test event is received.", "small"),
+      el("strong", "No verified services yet"),
+      el("p", "A service appears here only after its health check passes and its server handshake is received.", "aui-small"),
     );
     target.append(empty);
   }
-  for (const entry of connected) {
-    target.append(buildAppCard(entry, true));
-  }
+  for (const entry of connected) target.append(buildAppCard(entry, true));
 
   const pendingPanel = byId("pending-apps-panel");
   const pendingList = byId("pending-apps-list");
   pendingList.replaceChildren();
   pendingPanel.hidden = pending.length === 0;
   byId("pending-apps-count").textContent = `${pending.length} unverified`;
-  for (const entry of pending) {
-    pendingList.append(buildAppCard(entry, false));
-  }
+  for (const entry of pending) pendingList.append(buildAppCard(entry, false));
 
   byId("hero").hidden = true;
   byId("dashboard").hidden = true;
@@ -881,8 +853,20 @@ async function update() {
   }
 }
 
+/* Theme switcher (affectUI data-theme) */
+const savedTheme = localStorage.getItem("aui-theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+byId("theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("aui-theme", next);
+});
+
 /* Event wiring */
-byId("feedback-close").addEventListener("click", hideFeedback);
+byId("feedback-close").addEventListener("click", () => {
+  clearTimeout(feedbackTimer);
+  byId("feedback").hidden = true;
+});
 
 byId("auth-toggle").addEventListener("click", async () => {
   if (state.authenticated) {
@@ -993,10 +977,10 @@ byId("app-form").addEventListener("submit", async (event) => {
   }
 });
 
-for (const pill of document.querySelectorAll(".filter-pill")) {
+for (const pill of document.querySelectorAll("[data-status]")) {
   pill.addEventListener("click", () => {
     state.statusFilter = pill.dataset.status;
-    for (const p of document.querySelectorAll(".filter-pill")) {
+    for (const p of document.querySelectorAll("[data-status]")) {
       p.classList.toggle("is-active", p === pill);
     }
     renderFilteredIncidents();
@@ -1042,7 +1026,7 @@ if (isAppsView) {
 }
 
 if (incidentId && !uuid.test(incidentId)) {
-  feedback("That incident link is invalid. Return to Overview to pick a record.", true);
+  feedback("That incident link is invalid. Return to Incidents to pick a record.", true);
 } else {
   byId("refresh-list").addEventListener("click", update);
   byId("refresh-apps").addEventListener("click", update);
